@@ -59,7 +59,6 @@ pca_example_green_1,
 pca_example_red_1,
 confound_summary,
 rsd_technical_bootstrap
-# tables
 ))
 
 n_line_info = count_code()

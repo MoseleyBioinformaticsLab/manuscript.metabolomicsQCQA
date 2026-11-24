@@ -2,7 +2,8 @@ compare_study_statuses = function(not_gray_pca) {
   # tar_load(not_gray_pca)
 
   not_gray_pca = not_gray_pca |>
-    dplyr::filter_out(is.na(study_id))
+    dplyr::filter_out(is.na(study_id)) |>
+    dplyr::arrange(internal_id)
   by_study = split(
     not_gray_pca[c("internal_id", "overall_status")],
     not_gray_pca$study_id
@@ -35,7 +36,7 @@ compare_study_statuses = function(not_gray_pca) {
   }
   comparison_df = tibble::as_tibble(
     comparison_datasets,
-    rownames = "initial_status"
+    rownames = "Status 1"
   )
   list(n_studies = length(keep_studies), status_comparisons = comparison_df)
 }

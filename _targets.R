@@ -232,6 +232,10 @@ actual_analysis_t = tar_assign({
     tar_target()
   non_technical_rsd = calculate_rsd_differences(not_gray_pca) |>
     tar_target()
+  useful_rsd_diffs = non_technical_rsd |>
+    dplyr::filter_out(is.na(non_technical_rsd) | total_rsd_median > 1) |>
+    tar_target()
+  useful_rsd_modes = calculate_rsd_modes(useful_rsd_diffs) |> tar_target()
 
   confound_is_missing_ssf = sets_determine_confound_is_missing_ssf(
     sets_confounded
@@ -416,6 +420,7 @@ figures_tables_t = tar_assign({
 
 docs_t = tar_assign({
   manuscript = tar_quarto("docs/manuscript.qmd")
+  supplemental_materials = tar_quarto("docs/supplemental_materials.qmd")
   reproducibility_report = tar_quarto("docs/reproducibility.qmd")
   contains_negatives_report = tar_quarto("docs/contains_negatives.qmd")
   negatives_testing_report = tar_quarto("docs/negatives_testing_as_missing.qmd")

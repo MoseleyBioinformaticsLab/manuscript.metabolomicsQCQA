@@ -587,18 +587,37 @@ bootstrap_mode = function(values, n_boot = 1000) {
 
 calculate_rsd_modes = function(sets_qc_confounds_rsd, measurement = "no") {
   if (measurement %in% "no") {
-    rsd_modes = sets_qc_confounds_rsd |>
-      dplyr::summarise(
-        tr_mode = calculate_mode(technical_replicate_rsd_median),
-        total_mode = calculate_mode(total_rsd_median)
-      )
+    if ("non_technical_rsd" %in% names(sets_qc_confounds_rsd)) {
+      rsd_modes = sets_qc_confounds_rsd |>
+        dplyr::summarise(
+          tr_mode = calculate_mode(technical_replicate_rsd_median),
+          total_mode = calculate_mode(total_rsd_median),
+          nt_mode = calculate_mode(non_technical_rsd)
+        )
+    } else {
+      rsd_modes = sets_qc_confounds_rsd |>
+        dplyr::summarise(
+          tr_mode = calculate_mode(technical_replicate_rsd_median),
+          total_mode = calculate_mode(total_rsd_median)
+        )
+    }
   } else if (measurement %in% "yes") {
-    rsd_modes = sets_qc_confounds_rsd |>
-      dplyr::summarise(
-        tr_mode = calculate_mode(technical_replicate_rsd_median),
-        total_mode = calculate_mode(total_rsd_median),
-        .by = measurement_type
-      )
+    if ("non_technical_rsd" %in% names(sets_qc_confounds_rsd)) {
+      rsd_modes = sets_qc_confounds_rsd |>
+        dplyr::summarise(
+          tr_mode = calculate_mode(technical_replicate_rsd_median),
+          total_mode = calculate_mode(total_rsd_median),
+          nt_mode = calculate_mode(non_technical_rsd),
+          .by = measurement_type
+        )
+    } else {
+      rsd_modes = sets_qc_confounds_rsd |>
+        dplyr::summarise(
+          tr_mode = calculate_mode(technical_replicate_rsd_median),
+          total_mode = calculate_mode(total_rsd_median),
+          .by = measurement_type
+        )
+    }
   }
 
   rsd_modes

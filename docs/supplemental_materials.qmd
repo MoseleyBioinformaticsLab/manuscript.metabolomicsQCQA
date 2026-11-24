@@ -1,0 +1,96 @@
+---
+title: "Evaluation of the quality of deposited datasets in the Metabolomics Workbench data repository."
+author:
+  - name: Robert M Flight
+    orcid: 0000-0001-8141-7788
+    corresponding: false
+    email: robert.flight@uky.edu
+    roles: []
+    affiliations:
+      - College of Medicine, University of Kentucky
+      - Markey Cancer Center, University of Kentucky
+  - name: P Travis Thompson
+    orcid: 0000-0002-8198-1327
+    corresponding: false
+    email: ptth222@uky.edu
+    roles: []
+    affiliations:
+      - College of Medicine, University of Kentucky
+      - Markey Cancer Center, University of Kentucky
+  - name: Hunter N B Moseley
+    orcid: 0000-0003-3995-5368
+    corresponding: true
+    email: hunter.moseley@uky.edu
+    affiliations:
+      - College of Medicine, University of Kentucky
+      - Markey Cancer Center, University of Kentucky
+date: "`r format(Sys.time(), '%d %B, %Y')`"
+format: 
+  html: 
+    toc: true
+    embed-resources: true
+  docx: default
+  jats: default
+bibliography: metabolomics_databases_qcqa.json
+csl: plos-computational-biology.csl
+---
+
+```{r}
+#| label: number-plots
+#| include: false
+library(documentNumbering)
+supp_fig_num = dn_counter$new("Figure ", "_", "S")
+supp_table_num = dn_counter$new("Table ", "_", "S")
+```
+
+```{r}
+#| label: knitr-chunks
+#| echo: false
+knitr::opts_chunk$set(
+  echo = FALSE,
+  message = TRUE,
+  warning = FALSE,
+  fig.width = 10,
+  fig.height = 8,
+  # fig.process = figure_count$modify_path,
+  dev = "png",
+  dpi = 300
+)
+```
+
+```{r}
+#| label: load-targets
+#| message: false
+#| warning: false
+library(targets)
+tar_source(c("packages.R", "R"))
+
+```
+
+```{r}
+#| label: load-plots
+supp_fig_num$increment(c(
+  "overall-pipeline-plot",
+  "loss-nose-plot", 
+"dataset-sizes-plot",
+"status-heatmap-plot",
+"mmr-plot",
+"data-based-cutoffs-plot",
+"negatives-as-missing-plot",
+"percent-missingness-plot",
+"confounding-example-plot-454",
+"confounding-example-plot-6863",
+"technical-replicates-plot"
+))
+
+supp_table_num$increment(c(
+  "datasets-type-source-table",
+  "status-colors-table",
+  "negatives-as-missing-table",
+  "study-status-count-table"
+))
+```
+
+
+
+
