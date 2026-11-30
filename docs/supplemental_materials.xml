@@ -11,8 +11,9 @@ and Interchange DTD v1.2 20190208//EN" "JATS-archivearticle1.dtd">
 
 
 <title-group>
-<article-title>Evaluation of the quality of deposited datasets in the
-Metabolomics Workbench data repository.</article-title>
+<article-title>Supplemental Materials for Evaluation of the quality of
+deposited datasets in the Metabolomics Workbench data
+repository.</article-title>
 </title-group>
 
 <contrib-group>
@@ -102,7 +103,12 @@ Metabolomics Workbench data repository.</article-title>
 </front>
 
 <body>
-
+<graphic mimetype="image" mime-subtype="png" xlink:href="supplemental_materials_files/figure-jats/all-status-heatmap-plot-1.png" />
+<p><bold>Figure S1</bold>. Heatmap of statuses used to define the
+overall status for all of the datasets analyzed. Colored rectangles
+indicate the status assigned for that evaluation, and the bars on the
+right are the Log10 of the number of datasets with that combination of
+statuses.</p>
 </body>
 
 <back>

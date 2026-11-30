@@ -98,6 +98,8 @@ supplemental_materials
 
 n_line_info = count_code()
 run_meta_data = tar_meta(targets_only = TRUE)
+
+supp_fig_num = readRDS(here::here("docs/supp_figs.rds"))
 ```
 
 ```{r}
@@ -653,6 +655,7 @@ data_by_measurement_source = not_gray_pca |>
 ```
 
 The retained datasets come in a range of sizes, as shown in `r fig_num$label_text('dataset-sizes-plot')`.
+Although there are not huge changes, it is interesting to see how the number of retained features and samples changes from those matched between data blocks upon reading them in (Metabolomics Workbench), the number accounted for as the data is transformed to a SummarizedExperiment object (Initial-SE), and then finally how many are present as experimental samples after removing any possible outliers (Kept-SE).
 
 ```{r}
 #| label: dataset-sizes-plot
@@ -716,7 +719,7 @@ display_color |>
   gt::gt()
 ```
 
-In `r fig_num$label_text('status-heatmap-plot')`, we show a heatmap of the statuses for those that account for 90% of the datasets analyzed (with all statuses shown in Supplemental Figure X).
+In `r fig_num$label_text('status-heatmap-plot')`, we show a heatmap of the statuses for those that account for 90% of the datasets analyzed (with all statuses shown in supplemental `r supp_fig_num$label_text('all-status-heatmap-plot')`).
 
 ```{r}
 #| label: status-heatmap-plot
@@ -728,7 +731,7 @@ ComplexHeatmap::ht_opt(RESET = TRUE)
 ```
 
 **`r fig_num$label_caption('status-heatmap-plot')`**.
-Heatmap of statuses for the top 90% of the datasets analyzed.
+Heatmap of statuses used to decide the overall status for the top 90% of combinations of statuses by dataset count.
 Colored rectangles indicate the status assigned for that evaluation, and the bars on the right indicate the number of datasets with that combination of statuses.
 
 ### Detection of Log-Transformation
@@ -905,8 +908,9 @@ Values are the modes of the distributions.
 ### Comparison of Dataset Statuses
 
 For the studies that had multiple datasets (`r study_status_comparison_table$n_studies`), we counted how many pairs of datasets shared the same overall status, as well as a pair being different statuses.
-`r table_num$label_text('study-status-count-table')` shows that in general, whatever the status a dataset has, the other datasets within that study will more than likely share that same status (70 - 75% in each case).
-Interestingly, for a dataset with a green status, it is 1.5x more likely that another dataset in the same study to have a yellow status than a red, and for a dataset with a red status, it is 2x more likely that another dataset in the same study to have a yellow status than a green.
+The actual counts of status to status are aggregated in `r table_num$label_text('study-status-count-table')`.
+As one would expect for a study with multiple datasets (analyses), it is much more likely that another dataset in the same study has the same overall status rather than a different status, ranging anywhere from 3X (red) to 5X (yellow).
+However, it is also more likely for a green or red dataset to have another dataset in the same study that is yellow (1.5X for green, and 2X for red, respectively), rather than red or green.
 
 `r table_num$label_caption('study-status-count-table')`.
 Number of datasets that share the initial-status color with another dataset in the same study.
@@ -954,20 +958,26 @@ To our knowledge, neither singal-to-noise nor RSD are routinely reported for eac
 In this work, we calculated feature wise RSD's across samples within the same subject-sample-factors (SSFs) before and after normalization to provide information about whether the median abundance normalization performed was appropriate, and to provide a measure of total variance, technical variance, and non-technical variance where possible.
 This was the only feature level quality assesement possible due to the lack of other feature level quality measurements.
 
-We are grateful that in contrast to many other data repositories, the MW divides the sample metadata fields into explicit SSFs that ideally denote the experimental design and additional sample data.
+In contrast to many other data repositories, the MW divides the sample metadata fields into explicit SSFs that ideally denote the experimental design (geno-, pheno-, or metabo-type) and additional sample data.
 This made the overall QC/QA analysis much easier.
 However, as the results demonstrate, there seems to be some confusion for data depositors as to which metadata should be included as SSF *vs* additional sample data.
 This appears most prominently in the confounding factor analysis, where several datasets turned up additional sample data that removed the multi-modal distribution of principal component scores, and where the PCA results showed a combination of SSF and additional sample data had lower p-values than the SSF itself.
 This is a better situation than using the metadata in other -omics data archives, such as the sequence read archive (SRA), where there are frequently several sample attributes recorded, but there is nothing to indicate which attributes directly indicate the experimental design.
 
+To our knowledge, previous analyses of data quality in other -omics data repositories have concentrated on the completeness or lack thereof of sample metadata, or generating read quality metrics across all samples available.
+In addition to being the first repository wide QC/QA analysis of a metabolomics data repository, this is also the first QC/QA analysis that assigns quality status across such a wide variety of quality metrics, as well as deriving statuses based on things that are typically evaluated by analyst eyeballing during exploratory data analysis.
+These included expected clustering of samples by SSF group in sample-sample correlation heatmaps; separation of samples by SSF group in principal component analysis; and the possibly presence of confounding factors.
+Many of these criteria and methods were implemented specifically in the analysis of this particular data repository.
+Future work should include implementing them as general, standalone methods in an existing R package (with command line implementations) or as part of specific R package, making it easier for others to apply them to their own data.
+Also, given that many of the metrics are not actually specific to metabolomics data (although the cutoffs for statuses are specific to MW), these methods could be applied to other -omics data repositories.
 
 
-### Data Availability
+## Data Availability
 
 Primary outputs of this work (CSV file of dataset metadata and statuses, HTML reports, and RDS files of summarized experiments) have been made available on Zenodo [@flightEvaluationQualityDeposited2026].
 The code and manuscript are available on GitHub at https://github.com/MoseleyBioinformaticsLab/manuscript.metabolomicsQCQA, and Zenodo [**ref**].
 
-### Acknowledgements
+## Acknowledgements
 
 We are grateful to the Metabolomics Workbench for hosting and making it relatively easy to download the datasets, and to all of the data depositors who have added data to Metabolomics Workbench.
 

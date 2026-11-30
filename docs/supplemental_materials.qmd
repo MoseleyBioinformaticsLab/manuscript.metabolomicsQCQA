@@ -1,5 +1,5 @@
 ---
-title: "Evaluation of the quality of deposited datasets in the Metabolomics Workbench data repository."
+title: "Supplemental Materials for Evaluation of the quality of deposited datasets in the Metabolomics Workbench data repository."
 author:
   - name: Robert M Flight
     orcid: 0000-0001-8141-7788
@@ -39,8 +39,8 @@ csl: plos-computational-biology.csl
 #| label: number-plots
 #| include: false
 library(documentNumbering)
-supp_fig_num = dn_counter$new("Figure ", "_", "S")
-supp_table_num = dn_counter$new("Table ", "_", "S")
+fig_num = dn_counter$new("Figure ", "_", "S")
+table_num = dn_counter$new("Table ", "_", "S")
 ```
 
 ```{r}
@@ -65,32 +65,34 @@ knitr::opts_chunk$set(
 library(targets)
 tar_source(c("packages.R", "R"))
 
+tar_load(c(status_heatmap_all_plot))
 ```
 
 ```{r}
 #| label: load-plots
-supp_fig_num$increment(c(
-  "overall-pipeline-plot",
-  "loss-nose-plot", 
-"dataset-sizes-plot",
-"status-heatmap-plot",
-"mmr-plot",
-"data-based-cutoffs-plot",
-"negatives-as-missing-plot",
-"percent-missingness-plot",
-"confounding-example-plot-454",
-"confounding-example-plot-6863",
-"technical-replicates-plot"
+fig_num$increment(c(
+  "all-status-heatmap-plot"
 ))
 
-supp_table_num$increment(c(
-  "datasets-type-source-table",
-  "status-colors-table",
-  "negatives-as-missing-table",
-  "study-status-count-table"
-))
+# supp_table_num$increment(c())
 ```
 
 
+```{r}
+#| label: all-status-heatmap-plot
+#| fig-width: 15.5
+#| fig-height: 20
+ComplexHeatmap::ht_opt("DIMNAME_PADDING" = unit(5, "mm"))
+status_heatmap_all_plot
+ComplexHeatmap::ht_opt(RESET = TRUE)
+```
+
+**`r fig_num$label_caption('all-status-heatmap-plot')`**.
+Heatmap of statuses used to define the overall status for all of the datasets analyzed.
+Colored rectangles indicate the status assigned for that evaluation, and the bars on the right are the Log10 of the number of datasets with that combination of statuses.
 
 
+```{r}
+#| label: save-supp-obs
+saveRDS(fig_num, file = here::here("docs/supp_figs.rds"))
+```

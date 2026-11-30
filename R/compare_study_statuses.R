@@ -36,7 +36,7 @@ compare_study_statuses = function(not_gray_pca) {
   }
   comparison_df = tibble::as_tibble(
     comparison_datasets,
-    rownames = "Status 1"
+    rownames = " "
   )
   list(n_studies = length(keep_studies), status_comparisons = comparison_df)
 }
