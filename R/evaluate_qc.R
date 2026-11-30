@@ -1261,25 +1261,42 @@ create_review_list = function(sets_qc_evaluation, mwtab_datasets) {
 
 summarize_qc_results_table = function(sets_qc_evaluation, group_none = "yes") {
   n_qc = nrow(sets_qc_evaluation)
+  sets_qc_evaluation = sets_qc_evaluation |>
+    dplyr::mutate(
+      completed_steps2 = dplyr::case_when(
+        completed_steps %in% "se; dynamic_range; correlation; pca" ~ "all",
+        completed_steps %in%
+          "se; dynamic_range; correlation; pca; diptest" ~ "all",
+        TRUE ~ completed_steps
+      ),
+      failed_steps2 = dplyr::case_when(
+        failed_steps %in% "diptest" ~ "none",
+        TRUE ~ failed_steps
+      ),
+      failed_why2 = dplyr::case_when(
+        failed_why %in% "all NA values" ~ "none",
+        TRUE ~ failed_why
+      )
+    )
   qc_summary = sets_qc_evaluation |>
-    dplyr::select(completed_steps, failed_steps, failed_why) |>
+    dplyr::select(completed_steps2, failed_steps2, failed_why2) |>
     dplyr::summarize(
       n = dplyr::n(),
       perc = n / n_qc,
       perc_display = paste0(format(perc * 100, digits = 2), "%"),
-      .by = c(completed_steps, failed_steps, failed_why)
+      .by = c(completed_steps2, failed_steps2, failed_why2)
     ) |>
-    dplyr::arrange(completed_steps, failed_steps, failed_why)
+    dplyr::arrange(completed_steps2, failed_steps2, failed_why2)
 
   if (group_none %in% "yes") {
     qc_none = sets_qc_evaluation |>
       dplyr::filter(failed_steps %in% "create_se") |>
-      dplyr::select(completed_steps, failed_steps) |>
+      dplyr::select(completed_steps2, failed_steps2) |>
       dplyr::summarise(
         n = dplyr::n(),
         perc = n / n_qc,
         perc_display = paste0(format(perc * 100, digits = 2), "%"),
-        .by = c(completed_steps)
+        .by = c(completed_steps2)
       )
     return(dplyr::bind_rows(qc_summary, qc_none))
   } else {

@@ -136,25 +136,25 @@ summary_qc = summarize_qc_results_table(sets_qc_color_rsd)
 n_parsed = nrow(sets_qc_color_rsd)
 
 n_completed = summary_qc |>
-  dplyr::filter(completed_steps %in% c("se; dynamic_range; correlation; pca", "se; dynamic_range; correlation; pca; diptest"))
+  dplyr::filter(completed_steps2 %in% "all")
 
 n_no_se = summary_qc |>
-  dplyr::filter(is.na(failed_why) & completed_steps %in% "none")
+  dplyr::filter(is.na(failed_why2) & completed_steps2 %in% "none")
 
 n_dropped = summary_qc |>
-  dplyr::filter(failed_steps %in% "correlation")
+  dplyr::filter(failed_steps2 %in% "correlation")
 
 n_few = summary_qc |>
-  dplyr::filter(failed_steps %in% "none", failed_why %in% "too few samples")
+  dplyr::filter(failed_steps2 %in% "none", failed_why2 %in% "too few samples")
 
 gray_status = sets_qc_color_rsd |>
   dplyr::filter(
-    completed_steps %in% c("se; dynamic_range; correlation; pca", "se; dynamic_range; correlation; pca; diptest"),
+    grepl("pca", completed_steps),
     overall_status %in% "gray"
   )
 color_status = sets_qc_color_rsd |>
   dplyr::filter(
-    completed_steps %in% c("se; dynamic_range; correlation; pca", "se; dynamic_range; correlation; pca; diptest"),
+    grepl("pca", completed_steps),
     !overall_status %in% "gray"
   )
 
@@ -172,7 +172,7 @@ n_gray = nrow(gray_status)
 Here we present a comprehensive evaluation of both data and experimental design metadata quality across all available datasets in Metabolomics Workbench.
 
 **Methods:** We downloaded 7240 datasets from  Metabolomics Workbench in July 2026.
-Needed harmonizations and repairs were made to downloaded analysis files.
+Needed harmonizations and repairs were made to downloaded analysis files to enable quality assessment analyses.
 
 For each dataset, we attempted to:
 
@@ -185,23 +185,23 @@ For each dataset, we attempted to:
 * perform principal component analysis (PCA) and calculate an analysis of variance (ANOVA) for  sample PC scores based on SSF groups.
 
 For each successful step, we assigned a color-based data quality grade: **red**, think twice before using; **yellow**, probably OK; and **green**,  looks good for that step.
-In addition, we generated an HTML QC/QA report for each of the datasets.
+In addition, we generated an HTML quality control and quality assessment (QC/QA) report for each of the datasets.
 
 **Results:** Of the `{r} n_parsed` parsable datasets, `{r} format_in_sentence(n_no_se)` could not be coerced into a summarized experiment object for various reasons; `{r} format_in_sentence(n_few)` had <3 samples, and therefore could not undergo PCA and RSD calculations; another `{r} format_in_sentence(n_dropped)` started correlation but could not complete all steps, and `{r} format_in_sentence(n_completed)` were able to go through all steps to PCA.
-For successful PCA, `{r} n_gray` had either a single SSF group, or every sample was its own SSF group, making them inappropriate for differential analyses.
-Among the `{r} n_total` remaining, `{r} format_in_sentence(n_green)` had all **green** statuses; `{r} format_in_sentence(n_yellow)` had one or more **yellow** statuses; and `{r} format_in_sentence(n_red)` had one or more **red** statuses across the QC/QA evaluations.
+After successful PCA, `{r} n_gray` had either a single SSF group, or every sample was its own SSF group, making them inappropriate for differential analyses.
+Among the `{r} n_total` remaining datasets, `{r} format_in_sentence(n_green)` had all **green** statuses, `{r} format_in_sentence(n_yellow)` had one or more **yellow** statuses, and `{r} format_in_sentence(n_red)` had one or more **red** statuses across the QC/QA evaluations.
 
 
 ## Introduction
 
 Data repositories have a long history in the sciences, even before the world-wide-web made data sharing almost as easy as connecting a computer to the internet [@CrystallographyProteinData1971].
 Technically, -omics level data sharing probably started with the formation of the International Nucleotide Sequence Database Collaboration (INSDC) in 1982, to capture and present nucleic acid sequencing information [@karsch-mizrachiInternationalNucleotideSequence2012].
-The appearance of DNA microarrays for transcriptomics, heavily dependent on the sequence information being deposited in INSDC member databases such as GenBank; and the desire for a centrally managed location for the transcriptomics data, seems to have brought about the next -omics level database, the Gene Expression Omnibus (GEO) and related INSDC repositories in 2000 [@barrettNCBIGEOArchive2011].
-Since then, there has been an explosion of -omics databases for public deposition of datasets.
-Outside of transcriptomics and related sequencing, examples of proteomics databases include MassIVE and PRIDE, and in metabolomics there is Metabolomics Workbench (MW) and Metabolights.
+The appearance of DNA microarrays for transcriptomics, heavily dependent on the sequence information being deposited in INSDC member repositories such as GenBank; and the desire for a centrally managed location for the transcriptomics data, seems to have brought about the next -omics level repository, the Gene Expression Omnibus (GEO) and related INSDC repositories in 2000 [@barrettNCBIGEOArchive2011].
+Since then, there has been an explosion of -omics repositories for public deposition of datasets.
+Outside of transcriptomics and related sequencing, examples of proteomics repositories include MassIVE [**ref**] and PRIDE [**ref**], and in metabolomics there is Metabolomics Workbench (MW) [**ref**] and Metabolights [**ref**].
 
 Various groups have found ways to reuse and reanalyze genomics and transcriptomics data, for example, by combining and aggregating datasets for single diseases, among others [**REFS**].
-However, as with all data, and most especially -omics level data, there are issues both with the ability to reuse the data that is there, and the data quality.
+However, as with all data repositories, and most especially -omics level data repositories, there are issues both with the ability to reuse deposited datasets, especially in terms of the quality of their experimental data and experimental design metadata.
 While various data and metadata quality assessments have been carried out on RNA-Seq repositories [@dobinSTARUltrafastUniversal2013; @wilksRecount3SummariesQueries2021; @andrewsFastQCQualityControl2010; @ohtaCalculatingQualityPublic2017], to our knowledge no such assessment has been attempted for a metabolomics repository.
 
 Our lab has previously developed the mwtab python package for parsing and validating mwTab-formatted files and downloading MW deposited datasets [@thompsonMajorUpdateImproved2026a; @powellMwtabPythonLibrary2021; @smelterPythonLibraryFAIRer2018], the MESSES package for generating mwTab formatted datasets ready for MW deposition [@thompsonMESSESSoftwareTransforming2023a], and the Metabolomics Workbench File Status website [@thompsonMajorUpdateImproved2026a; @powellMetabolomicsWorkbenchFile2023]. 
@@ -210,15 +210,15 @@ Now, we have performed a comprehensive quality-control and quality-assurance (QC
 Designing the QC/QA steps is not trivial.
 In contrast to RNA-Seq, there are no universally accepted measurement metrics for metabolomics data.
 For example, we can't just run STAR aligner and collate the metrics (as is done for recount3 [@dobinSTARUltrafastUniversal2013; @wilksRecount3SummariesQueries2021], or run FastQC on all samples [@andrewsFastQCQualityControl2010; @ohtaCalculatingQualityPublic2017].
-Therefore, we designed our QC/QA analysis around metrics and scenarios we have frequently used in our own analyses of transcriptomics, proteomics, and metabolomics data, with specific considerations given we are trying to analyze **all** available datasets in the MW.
-In evaluating so many datasets, we calculated several new metrics, and defined color grades that attempt to replicate our usual intuition of "everything looks good" (green), "something is off, but still analyzable" (yellow), and "there is a serious problem" (red). 
+Therefore, we designed our QC/QA analysis around metrics and scenarios we have frequently used in our own analyses of transcriptomics, proteomics, and metabolomics data, with specific considerations given that we were trying to analyze **all** available datasets in the MW.
+In evaluating so many datasets, we calculated several new metrics, and defined color grades that attempt to replicate our usual intuition of "everything looks good" (green), "something is off, but still analyzable" (yellow), or "there is a serious problem and analysis / interpretation must be careful" (red). 
 
 We used the following measures to assess the data and experimental design metadata quality of each dataset:
 
   * The number of subject sample factor (SSF) groups;
   * The number of features with non-missing values in at least one sample, and the number of biological samples with $\ge$ 10 non-missing features;
   * The number of biological samples within each SSF grouping;
-  * The presence of quality-control samples;
+  * The presence of quality-control samples; [hmmm, I don't know about introducing another level]
   * The percent missing values across samples, and the results of a test for missingness being due to left-censorship;
   * Observed relative standard deviations of samples;
   * Median sample-sample correlation;
@@ -229,7 +229,7 @@ We also provide HTML quality-control reports and the processed, analysis ready s
 
 ## Methods
 
-We developed a QC/QA pipeline in R, with `r sum(n_line_info$lines)` lines of R code organized across `r sum(n_line_info$functions)` functions
+We developed a QC/QA pipeline in R (v 4.6.0) [**ref**], with `r sum(n_line_info$lines)` lines of R code organized across `r sum(n_line_info$functions)` functions.
 The pipeline uses the targets (v 1.12.0) package for workflow management of the execution of pipeline steps [@landauTargetsPackageDynamic2021a]. 
 Use of the targets package greatly sped up the many development and testing cycles needed to generate a robust pipeline by minimizing unnecessary recalculation of steps where code had not changed. 
 `r fig_num$label_text('overall-pipeline-plot')` provides an overview of the QC/QA analysis pipeline. 
@@ -242,12 +242,13 @@ Overview of the QC/QA pipeline, starting from repaired and harmonized data inges
 
 ### Parsing and Transformation to Summarized Experiment
 
-After datasets were repaired and ancillary data files downloaded, parsed, and repaired, the pipeline attempts to read in the JSONized data and transform it into an R SummarizedExperiment object, which is ideal for holding feature metadata, abundances, and sample metadata, as well as hold any extra data that does not map directly to features and samples in the metadata slot [@morganSummarizedExperimentContainerS42026].
+First, MW datasets and ancillary data files were downloaded, parsed, and evaluated with the mwtab Python package [**ref**] and then repaired.
+Second, the pipeline attempts to read in the JSONized data and transform it into an R SummarizedExperiment object, which is ideal for holding feature metadata, abundances, and sample metadata, as well as hold any extra data that does not map directly to features and samples in the metadata slot [@morganSummarizedExperimentContainerS42026].
 
 #### Matching Samples and Features Between Data Blocks
 
 The mwTab format contains a subject sample factors (SSF) block, detailing the samples, their metadata, as well as data blocks containing the abundances and metabolite metadata.
-Alternatively, the abundance data could be made available in a separate ancillary file.
+Alternatively, abundance data may be available via a separate ancillary file with an open spreadsheet-like format (tabular / CSV).
 
 After cleaning sample IDs and metabolite feature IDs, only the samples matching between the SSF and metabolite data blocks are kept.
 In addition, if a metabolite metadata block was present, only the metabolite features that matched between the abundances and the metadata are kept.
@@ -262,19 +263,19 @@ When reading in the metabolite abundances, the string ".E" had to be replaced wi
 
 ### Removing Factors That Cause Single Sample Grouping
 
-For sample-sample correlation and principal component analysis (PCA), it is important to know the experimental groupings of biological samples.
-Like other omics data repositories, MW allows submitters to add a variety of metadata about the samples when submitting.
-More specifically, MW also allows (requires?) that submitters indicate metadata that are subject-sample-factors, or the factors that are being varied in the experiment.
-Sample groupings are constructed from the various subject-sample-factors (SSFs) into a single character string representing the overall SSF group for each sample, easily allowing them to be grouped by a single variable in the data associated with each biological sample.
-However, some datasets include the replicate (biological, technical, etc.) number in one of the SSF, causing each sample to have it's own distinct SSF, i.e. each SSF has only single samples.
-This is sometimes the design of the experiment, but in our investigation, more often than not it was not the intention of those running the experiment, but rather a misunderstanding of how the SSF vs additional sample data should be defined in the sample metadata of the mwTab formatted analysis file.
+For evaluations involving sample-sample correlation matrix analysis and principal component analysis (PCA), it is important to know the experimental groups of biological samples.
+Like other -omics data repositories, MW allows submitters to add a variety of metadata about the samples when submitting.
+More specifically, MW also encourages (technically requires) that submitters indicate metadata that are subject-sample-factors, or the factors that are being varied in the experiment.
+Sample groups are constructed from the various subject-sample-factors (SSFs) into a single character string representing the overall SSF-defined group for each sample.
+However, some datasets include the replicate (biological, technical, etc.) number in one of the SSFs, causing each sample to have it's own distinct SSF group, i.e. each SSF group has only a single sample.
+This is sometimes the design of the experiment, but in our investigation, more often than not it was not the intention of the depositors, but rather a misunderstanding of how the SSF vs additional sample data should be defined in the sample metadata of the mwTab formatted analysis file.
 
-The pipeline attempts to mitigate these by checking the sample to SSF mapping as soon as the data moves from long to wide format (multiple rows per sample, how it is read in from the mwTab JSON, to single rows per sample), by checking for individual SSF columns that result in single sample SSF grouping, removing trailing numbers if possible, and then attempting to remove one of the SSF factors, and subsequently checking the change in the number of samples per SSF grouping.
+The pipeline attempts to mitigate these SSF metadata issues by checking the sample to SSF mapping as soon as the data moves from long to wide format (multiple rows per sample, i.e. how it is read in from the mwTab JSON to single rows per sample), by checking for individual SSF columns that result in single sample SSF groups, removing trailing numbers if possible, and then attempting to remove one of the SSF factors, and subsequently checking the change in the number of samples per SSF group.
 
 
 ### Detecting Possible Quality-Control Samples
 
-Possible quality-control samples were determined by searching the regular expressions `".*pool.*|.*qc.*|.*blank.*|.*quality.*"` (ignoring case) in the sample ID, subject ID, and item description for each sample.
+Possible quality-control samples were determined by searching with the regular expressions `".*pool.*|.*qc.*|.*blank.*|.*quality.*"` (ignoring case) in the sample ID, subject ID, and item description for each sample.
 If *all* samples in the dataset matched the regular expression, the pipeline removes the additional sample data from the sample information, and tries detecting them again.
 If *all* samples were still noted as quality-control, the pipeline deems this incorrect, and sets all the samples to be experimental samples.
 
@@ -283,11 +284,11 @@ If *all* samples were still noted as quality-control, the pipeline deems this in
 
 While the majority of deposited dataset abundances are equivalent to a *raw* value generated by minimal processing, some deposited dataset abundances are log-transformed.
 For processing through the pipeline, the values should be equivalent to a *raw* value.
-Therefore, the pipeline needs to be able to detect log-transformed datasets, un-transform them (exponentiate with base 2), and pass them to the next step of the pipeline.
+Therefore, the pipeline needs to detect log-transformed datasets, un-transform them (exponentiate with base 2), and pass them to the next step of the pipeline.
 In our experience, non-transformed dataset distributions tend to be heavily skewed with long-tailed distributions, i.e. look much like a log-normal distribution, and then the log-transformed data appears much more "normal-like".
-Therefore, we can detect already log-transformed data by determining if it is "normal".
+Therefore, we can detect already log-transformed data by determining if it is "normal-like".
 However, tests for normality are notoriously fickle and prone to return non-significant values if the data is at all different from expectations, which is highly likely for these real world datasets.
-One common element of normally distributed data is that the mean and median of the data are relatively close together, whereas for skewed or long-tailed data the mean and median, by definition, are very different.
+One common element of normally-distributed data is that the mean and median of the data are relatively close together, whereas for skewed or long-tailed data the mean and median, by definition, are very different.
 Note that we did also investigate a simple definition of skewness $(\mu - \nu) / \sigma$, however it did not provide the discrimination needed for this application.
 To detect previously log-transformed data in a dataset, the pipeline calculates the overall mean and median of the non-missing values, as well as the maximum value observed.
 If the maximum observed value is $\le$ 1000, and the ratio of the mean to median is between 0.8 and 1.2, the values are exponentiated.
@@ -296,7 +297,7 @@ If the maximum observed value is $\le$ 1000, and the ratio of the mean to median
 
 The pipeline treats negative and zero values as missing and replaces them with the missing value indicator in R of "NA".
 Next, the pipeline calculates percent data missingness as the fraction of NA values over the total number of features and samples.
-The missingness being the result of left-censorship is tested using the left_censorship_test function from the ICIKendallTau package (v 1.2.21)[@flightInformationContentInformedKendallTauCorrelation2026].
+The missingness being the result of left-censorship is tested using the left_censorship_test function from the ICIKendallTau package (v 1.2.21) [@flightInformationContentInformedKendallTauCorrelation2026].
 This test calculates the ranks of every feature in every sample, and checks the non-missing rank of features that have missingness in any sample, and records their rank as above or below the median rank in the non-missing instances.
 The test function aggregates above and below counts across the features and evaluates them using a binomial test.
 We expect if left-censorship is not causing missing values, then being above or below the median rank would have a probability of 0.5.
@@ -319,7 +320,7 @@ After the removal of self distances, the mean and standard deviation of each set
 Those sample-sample correlation distances $\le \mu_{cor} - sd_{cor}\times 2.5$ and $\le \mu_{string} - sd_{string}$ are considered possible replicates.
 
 With the pairwise distances ordered according to the hierarchical clustering performed for the sample-sample correlation heatmaps, the pipeline then looks for runs of technical replicate distances, which naturally define the sets.
-However, if the process groups the same sample in multiple technical replicate sets, we assume something has gone wrong and don't report them.
+However, if this process groups the same sample in multiple technical replicate sets, we assume something has gone wrong and don't report them.
 Additionally, for most datasets, we expect that technical replicates will encompass the **majority** of samples, unless they are a small number of pooled or quality-control samples.
 Therefore, if the technical replicate sets include pooled or quality-control samples, the pipeline reports them, otherwise, they must account for $\gt$ 50% of the samples to be reported.
 
@@ -348,11 +349,11 @@ The pipeline performs principal component analysis (PCA) up to four times if app
 Using all samples, after removing outlier samples, after removing QC/QA samples, and after removing outlier and QC/QA samples.
 In every case, the prcomp function was used with mean centering and no unit variance scaling.
 
-The pipeline extracts the scores for each sample from the output of PCA and adds the corresponding sample metadata, and calculates the absolute and relative variance contributions of each principal component (PC) computed, and then the association of sample PC scores with sample group metadata using ANOVA (from the visualizationQualityControl::visqc_test_pca_scores function).
+The pipeline extracts the scores for each sample from the output of PCA and adds the corresponding sample metadata,  calculates the absolute and relative variance contributions of each principal component (PC), and then associates sample PC scores with sample group metadata based on ANOVA (from the visualizationQualityControl::visqc_test_pca_scores function).
 The specific metadata tested by ANOVA included the individual subject-sample factors, the overall SSF group definition, as well as any additional sample data and the combination of SSF and additional sample data.
 All p-values were adjusted to control the family wise error rate using the Dunn-Bonferroni procedure across PCs tested within each metadata variable tested [@bonferroniTeoriaStatisticaClassi1936; @dunnMultipleComparisonsMeans1961]. 
 
-### Deriving Data Based Cutoffs
+### Deriving Data-Based Cutoffs
 
 We used the distribution of values across datasets to derive quality-control cutoffs for four measures: 1) percent missingness; 2) relative standard deviation (RSD); 3) median sample-sample correlations; and 4) principal component (PC) at which 90% of the cumulative variance is accounted for.
 For the percent missingness, we removed any missing or zero values, and calculate the standard deviation (SD) of the distribution, treating zero as the mean of a one sided distribution.

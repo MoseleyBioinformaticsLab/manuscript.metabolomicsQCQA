@@ -356,7 +356,7 @@ figures_tables_t = tar_assign({
     ),
     med_cor = list(
       plot = data_based_cutoffs_plot$med_cor,
-      formula = "$\\text{status}_{pm} = \\begin{cases} \\text{green} & \\text{if}\\ \\ x \\le \\tilde{x} + 2  SD \\\\ \\text{yellow} & \\text{if}\\ \\ \\tilde{x} + 2  SD < x \\le \\tilde{x} + 4  SD\\\\ \\text{red} & \\text{if}\\ \\ x > \\tilde{x} + 4  SD \\end{cases}$",
+      formula = "$\\text{status}_{cor} = \\begin{cases} \\text{green} & \\text{if}\\ \\ x \\ge \\tilde{x} - 2  SD \\\\ \\text{yellow} & \\text{if}\\ \\ \\tilde{x} - 2  SD > x \\ge \\tilde{x} - 4  SD\\\\ \\text{red} & \\text{if}\\ \\ x < \\tilde{x} - 4  SD \\end{cases}$",
       location = c(-.5, 300)
     ),
     pc_90 = list(
