@@ -215,8 +215,7 @@ actual_analysis_t = tar_assign({
   ) |>
     tar_target()
   rsd_technical_bootstrap = bootstrap_mode(
-    non_technical_rsd |>
-      dplyr::filter_out(is.na(non_technical_rsd) | total_rsd_median > 1) |>
+    useful_rsd_diffs |>
       dplyr::pull(technical_replicate_rsd_median)
   ) |>
     tar_target()

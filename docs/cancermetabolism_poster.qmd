@@ -261,7 +261,7 @@ free(wrap_elements(heatmap_grob)) + free(technical_replicates_plot$dotplot) + no
 
 ```{r}
 #| label: make-ci-bootstrap
-bootstrap_ci = quantile(rsd_technical_bootstrap$boot_dist, c(0.025, 0.975))
+bootstrap_ci = rsd_technical_bootstrap$ci[[1]]
 
 rsd_string = paste0(format(rsd_technical_bootstrap$mode, digits = 2), " (95% CI ", format(bootstrap_ci[1], digits = 2), " - ", format(bootstrap_ci[2], digits = 2), ")")
 ```

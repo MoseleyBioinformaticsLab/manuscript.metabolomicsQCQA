@@ -69,7 +69,6 @@ tar_load(c(
 sets_qc_color_rsd,
 potential_confound_info,
 technical_replicate_info,
-rsd_modes_all,
 not_gray_pca,
 confound_summary,
 parsed_percentage_overall,
@@ -482,7 +481,7 @@ $$\text{status}_{cor} = \begin{cases}
 For the number of PCs that account for 90% of variance (PC-90), we took all the values from the analyses present, log10-transformed the values, and considered only those with a $log_{10}(PC-90) \ge$ 1.
 This results in a one sided distribution that is roughly log-normal, that we can calculate the standard deviation of.
 We assume a median of 1, and then calculate the standard deviation.
-To get actual cutoffs, we convert the values to raw space and floor them to the nearest integer.
+To get actual cutoffs, we convert the values to raw (non-log) space and floor them to the nearest integer.
 A high PC-90 indicates weak signal variance within the dataset in comparison to other sources of variance present.
 
 $$\text{status}_{90} = \begin{cases} 
@@ -594,12 +593,12 @@ If there are factors that result in higher p-values, but not above the 0.2 thres
 If there are no factors with higher p-values, then there is "none" evidence.
 Similarly, the p-values from the ANOVA analysis were compared, and if there were ANOVA p-values lower than the SSF p-values, and less than 0.05, then there is "high" evidence for the factor being missing from the SSF.
 Having factors with lower p-values, but not less than 0.05 provided "medium" evidence.
-If there are no factors with lower p-values, then there is "none".
+If there are no factors with lower p-values, then the evidence is labeled "none".
 
 ### Creation of QC/QA Reports
 
 After providing color grade statuses and determining possible confounding factors, calculating total and technical replicate RSDs, an HTML quality-control / quality-assurance report was generated for each and every dataset.
-A template report and alternative sections were drafted as quarto documents (v 1.5.1)[@allaireQuartoInterfaceQuarto2021].
+A template report and alternative sections were drafted as quarto documents (v 1.5.1) [@allaireQuartoInterfaceQuarto2021].
 From the set of completed analysis steps for the dataset, and which varieties of PCA (all samples, QC removed, outliers removed, etc.), different report sections are included, and written to a temp file, as well as the analysis data itself, so that the report loads only the required dataset SummarizedExperiment object results for display in the report.
 
 
@@ -614,7 +613,7 @@ For each study with multiple datasets, the datasets were ordered by their intern
 As the data were parsed and transformed into R and Bioconductor data structures, some datasets were removed for various reasons (see `r fig_num$label_text('loss-nose-plot')`A).
 The most common reason for removing a dataset was for the dataset having $\lt$ 3 samples (622), which precluded many of the analyses in the pipeline, including calculating relative standard deviations (RSD), sample-sample correlations, and principal component analysis.
 For the same reason, we only kept samples that had at least 10 non-missing feature abundances.
-The next most common was a dataset being classified as "gray PCA" (247), where the ANOVA test of sample scores *vs* SSF returns a missing value, either due to every sample being in it's own SSF, or there being a single SSF.
+The next most common was a dataset being classified as "gray PCA" (247), where the ANOVA test of sample scores *vs* SSF returns a missing value, either due to every sample being in it's own SSF group, or there being a single SSF group.
 Finally, there were the datasets with no feature metabolite abundance data (167).
 
 The counts and reasons for missing feature abundance data are shown in `r fig_num$label_text('loss-nose-plot')`B.
@@ -632,9 +631,9 @@ The other reasons for no data include there being no subject sample factor block
 ```
 
 **`r fig_num$label_caption('loss-nose-plot')`**.
-**A**: Waterfall loss plot showing how many datasets were initially processed (7240), and then how many were removed as the analysis progressed along each stage. No Data: -167, there was no data to construct the summarized experiment object; $\lt$ 3 Samples: -622, datasets had less than three samples after checking that each sample had $\ge 10$ non-missing feature abundances; < 3 Samples After Correlation: -5, datasets had less than three samples after removing samples that generated missing sample-sample correlation values; Gray PCA: -247, datasets that had a single SSF for all samples, or each sample had their own SSF, resulting in missing values in the ANOVA test of SSF vs sample scores on principal components; Analyzed: 6199, the number of datasets analyzed.
+**A**: Waterfall loss plot showing how many datasets were initially processed (7240), and then how many were removed as the analysis progressed along each stage. No Data: -167, there was no data to construct the summarized experiment object; $\lt$ 3 Samples: -622, datasets had less than three samples after checking that each sample had $\ge 10$ non-missing feature abundances; < 3 Samples After Correlation: -5, datasets had less than three samples after removing samples that generated missing sample-sample correlation values; Gray PCA: -247, datasets that had a single SSF group for all samples, or each sample had their own SSF group, resulting in missing values in the ANOVA test of SSF vs sample scores on principal components; Analyzed: 6199, the number of datasets analyzed.
 **B**: Counts of the various reasons that the 167 datasets had "No Data", and therefore couldn't create a summarized experiment object to be used for further analysis.
-This results in `r nrow(not_gray_pca)` useful and analyzable datasets.
+This results in `r nrow(not_gray_pca)` analyzable datasets.
 
 ### Datasets and Their Sizes
 
@@ -701,10 +700,10 @@ Using the following quality statuses:
   * principal components accounting for 90% of the variance;
   * ANOVA test of SSF to PC scores;
 
-we had `{r} format_in_sentence(n_green)` datasets had all **green** statuses; `{r} format_in_sentence(n_yellow)` had one or more **yellow** statuses; and `{r} format_in_sentence(n_red)` had one or more **red** statuses across the evaluations, as shown in `r table_num$label_text('status-colors-table')`. 
-Although the most common category of statuses contain one or more yellow, two sets of statuses there dominate all others: 1) datasets where one or more SSF groupings have only 3 or 4 samples `r alt_format_in_sentence(parsed_percentage_yellow[1, ])`; and 2) datasets where the PCA ANOVA p-value got a status of yellow `r alt_format_in_sentence(parsed_percentage_yellow[2, ])`.
+We had `{r} format_in_sentence(n_green)` datasets with all **green** statuses; `{r} format_in_sentence(n_yellow)` with one or more **yellow** statuses; and `{r} format_in_sentence(n_red)` with one or more **red** statuses across the evaluations, as shown in `r table_num$label_text('status-colors-table')`. 
+Although the most common category of statuses contain one or more yellow, two sets of statuses there dominate all others: 1) datasets where one or more SSF groups have only 3 or 4 samples `r alt_format_in_sentence(parsed_percentage_yellow[1, ])`; and 2) datasets where the PCA ANOVA p-value received a status of yellow `r alt_format_in_sentence(parsed_percentage_yellow[2, ])`.
 In both of those cases, all other statuses are green.
-For the red statuses, the most common category was that the PCA ANOVA p-value has a red status `r alt_format_in_sentence(parsed_percentage_red[1, ])`, or PCA ANOVA red status and SSF groupings with only 3 or 4 samples (yellow) `r alt_format_in_sentence(parsed_percentage_red[2, ])` with all other statuses being green.
+For the red statuses, the most common category was that the PCA ANOVA p-value receiving a red status `r alt_format_in_sentence(parsed_percentage_red[1, ])`, or PCA ANOVA red status and SSF groups with only 3 or 4 samples (yellow) `r alt_format_in_sentence(parsed_percentage_red[2, ])` with all other statuses being green.
 
 **`r table_num$label_caption('status-colors-table')`**.
 Number of datasets with all green across the statuses, one or more yellow statuses, and one or more red statuses.
@@ -768,7 +767,7 @@ Vertical lines indicate the MMR cutoffs used of 0.8 (-0.097 on log10 scale) and 
 
 ### Deriving Data Based Cutoffs
 
-For four of the measures, percent missingness, maximum median RSD, maximum median sample-sample ICI-Kt correation, and principal component that accounts for 90% of the variance, we used the distribution of values itself to determine cutoffs for green, yellow, and red. 
+For four of the measures, percent missingness, maximum median RSD, maximum median sample-sample ICI-Kt correlation, and principal component that accounts for 90% of the variance, we used the distribution of values itself to determine cutoffs for green, yellow, and red. 
 `r fig_num$label_text('data-based-cutoffs-plot')` shows the histogram of the distribution, with the bars colored by whether they fell within the range defined for green, yellow, and red, respectively.
 
 ```{r}
@@ -860,7 +859,7 @@ PCA plots for dataset AN000454.
 **C**: Sample scores on PC1 and PC2, colored by SSF group.
 
 In contrast to dataset AN000454, for AN006863, we were able to verify that including the additional sample data, **cohort**, to the SSFs, would remove the multi-modal distribution of sample scores on PC1 (`r fig_num$label_text('confounding-example-plot-6863')`).
-AN006863 is an analysis of metabolomites from serum of patients with gestational dibetes mellitus (GDM) in the first and second trimester.
+AN006863 is an analysis of metabolites from serum of patients with gestational diabetes mellitus (GDM) in the first and second trimester.
 The original SSFs are a combination of GDM status (GDM and non-GDM), and type of sample (serum).
 However, the values of **cohort** include: First Trimester; First Trimester(External Test); Second Trimester; Second Trimester(External Cohort); Second Trimester(External Test).
 It is likely that for an actual analysis, **cohort** should be included as part of the SSFs.
@@ -886,8 +885,8 @@ Examining all of the datasets where a likely confound was detected, there were `
 We used a combination of sample distances based on ICI-Kt correlation (1 - ICI-Kt), and sample name text differences using Jaccard indices of q-grams (1 - Jaccard-index(q-gram)), along with ordering by hierarchical clustering of the ICI-Kt correlations to detect likely technical replicates (see the example with three technical replicates in `r fig_num$label_text('technical-replicates-plot')`A and B).
 With likely technical replicates detected, we calculated RSD of both technical replicates and SSF grouped samples (technical replicate RSD and total RSD, respectively).
 The median technical replicate and total RSD values from each dataset are shown in `r fig_num$label_text('technical-replicates-plot')`C.
-As expected, the mode of the technical replicate RSD is much lower than the total RSD (`r format(useful_rsd_modes$tr_mode, digits = 3)` *vs* `r format(useful_rsd_modes$total_mode, digits = 3)`), implying that methods for detecting them are likely correct (if somewhat conservative).
-With the technical replicate RSD and total RSD available for `r nrow(useful_rsd_diffs)` datasets, we can subtract them to determine the RSD due to non-technical sources (mode of `r format(useful_rsd_modes$nt_mode, digits = 3)`).
+As expected, the mode of the technical replicate RSD is much lower than the total RSD (`r print_mode_ci(useful_rsd_modes$tr_mode)` *vs* `r print_mode_ci(useful_rsd_modes$total_mode)`), implying that methods for detecting them are likely correct (if somewhat conservative).
+With the technical replicate RSD and total RSD available for `r nrow(useful_rsd_diffs)` datasets, we can subtract them to determine the RSD due to non-technical sources (mode of `r print_mode_ci(useful_rsd_modes$nt_mode)`).
 
 ```{r}
 #| label: technical-replicates-plot
@@ -946,18 +945,21 @@ We do note that a full half of that compute time (48 hours) is for the sample-sa
 
 ## Discussion & Conclusions
 
-We have conducted a quality control and quality assessment (QC/QA) of all datasets available in the Metabolomics Workbench, where we primarily focussed at the level of individual samples across experimental conditions.
+We have conducted a quality control and quality assessment (QC/QA) of all datasets available in the Metabolomics Workbench, where we primarily focused at the level of individual samples across experimental conditions.
 Overall, the quality of datasets appear to be relatively high, with the majority (75%) having a green or yellow overall status, and a quarter of those we analyzed having one or more red statuses.
 Considering the overall status is derived **not** from a majority voting, but rather whether all categories are green, one or more yellow statuses are present, and one or more red statuses are present, this high a fraction with green and yellow overall is an excellent result.
 While this may seem alarming to some, we are optimistic about the ability to trust the results of analyses of MW deposited datasets and the ability to reanalyze MW deposited datasets.
+
+Also, we have derived several quality assessment criteria from the datasets themselves that may have general utility for assessing dataset quality to determine if analytical detection or even a whole experiment should be repeated. 
+In particular, the 95% confidence interval of technical replicates should be useful for these purposes. We also encourage the collection of technical replicates in metabolomics studies, since technical replicates have many QC/QA applications.
 
 All of the genomic read based -omics methods (DNA and RNA-seq, and their derivations), have various base-read quality metrics, such as the phred-score [@ewingBasecallingAutomatedSequencer1998].
 Metabolomics, in contrast, has no single accepted quality score of the measurements themselves.
 Potential scores could be derived from the signal-to-noise ratio, frequently used in mass-spectrometry, however; it is generally reported as a cutoff to determine which peaks are real or useful, and is only reported a single time in the manuscript where the results have been presented.
 Another potential metric could be the relative standard deviation (RSD) or coefficient of variation (CV), calculated for each peak across scans when available (see [@flightScanCentricFrequencyBasedMethod2022]) or even across samples of the same condition when not.
-To our knowledge, neither singal-to-noise nor RSD are routinely reported for each measurement in metabolomics data, and there is no field appropriate to hold that data in the current mwtab file format.
+To our knowledge, neither signal-to-noise nor RSD are routinely reported for each measurement in metabolomics data, and there is no standard metadata field appropriate to hold these values in the current mwtab file format.
 In this work, we calculated feature wise RSD's across samples within the same subject-sample-factors (SSFs) before and after normalization to provide information about whether the median abundance normalization performed was appropriate, and to provide a measure of total variance, technical variance, and non-technical variance where possible.
-This was the only feature level quality assesement possible due to the lack of other feature level quality measurements.
+This was the only feature-level quality assessment possible due to the lack of other feature-level quality measurements.
 
 In contrast to many other data repositories, the MW divides the sample metadata fields into explicit SSFs that ideally denote the experimental design (geno-, pheno-, or metabo-type) and additional sample data.
 This made the overall QC/QA analysis much easier.
@@ -977,6 +979,12 @@ Also, given that many of the metrics are not actually specific to metabolomics d
 
 Primary outputs of this work (CSV file of dataset metadata and statuses, HTML reports, and RDS files of summarized experiments) have been made available on Zenodo [@flightEvaluationQualityDeposited2026].
 The code and manuscript are available on GitHub at https://github.com/MoseleyBioinformaticsLab/manuscript.metabolomicsQCQA, and Zenodo [**ref**].
+
+## Funding 
+
+This research was funded by the National Science Foundation, grant number 2020026 (PI Moseley) and by the National Institutes of Health, grant number 1R03LM014928-01 (PI Moseley). 
+The content is solely the responsibility of the authors and does not necessarily represent the official views of the National Science Foundation nor the National Institutes of Health.
+
 
 ## Acknowledgements
 

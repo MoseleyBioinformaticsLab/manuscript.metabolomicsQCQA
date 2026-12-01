@@ -4,16 +4,16 @@ calculate_losses_at_steps = function(sets_qc_color) {
   n_total = nrow(sets_qc_color)
 
   stopped_se = n_each |>
-    dplyr::filter(completed_steps %in% "none", is.na(failed_steps)) |>
+    dplyr::filter(completed_steps2 %in% "none", is.na(failed_steps2)) |>
     dplyr::pull(n)
   stopped_n3 = n_each |>
     dplyr::filter(
-      completed_steps %in% "se; dynamic_range",
-      failed_steps %in% "none"
+      completed_steps2 %in% "se; dynamic_range",
+      failed_steps2 %in% "none"
     ) |>
     dplyr::pull(n)
   stopped_correlation_n3 = n_each |>
-    dplyr::filter(failed_steps %in% "correlation") |>
+    dplyr::filter(failed_steps2 %in% "correlation") |>
     dplyr::pull(n)
   gray_pca = sum(sets_qc_color$pca_anova_pvalue_status %in% "gray")
 
@@ -48,9 +48,9 @@ create_nose_reasons_bar_plot = function(sets_qc_color) {
   # tar_load(sets_qc_color); tar_source("R");
   n_each = summarize_qc_results_table(sets_qc_color, group_none = "no")
   none_steps = n_each |>
-    dplyr::filter(completed_steps %in% "none") |>
+    dplyr::filter(completed_steps2 %in% "none") |>
     dplyr::arrange(n) |>
-    dplyr::mutate(reason = factor(failed_why, levels = failed_why))
+    dplyr::mutate(reason = factor(failed_why2, levels = failed_why2))
   nose_histogram_plot = none_steps |>
     ggplot(aes(x = n, y = reason)) +
     geom_col() +
@@ -570,51 +570,55 @@ calculate_mode = function(values) {
 
 bootstrap_mode = function(values, n_boot = 1000) {
   values = values[!is.na(values)]
-  density_estimate = stats::density(values)
-  mode_value = density_estimate$x[which.max(density_estimate$y)]
+  mode_value = calculate_mode(values)
 
   boot_estimates = numeric(n_boot)
 
   for (iboot in seq_len(n_boot)) {
     boot_values = sample(values, length(values), replace = TRUE)
-    boot_density_estimate = stats::density(boot_values)
-    boot_estimates[iboot] = boot_density_estimate$x[which.max(
-      boot_density_estimate$y
-    )]
+    boot_estimates[iboot] = calculate_mode(boot_values)
   }
-  list(mode = mode_value, n_values = length(values), boot_dist = boot_estimates)
+  out_table = tibble::tibble(
+    mode = mode_value,
+    n_values = length(values),
+    n_bootstrap = n_boot,
+    boot_dist = list(boot_estimates),
+    ci = list(quantile(boot_estimates, c(0.025, 0.975)))
+  )
+  out_table
 }
+
 
 calculate_rsd_modes = function(sets_qc_confounds_rsd, measurement = "no") {
   if (measurement %in% "no") {
     if ("non_technical_rsd" %in% names(sets_qc_confounds_rsd)) {
       rsd_modes = sets_qc_confounds_rsd |>
-        dplyr::summarise(
-          tr_mode = calculate_mode(technical_replicate_rsd_median),
-          total_mode = calculate_mode(total_rsd_median),
-          nt_mode = calculate_mode(non_technical_rsd)
+        dplyr::reframe(
+          tr_mode = bootstrap_mode(technical_replicate_rsd_median),
+          total_mode = bootstrap_mode(total_rsd_median),
+          nt_mode = bootstrap_mode(non_technical_rsd)
         )
     } else {
       rsd_modes = sets_qc_confounds_rsd |>
-        dplyr::summarise(
-          tr_mode = calculate_mode(technical_replicate_rsd_median),
-          total_mode = calculate_mode(total_rsd_median)
+        dplyr::reframe(
+          tr_mode = bootstrap_mode(technical_replicate_rsd_median),
+          total_mode = bootstrap_mode(total_rsd_median)
         )
     }
   } else if (measurement %in% "yes") {
     if ("non_technical_rsd" %in% names(sets_qc_confounds_rsd)) {
       rsd_modes = sets_qc_confounds_rsd |>
-        dplyr::summarise(
-          tr_mode = calculate_mode(technical_replicate_rsd_median),
-          total_mode = calculate_mode(total_rsd_median),
-          nt_mode = calculate_mode(non_technical_rsd),
+        dplyr::reframe(
+          tr_mode = bootstrap_mode(technical_replicate_rsd_median),
+          total_mode = bootstrap_mode(total_rsd_median),
+          nt_mode = bootstrap_mode(non_technical_rsd),
           .by = measurement_type
         )
     } else {
       rsd_modes = sets_qc_confounds_rsd |>
         dplyr::summarise(
-          tr_mode = calculate_mode(technical_replicate_rsd_median),
-          total_mode = calculate_mode(total_rsd_median),
+          tr_mode = bootstrap_mode(technical_replicate_rsd_median),
+          total_mode = bootstrap_mode(total_rsd_median),
           .by = measurement_type
         )
     }
@@ -656,6 +660,15 @@ create_non_technical_rsd_plot = function(non_technical_rsd) {
   wide_rsd_plot
 }
 
+
+print_mode_ci = function(mode_df) {
+  # mode_df = useful_rsd_modes$tr_mode
+
+  glue::glue_data(
+    mode_df,
+    "{format(mode, digits = 3)} ({format(ci[[1]][1], digits = 3)} - {format(ci[[1]][2], digits = 3)})"
+  )
+}
 
 create_percent_missingness_plot = function(not_gray_pca) {
   # tar_load(not_gray_pca)
