@@ -103,7 +103,14 @@ sets_map = tar_map(
     tr_pca,
     sets_calculate_tr_total_rsd(se_pca, sets_qc_color) #14
   ),
-  tar_target(se_confounded, sets_grab_confounded(se_pca, not_gray_pca)) #15
+  tar_target(se_confounded, sets_grab_confounded(se_pca, not_gray_pca)), #15
+  tar_target(se_techreps, sets_filter_has_techreplicates(se_pca, not_gray_pca)) #16
+)
+
+se_techreps_all_t = tar_combine(
+  se_techreps_all,
+  sets_map[[16]],
+  command = c(!!!.x)
 )
 
 se_negative_information_t = tar_combine(
@@ -481,6 +488,7 @@ list(
   processed_t,
   processed_group_t,
   sets_map,
+  se_techreps_all_t,
   se_mmr_combine_t,
   se_negative_information_t,
   se_qc_combine_t,

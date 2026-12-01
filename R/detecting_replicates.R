@@ -375,3 +375,10 @@ calculate_rsd_differences = function(sets_qc_color_rsd) {
     dplyr::filter_out(non_technical_rsd <= 0)
   has_rsd
 }
+
+sets_filter_has_techreplicates = function(sets_pca, useful_rsd_diffs) {
+  # sets_pca = tar_read(se_pca_g01); tar_load(useful_rsd_diffs); tar_source("R")
+  tmp_present = base::intersect(names(sets_pca), useful_rsd_diffs$internal_id)
+  out_pca = sets_pca[tmp_present]
+  out_pca
+}
