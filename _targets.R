@@ -104,7 +104,10 @@ sets_map = tar_map(
     sets_calculate_tr_total_rsd(se_pca, sets_qc_color) #14
   ),
   tar_target(se_confounded, sets_grab_confounded(se_pca, not_gray_pca)), #15
-  tar_target(se_techreps, sets_filter_has_techreplicates(se_pca, not_gray_pca)) #16
+  tar_target(
+    se_techreps,
+    sets_filter_has_techreplicates(se_pca, useful_rsd_diffs)
+  ) #16
 )
 
 se_techreps_all_t = tar_combine(
