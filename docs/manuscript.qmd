@@ -966,6 +966,8 @@ In addition, genomic, transcriptomic, and proteomic samples have measures of the
 Metabolomics, in contrast, has no way to assess either quality or quantity prior to running the sample on the instrument.
 Therefore, being able to assess sample quality 
 
+**Highlight that many datasets have varying dynamic range, and therefore we want a correlation method that doesn't care, i.e. ICI-Kt, and point back to that manuscript.**
+
 In contrast to many other data repositories, the MW divides the sample metadata fields into explicit SSFs that ideally denote the experimental design (geno-, pheno-, or metabo-type) and additional sample data.
 This made the overall QC/QA analysis much easier.
 However, as the results demonstrate, there seems to be some confusion for data depositors as to which metadata should be included as SSF *vs* additional sample data.

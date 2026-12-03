@@ -1,4 +1,7 @@
-detect_technical_replicate_samples = function(se_data) {
+detect_technical_replicate_samples = function(
+  se_data,
+  string_method = "cosine"
+) {
   # possible replicate datasets to work with:
   #  AN001764 - no replicate in the metadata; THIS IS NOT ACTUALLY REPLICATES GROUPING TOGETHER!
   #  AN004485 - has biological replicate in metadata;
@@ -381,4 +384,118 @@ sets_filter_has_techreplicates = function(sets_pca, useful_rsd_diffs) {
   tmp_present = base::intersect(names(sets_pca), useful_rsd_diffs$internal_id)
   out_pca = sets_pca[tmp_present]
   out_pca
+}
+
+
+check_what_limits_for_technical_replicates = function(se_techreps_all) {
+  # tar_load(se_techreps_all); tar_source("R")
+
+  se_dists = purrr::map(
+    se_techreps_all,
+    calculate_sample_distances,
+    string_method = "lv",
+    cor_sd_limit = 2.25,
+    .progress = TRUE
+  )
+}
+
+calculate_sample_distances = function(
+  se_data,
+  string_method = "cosine",
+  cor_sd_limit = 2.5,
+  string_sd_limit = 2
+) {
+  # se_data = se_techreps_all[[1]]; string_method = "lv"; cor_sd_limit = 2.5; string_sd_limit = 2
+  # se_data = se_techreps_all[[6]]; string_method = "lv"; cor_sd_limit = 2.25; string_sd_limit = 2
+  has_qc = FALSE
+  se_vardata = get_vardata(se_data)
+  se_vardata = se_vardata |>
+    dplyr::filter(is.na(removed))
+
+  use_pca = get_last_pca(se_data)
+  if (any(se_vardata$experiment_or_qc %in% "qc")) {
+    has_qc = TRUE
+    qc_samples = se_vardata |>
+      dplyr::filter(experiment_or_qc %in% "qc", is.na(removed)) |>
+      dplyr::pull(sample_id)
+    if (length(qc_samples) > 2) {
+      use_pca = get_last_pca(se_data, "yes")
+    }
+  }
+
+  se_ici = get_specific_metadata(se_data, "icikt")$cor
+  ici_square = ICIKendallTau::long_df_2_cor_matrix(se_ici)
+
+  ici_order = use_pca$order$ici_order
+  ici_square = ici_square[ici_order, ici_order]
+  string_dist = calculate_stringdist_distances(ici_order, string_method)
+  ici_dist = 1 - ici_square
+
+  order_data = use_pca$order$dendrogram$indices
+  ici_dist = ici_dist[order_data, order_data]
+  string_dist = string_dist[order_data, order_data]
+
+  ici_df = ICIKendallTau::cor_matrix_2_long_df(ici_dist) |>
+    dplyr::mutate(cor_dist = cor)
+  string_df = ICIKendallTau::cor_matrix_2_long_df(string_dist) |>
+    dplyr::mutate(string_dist = cor)
+
+  dist_df = dplyr::left_join(
+    ici_df[, c("s1", "s2", "cor_dist")],
+    string_df[, c("s1", "s2", "string_dist")],
+    by = c("s1", "s2")
+  )
+
+  dist_df = dist_df |>
+    dplyr::filter(!(s1 == s2))
+
+  extra_label = purrr::map_chr(seq_len(nrow(dist_df)), \(in_row) {
+    paste0(sort(c(dist_df$s1[in_row], dist_df$s2[in_row])), collapse = ":")
+  })
+
+  dist_df = dist_df[!duplicated(extra_label), ]
+
+  dist_summary = dist_df |>
+    dplyr::summarise(
+      sd_cor = sd(cor_dist),
+      mean_cor = mean(cor_dist),
+      sd_string = sd(string_dist),
+      mean_string = mean(string_dist),
+      limit_cor = mean_cor - (cor_sd_limit * sd_cor),
+      limit_string = max(c(
+        min(string_dist),
+        mean_string - (string_sd_limit * sd_string)
+      ))
+    )
+
+  dist_df = dist_df |>
+    dplyr::mutate(
+      replicate = dplyr::case_when(
+        cor_dist <= dist_summary$limit_cor &
+          string_dist <= dist_summary$limit_string ~ 1,
+        TRUE ~ 0
+      )
+    )
+
+  if (sum(dist_df$replicate) == 0) {
+    grouped_df = NULL
+  } else {
+    replicate_nodes = dist_df |>
+      dplyr::filter(replicate == 1) |>
+      dplyr::transmute(from = s1, to = s2) |>
+      tidygraph::as_tbl_graph()
+
+    communities = replicate_nodes |>
+      igraph::as.igraph() |>
+      igraph::cluster_walktrap()
+
+    grouped_list = split(communities$names, communities$membership)
+    grouped_df = purrr::imap(grouped_list, \(in_group, in_id) {
+      tibble::tibble(sample_id = in_group, replicate = in_id)
+    }) |>
+      purrr::list_rbind() |>
+      dplyr::arrange(sample_id, replicate)
+  }
+
+  list(dist = dist_df, summary = dist_summary, replicates = grouped_df)
 }
