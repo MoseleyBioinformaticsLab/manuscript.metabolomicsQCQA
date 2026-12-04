@@ -399,10 +399,10 @@ check_what_limits_for_technical_replicates = function(se_techreps_all) {
   )
 }
 
-calculate_sample_distances = function(
+detect_technical_replicate_samples_lv_graph = function(
   se_data,
-  string_method = "cosine",
-  cor_sd_limit = 2.5,
+  string_method = "lv",
+  cor_sd_limit = 2.25,
   string_sd_limit = 2
 ) {
   # se_data = se_techreps_all[[1]]; string_method = "lv"; cor_sd_limit = 2.5; string_sd_limit = 2
@@ -491,11 +491,19 @@ calculate_sample_distances = function(
 
     grouped_list = split(communities$names, communities$membership)
     grouped_df = purrr::imap(grouped_list, \(in_group, in_id) {
-      tibble::tibble(sample_id = in_group, replicate = in_id)
+      tibble::tibble(
+        sample_id = in_group,
+        replicate_group = paste0("technical_replicate_", in_id)
+      )
     }) |>
       purrr::list_rbind() |>
-      dplyr::arrange(sample_id, replicate)
+      dplyr::arrange(sample_id, replicate_group)
   }
 
-  list(dist = dist_df, summary = dist_summary, replicates = grouped_df)
+  list(
+    dist = dist_df,
+    summary = dist_summary,
+    replicates = grouped_df,
+    has_qc = has_qc
+  )
 }

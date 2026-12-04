@@ -448,9 +448,9 @@ check_technical_replicates = function(se_data, use_defaults) {
     ))
   }
 
-  replicate_df = detect_technical_replicate_samples(se_data)
+  replicate_info_list = detect_technical_replicate_samples_lv_graph(se_data)
 
-  if (is.null(replicate_df)) {
+  if (is.null(replicate_info_list$replicates)) {
     return(list(
       technical_replicates_detected = "no",
       technical_replicates_status = "red",
@@ -463,11 +463,26 @@ check_technical_replicates = function(se_data, use_defaults) {
     technical_replicates_metadata = "replicate_group"
   }
 
-  se_metadata = get_vardata(se_data)
+  n_rep = nrow(replicate_info_list$replicates)
+  n_sample = length(unique(unlist(replicate_info_list$dist[, c("s1", "s2")])))
 
-  tmp_metadata = dplyr::left_join(
-    replicate_df |> dplyr::select(sample_id),
-    se_metadata,
+  if (replicate_info_list$has_qc) {
+    technical_replicates_status = "green"
+  } else {
+    if ((n_rep / n_sample) >= 0.5) {
+      technical_replicates_status = "green"
+    }
+  }
+
+  replicate_df = replicate_info_list$replicates
+  se_metadata = get_vardata(se_data)
+  tmp_metadata = se_metadata |>
+    dplyr::filter(sample_id %in% replicate_df$sample_id) |>
+    dplyr::arrange(ssf)
+
+  replicate_df = dplyr::left_join(
+    tmp_metadata |> dplyr::select(sample_id),
+    replicate_df,
     by = "sample_id"
   )
 
@@ -488,10 +503,10 @@ check_technical_replicates = function(se_data, use_defaults) {
       ) |>
       dplyr::pull(factor)
   )
-  compare_factors = base::intersect(compare_factors, names(tmp_metadata))
+  compare_factors = base::intersect(compare_factors, names(se_metadata))
 
   matches_t_reps = purrr::map_lgl(compare_factors, \(in_factor) {
-    tmp_rle = rle_2_df(rle(tmp_metadata[[in_factor]]))
+    tmp_rle = rle_2_df(rle(se_metadata[[in_factor]]))
     identical(t_rep_rle$length, tmp_rle$length)
   })
 
