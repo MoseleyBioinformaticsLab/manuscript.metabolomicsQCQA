@@ -958,7 +958,7 @@ create_pca_example_plots = function(se_data, out_file = NULL, ...) {
 }
 
 
-get_last_pca = function(se_data, keep_qc = "no") {
+get_last_pca_check_qc = function(se_data, keep_qc = "no") {
   pca_data = get_specific_metadata(se_data, "pca_groups")
   last_run = check_qc_outputs(se_data)
   if (keep_qc %in% "no") {
@@ -967,6 +967,18 @@ get_last_pca = function(se_data, keep_qc = "no") {
     last_run$pca = last_run$pca[last_run$pca %in% c("all", "not_outlier")]
     pca_index = last_run$pca[length(last_run$pca)]
   }
+  pca_data_use = pca_data[[pca_index]]
+
+  pca_data_use
+}
+
+
+get_last_pca = function(se_data) {
+  pca_data = get_specific_metadata(se_data, "pca_groups")
+  last_run = check_qc_outputs(se_data)
+
+  pca_index = last_run$pca[length(last_run$pca)]
+
   pca_data_use = pca_data[[pca_index]]
 
   pca_data_use

@@ -412,14 +412,14 @@ detect_technical_replicate_samples_lv_graph = function(
   se_vardata = se_vardata |>
     dplyr::filter(is.na(removed))
 
-  use_pca = get_last_pca(se_data)
+  use_pca = get_last_pca_check_qc(se_data)
   if (any(se_vardata$experiment_or_qc %in% "qc")) {
     has_qc = TRUE
     qc_samples = se_vardata |>
       dplyr::filter(experiment_or_qc %in% "qc", is.na(removed)) |>
       dplyr::pull(sample_id)
     if (length(qc_samples) > 2) {
-      use_pca = get_last_pca(se_data, "yes")
+      use_pca = get_last_pca_check_qc(se_data, "yes")
     }
   }
 
