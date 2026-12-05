@@ -98,60 +98,19 @@ create_dataset_sizes_plot = function(sets_qc_color) {
 create_technical_replicate_plot = function(se_data) {
   # se_pca = tar_read(se_pca_g01);  se_data = se_pca[["AN006191"]];  tar_source("R")
 
-  pca_data = get_specific_metadata(se_data, "pca_groups")
+  replicate_list_info = detect_technical_replicate_samples_lv_graph(se_data)
   se_ici = get_specific_metadata(se_data, "icikt")$cor
   ici_square = ICIKendallTau::long_df_2_cor_matrix(se_ici)
 
-  last_run = check_qc_outputs(se_data)
-
-  if (is.null(last_run$pca)) {
-    return(NULL)
-  }
-  pca_index = last_run$pca[length(last_run$pca)]
-  pca_data_use = pca_data[[pca_index]]
+  pca_data_use = get_last_pca(se_data)
 
   ici_order = pca_data_use$order$ici_order
   ici_square = ici_square[ici_order, ici_order]
-  string_dist = calculate_stringdist_distances(ici_order, "cosine")
-  ici_dist = 1 - ici_square
 
   order_data = pca_data_use$order$dendrogram$indices
-  ici_dist = ici_dist[order_data, order_data]
-  string_dist = string_dist[order_data, order_data]
-
-  ici_df = ICIKendallTau::cor_matrix_2_long_df(ici_dist) |>
-    dplyr::mutate(cor_dist = cor)
-  string_df = ICIKendallTau::cor_matrix_2_long_df(string_dist) |>
-    dplyr::mutate(string_dist = cor)
-
-  dist_df = dplyr::left_join(
-    ici_df[, c("s1", "s2", "cor_dist")],
-    string_df[, c("s1", "s2", "string_dist")],
-    by = c("s1", "s2")
-  )
-
-  dist_df = dist_df |>
-    dplyr::filter(!(s1 == s2))
-
-  dist_summary = dist_df |>
-    dplyr::summarise(
-      sd_cor = sd(cor_dist),
-      mean_cor = mean(cor_dist),
-      sd_string = sd(string_dist),
-      mean_string = mean(string_dist),
-      limit_cor = mean_cor - (2.5 * sd_cor),
-      limit_string = mean_string - (1 * sd_string)
-    )
-
-  dist_df = dist_df |>
-    dplyr::mutate(
-      replicate = dplyr::case_when(
-        cor_dist <= dist_summary$limit_cor &
-          string_dist <= dist_summary$limit_string ~ 1,
-        TRUE ~ 0
-      )
-    )
-
+  dist_df = replicate_list_info$dist
+  dist_summary = replicate_list_info$summary
+  replicate_df = replicate_list_info$replicates
   rep_df = dist_df |>
     dplyr::filter(replicate == 1)
 
@@ -164,93 +123,12 @@ create_technical_replicate_plot = function(se_data) {
     geom_point(data = rep_df, color = "red", alpha = 0.2) +
     labs(x = "Correlation Distance", y = "String Distance")
 
-  dist_rle = rle_2_df(rle(dist_df$replicate))
-
-  dist_rle$locs = vector(mode = "list", length = nrow(dist_rle))
-
-  if (!any(dist_rle$value == 1)) {
-    return(NULL)
-  }
-
-  for (irow in seq_len(nrow(dist_rle))) {
-    if (irow == 1) {
-      dist_rle$locs[[irow]] = seq(1, dist_rle$length[irow])
-    } else {
-      prev_loc = dist_rle[irow - 1, ]
-      start_loc = prev_loc$locs[[1]][prev_loc$length] + 1
-      dist_rle$locs[[irow]] = seq(
-        start_loc,
-        start_loc + dist_rle$length[irow] - 1
-      )
-    }
-  }
-  dist_rle = dist_rle |>
-    dplyr::filter(value == 1)
-  dist_rle$replicate_group = paste0("r", seq_len(nrow(dist_rle)))
-
-  replicate_samples = purrr::map(
-    dist_rle$locs,
-    \(in_loc) {
-      tmp_df = dist_df[in_loc, ]
-      sort(unique(unlist(tmp_df[, c("s1", "s2")])))
-    }
-  ) |>
-    unique()
-  names(replicate_samples) = paste0(
-    "technical_replicate_",
-    seq_len(length(replicate_samples))
-  )
-  replicate_df = tibble::enframe(
-    replicate_samples,
-    name = "replicate_group",
-    value = "sample_id"
-  ) |>
-    tidyr::unnest(cols = sample_id)
-
-  uniq_rep = tibble::tibble(
-    replicate_group = unique(replicate_df$replicate_group)
-  ) |>
-    dplyr::mutate(
-      group = paste0(
-        "g_",
-        stringr::str_pad(
-          seq_len(length(replicate_group)),
-          2,
-          side = "left",
-          pad = "0"
-        )
-      )
-    )
-
   tmp_df = data.frame(sample_id = ici_order)
   replicate_df = dplyr::left_join(tmp_df, replicate_df, by = "sample_id")
-  replicate_df = dplyr::left_join(
-    replicate_df,
-    uniq_rep,
-    by = "replicate_group"
-  )
-  rep_groups = unique(replicate_df$group)
-  n_reps = length(rep_groups)
-
-  rep_colors = scales::viridis_pal()(n_reps)
-  names(rep_colors) = rep_groups
-
-  heatmap_colors = list(
-    group = rep_colors
-  )
-
-  left_var = ComplexHeatmap::HeatmapAnnotation(
-    df = replicate_df[, "group", drop = FALSE],
-    col = heatmap_colors,
-    which = "row",
-    show_annotation_name = FALSE
-  )
-  bottom_var = ComplexHeatmap::HeatmapAnnotation(
-    df = replicate_df[, "group", drop = FALSE],
-    col = heatmap_colors,
-    which = "column",
-    show_legend = FALSE
-  )
+  replicate_df = replicate_df |>
+    dplyr::mutate(
+      short_rep = gsub("technical_replicate_", "r_", replicate_group)
+    )
 
   n_value = 40
   cor_colors = circlize::colorRamp2(
@@ -262,7 +140,7 @@ create_technical_replicate_plot = function(se_data) {
     col = cor_colors,
     name = "ICI-Kt",
     show_column_names = FALSE,
-    row_labels = replicate_df$group,
+    row_labels = replicate_df$short_rep,
     show_row_names = TRUE,
     cluster_columns = pca_data_use$order$dendrogram$dendrogram,
     cluster_rows = pca_data_use$order$dendrogram$dendrogram,
@@ -1069,4 +947,59 @@ render_colored_cutoffs_plots = function(colored_cutoffs_plots) {
 
     list(file = file_path, digest = digest::digest(file_path, algo = "md5"))
   })
+}
+
+plot_overall_proportion_status_by_time = function(not_gray_pca) {
+  # tar_load(not_gray_pca); tar_source("R")
+  use_colors = create_color_list()
+  use_formats = c("Ymd", "mdY", "%m, %d, %Y, %I:%M %p")
+
+  date_status = not_gray_pca |>
+    dplyr::select(overall_status, created_on) |>
+    dplyr::mutate(
+      created_date = lubridate::parse_date_time(
+        created_on,
+        orders = use_formats
+      ),
+      year = lubridate::year(created_date) |> as.integer()
+    )
+
+  date_summary = date_status |>
+    dplyr::summarise(n_status = dplyr::n(), .by = c(year, overall_status)) |>
+    dplyr::mutate(frac_status = n_status / sum(n_status), .by = year) |>
+    dplyr::arrange(year) |>
+    dplyr::mutate(
+      `Overall Status` = factor(
+        overall_status,
+        levels = c("green", "yellow", "red")
+      ),
+      year2 = as.character(year)
+    )
+
+  raw_plot = date_summary |>
+    ggplot(aes(
+      x = year2,
+      y = n_status,
+      fill = `Overall Status`
+    )) +
+    geom_col() +
+    scale_fill_manual(values = use_colors) +
+    labs(x = "Year", y = "N-Status") +
+    theme(legend.position = "top") +
+    scale_y_continuous(expand = expansion(mult = c(0.01, 0.1)))
+
+  frac_plot = date_summary |>
+    ggplot(aes(
+      x = year2,
+      y = frac_status,
+      fill = `Overall Status`
+    )) +
+    geom_col() +
+    scale_fill_manual(values = use_colors) +
+    labs(x = "Year", y = "Fraction-Status") +
+    theme(legend.position = "top") +
+    scale_y_continuous(expand = expansion(mult = c(0.01, 0.1)))
+
+  # add the fractions as a second plot as well
+  list(raw = raw_plot, frac = frac_plot)
 }

@@ -376,6 +376,11 @@ figures_tables_t = tar_assign({
   ) |>
     tar_target()
 
+  overall_status_with_time_plot = plot_overall_proportion_status_by_time(
+    not_gray_pca
+  ) |>
+    tar_target()
+
   colored_cutoffs_files = render_colored_cutoffs_plots(colored_cutoffs_plots) |>
     tar_target()
 

@@ -234,7 +234,7 @@ Use of the targets package greatly sped up the many development and testing cycl
 `r fig_num$label_text('overall-pipeline-plot')` provides an overview of the QC/QA analysis pipeline. 
 Individual analysis steps of the pipeline are described below.
 
-![](../resources/qcqa_pipeline_pipeline_lucid_2026-11-05.png)
+![](../resources/qcqa_pipeline_lucid_2026-12-03.png)
 
 **`r fig_num$label_caption('overall-pipeline-plot')`**.
 Overview of the QC/QA pipeline, starting from repaired and harmonized data ingestion, to generation of HTML reports.
