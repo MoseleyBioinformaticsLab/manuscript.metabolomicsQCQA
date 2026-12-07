@@ -542,7 +542,8 @@ create_output_for_metadata_table = function(se_data) {
   # se_pca = tar_read(se_pca_g01); se_data = se_pca[["AN006863"]]; tar_source("R")
   se_metadata = get_vardata(se_data)
   se_table_data = se_metadata |>
-    dplyr::select(sample_id, cohort, group, sample_source, ssf)
+    dplyr::select(sample_id, group, sample_source, ssf, cohort) |>
+    dplyr::slice_head(n = 2)
 }
 
 

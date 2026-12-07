@@ -105,6 +105,7 @@ supp_fig_num = readRDS(here::here("docs/supp_figs.rds"))
 #| label: load-plots
 fig_num$increment(c(
   "overall-pipeline-plot",
+  'example-ssf-data',
   "loss-nose-plot", 
 "dataset-sizes-plot",
 "status-heatmap-plot",
@@ -584,6 +585,13 @@ The presence of multi-modality is a possible indicator of the presence of a conf
 For each SSF group, their test p-values are adjusted for the multiple comparisons across all PCs using the Dunn-Bonferroni correction. 
 Combined p-values are calculated using Fishers method (using the poolr package v 1.2.0 [@cinarPoolrPackageCombining2022]).
 A combined p-value $\le$ 0.05 on PC1 or PC2 indicates a likely confounding factor.
+
+`r fig_num$label_text('example-ssf-data')` shows the SSF data as a JSON string from the mwtab JSON file (left) and how the same data is converted to tabular form within R (right).
+In this example, there are two samples, E0EL, and E0LH, with the group defined as "GDM", and the sample source as "Serum".
+The experimenters defined those as the actual subject sample factors (SSF).
+There is also additional sample data for each of those, the cohort, which is defined as "First Trimester" for both samples.
+
+![](../resources/example_ssf_data.png)
 
 For each dataset with a likely confounding factor, any available additional sample data factors were checked to see if they alone or in combination with the SSF created sample groups that did not result in multi-modal distributions on PC1 and PC2.
 Additionally, the ANOVA p-value of additional factor group PC scores against the factor groupings are also checked.
