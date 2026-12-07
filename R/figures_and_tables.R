@@ -527,7 +527,7 @@ create_non_technical_rsd_plot = function(non_technical_rsd) {
     dplyr::mutate(text_val = format(mode, digits = 2), x = 0.9)
   wide_rsd_plot = wide_rsd |>
     ggplot(aes(x = RSD, y = Type)) +
-    geom_sina() +
+    geom_sina(alpha = 0.1) +
     geom_boxplot(alpha = 0) +
     geom_text(
       data = wide_rsd_summary,
@@ -536,6 +536,13 @@ create_non_technical_rsd_plot = function(non_technical_rsd) {
     )
 
   wide_rsd_plot
+}
+
+create_output_for_metadata_table = function(se_data) {
+  # se_pca = tar_read(se_pca_g01); se_data = se_pca[["AN006863"]]; tar_source("R")
+  se_metadata = get_vardata(se_data)
+  se_table_data = se_metadata |>
+    dplyr::select(sample_id, cohort, group, sample_source, ssf)
 }
 
 

@@ -1,0 +1,2659 @@
+[
+	{
+		"id": "landauTargetsPackageDynamic2021a",
+		"type": "article-journal",
+		"abstract": "Landau, W. M., (2021). The targets R package: a dynamic Make-like function-oriented pipeline toolkit for reproducibility and high-performance computing. Journal of Open Source Software, 6(57), 2959, https://doi.org/10.21105/joss.02959",
+		"citation-key": "landauTargetsPackageDynamic2021a",
+		"container-title": "Journal of Open Source Software",
+		"DOI": "10.21105/joss.02959",
+		"ISSN": "2475-9066",
+		"issue": "57",
+		"language": "en",
+		"page": "2959",
+		"source": "joss.theoj.org",
+		"title": "The targets R package: a dynamic Make-like function-oriented pipeline toolkit for reproducibility and high-performance computing",
+		"title-short": "The targets R package",
+		"URL": "https://joss.theoj.org/papers/10.21105/joss.02959",
+		"volume": "6",
+		"author": [
+			{
+				"family": "Landau",
+				"given": "William Michael"
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2022",
+					9,
+					27
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2021",
+					1,
+					15
+				]
+			]
+		}
+	},
+	{
+		"id": "flightScanCentricFrequencyBasedMethod2022",
+		"type": "article-journal",
+		"abstract": "We present a novel, scan-centric method for characterizing peaks from direct injection multi-scan Fourier transform mass spectra of complex samples that utilizes frequency values derived directly from the spacing of raw m/z points in spectral scans. Our peak characterization method utilizes intensity-independent noise removal and normalization of scan-level data to provide a much better fit of relative intensity to natural abundance probabilities for low abundance isotopologues that are not present in all of the acquired scans. Moreover, our method calculates both peak- and scan-specific statistics incorporated within a series of quality control steps that are designed to robustly derive peak centers, intensities, and intensity ratios with their scan-level variances. These cross-scan characterized peaks are suitable for use in our previously published peak assignment methodology, Small Molecule Isotope Resolved Formula Enumeration (SMIRFE).",
+		"citation-key": "flightScanCentricFrequencyBasedMethod2022",
+		"container-title": "Metabolites",
+		"DOI": "10.3390/metabo12060515",
+		"ISSN": "2218-1989",
+		"issue": "6",
+		"language": "en",
+		"license": "http://creativecommons.org/licenses/by/3.0/",
+		"note": "number: 6",
+		"page": "515",
+		"publisher": "Multidisciplinary Digital Publishing Institute",
+		"source": "www.mdpi.com",
+		"title": "Scan-Centric, Frequency-Based Method for Characterizing Peaks from Direct Injection Fourier Transform Mass Spectrometry Experiments",
+		"URL": "https://www.mdpi.com/2218-1989/12/6/515",
+		"volume": "12",
+		"author": [
+			{
+				"family": "Flight",
+				"given": "Robert M."
+			},
+			{
+				"family": "Mitchell",
+				"given": "Joshua M."
+			},
+			{
+				"family": "Moseley",
+				"given": "Hunter N. B."
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2023",
+					4,
+					5
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2022",
+					6
+				]
+			]
+		}
+	},
+	{
+		"id": "plinioTestingMagnitudeCorrelations2022",
+		"type": "article-journal",
+		"abstract": "Correlation coefficients are often compared to investigate data across multiple research fields, as they allow investigators to determine different degrees of correlation to independent variables. Even with adequate sample size, such differences may be minor but still scientifically relevant. To date, although much effort has gone into developing methods for estimating differences across correlation coefficients, adequate tools for variable sample sizes and correlational strengths have yet to be tested. The present study evaluated four different methods for detecting the difference between two correlations and tested the adequacy of each method using simulations with multiple data structures. The methods tested were Cohen's q, Fisher's method, linear mixed-effects models (LMEM), and an ad-hoc developed procedure that integrates bootstrap effect size estimation. Correlation strengths and sample size was varied across a wide range of simulations to test the power of the methods to reject the null hypothesis (i.e., the two correlations are equal). Results showed that Fisher's method and the LMEM failed to reject the null hypothesis even in the presence of relevant differences between correlations and that Cohen's method was not sensitive to the data structure. Bootstrap followed by effect size estimation resulted in a fair, unbiased compromise for estimating quantitative differences between statistical associations and producing outputs that could be easily compared across studies. This unbiased method is easily implementable in MatLab through the bootes function, which was made available online by the author at MathWorks.",
+		"citation-key": "plinioTestingMagnitudeCorrelations2022",
+		"container-title": "Frontiers in Psychology",
+		"DOI": "10.3389/fpsyg.2022.860213",
+		"ISSN": "1664-1078",
+		"journalAbbreviation": "Front. Psychol.",
+		"language": "English",
+		"publisher": "Frontiers",
+		"source": "Frontiers",
+		"title": "Testing the Magnitude of Correlations Across Experimental Conditions",
+		"URL": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2022.860213/full",
+		"volume": "13",
+		"author": [
+			{
+				"family": "Plinio",
+				"given": "Di"
+			},
+			{
+				"family": "Simone",
+				"given": ""
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					3,
+					4
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2022",
+					5,
+					26
+				]
+			]
+		}
+	},
+	{
+		"id": "MoseleyBioinformaticsLabVisualizationQualityControl2025",
+		"type": "software",
+		"abstract": "Visualization methods for omics dataset quality control",
+		"citation-key": "MoseleyBioinformaticsLabVisualizationQualityControl2025",
+		"genre": "R",
+		"note": "original-date: 2016-03-08T19:19:58Z",
+		"publisher": "Moseley Bioinformatics and Systems Biology Lab",
+		"source": "GitHub",
+		"title": "MoseleyBioinformaticsLab/visualizationQualityControl",
+		"URL": "https://github.com/MoseleyBioinformaticsLab/visualizationQualityControl/commit/413ea66",
+		"author": [
+			{
+				"family": "Flight",
+				"given": "Robert M"
+			},
+			{
+				"family": "Moseley",
+				"given": "Hunter N. B."
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					3,
+					13
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2025",
+					7,
+					17
+				]
+			]
+		}
+	},
+	{
+		"id": "wittingReuseReanalysisPublicly2023",
+		"type": "article-journal",
+		"abstract": "Metabolomics, the systematic measurement of small molecules (<1000 Da) in a given biological sample, is a fast-growing field with many different applications. In contrast to transcriptomics and proteomics, sharing of data is not as widespread in metabolomics, though more scientists are sharing their data nowadays. However, to improve data analysis tools and develop new data analytical approaches and to improve metabolite annotation and identification, sharing of reference data is crucial. Here, different possibilities to share (metabolomics) data are reviewed and some recent approaches and applications regarding the (re-)use and (re-)analysis are highlighted.",
+		"citation-key": "wittingReuseReanalysisPublicly2023",
+		"container-title": "PROTEOMICS",
+		"DOI": "10.1002/pmic.202300032",
+		"ISSN": "1615-9861",
+		"issue": "23-24",
+		"language": "en",
+		"license": "© 2023 The Authors. Proteomics published by Wiley-VCH GmbH",
+		"note": "_eprint: https://analyticalsciencejournals.onlinelibrary.wiley.com/doi/pdf/10.1002/pmic.202300032",
+		"page": "2300032",
+		"source": "Wiley Online Library",
+		"title": "(Re-)use and (re-)analysis of publicly available metabolomics data",
+		"URL": "https://onlinelibrary.wiley.com/doi/abs/10.1002/pmic.202300032",
+		"volume": "23",
+		"author": [
+			{
+				"family": "Witting",
+				"given": "Michael"
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					5,
+					28
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2023"
+				]
+			]
+		}
+	},
+	{
+		"id": "stancliffeQuickTipsReusing2022",
+		"type": "article-journal",
+		"citation-key": "stancliffeQuickTipsReusing2022",
+		"container-title": "Nature cell biology",
+		"DOI": "10.1038/s41556-022-01019-2",
+		"ISSN": "1465-7392",
+		"issue": "11",
+		"journalAbbreviation": "Nat Cell Biol",
+		"page": "1560-1562",
+		"PMID": "36280705",
+		"PMCID": "PMC12320238",
+		"source": "PubMed Central",
+		"title": "Quick tips for re-using metabolomics data",
+		"URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12320238/",
+		"volume": "24",
+		"author": [
+			{
+				"family": "Stancliffe",
+				"given": "Ethan"
+			},
+			{
+				"family": "Patti",
+				"given": "Gary J."
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					5,
+					28
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2022",
+					11
+				]
+			]
+		}
+	},
+	{
+		"id": "rodeiroCloMetNovelOpenSource2023",
+		"type": "article-journal",
+		"abstract": "The field of metabolomics has witnessed the development of hundreds of computational tools, but only a few have become cornerstones of this field. While MetaboLights and Metabolomics Workbench are two well-established data repositories for metabolomics data sets, Workflows4Metabolomics and MetaboAnalyst are two well-established web-based data analysis platforms for metabolomics. Yet, the raw data stored in the aforementioned repositories lack standardization in terms of the file system format used to store the associated acquisition files. Consequently, it is not straightforward to reuse available data sets as input data in the above-mentioned data analysis resources, especially for non-expert users. This paper presents CloMet, a novel open-source modular software platform that contributes to standardization, reusability, and reproducibility in the metabolomics field. CloMet, which is available through a Docker file, converts raw and NMR-based metabolomics data from MetaboLights and Metabolomics Workbench to a file format that can be used directly either in MetaboAnalyst or in Workflows4Metabolomics. We validated both CloMet and the output data using data sets from these repositories. Overall, CloMet fills the gap between well-established data repositories and web-based statistical platforms and contributes to the consolidation of a data-driven perspective of the metabolomics field by leveraging and connecting existing data and resources.",
+		"citation-key": "rodeiroCloMetNovelOpenSource2023",
+		"container-title": "Journal of Proteome Research",
+		"DOI": "10.1021/acs.jproteome.2c00602",
+		"ISSN": "1535-3893",
+		"issue": "8",
+		"journalAbbreviation": "J. Proteome Res.",
+		"page": "2540-2547",
+		"publisher": "American Chemical Society",
+		"source": "ACS Publications",
+		"title": "CloMet: A Novel Open-Source and Modular Software Platform That Connects Established Metabolomics Repositories and Data Analysis Resources",
+		"title-short": "CloMet",
+		"URL": "https://doi.org/10.1021/acs.jproteome.2c00602",
+		"volume": "22",
+		"author": [
+			{
+				"family": "Rodeiro",
+				"given": "Jordi"
+			},
+			{
+				"family": "Vidaña-Vila",
+				"given": "Ester"
+			},
+			{
+				"family": "Navarro",
+				"given": "Joan"
+			},
+			{
+				"family": "Mallol",
+				"given": "Roger"
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					5,
+					28
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2023",
+					8,
+					4
+				]
+			]
+		}
+	},
+	{
+		"id": "broadhurstGuidelinesConsiderationsUse2018",
+		"type": "article-journal",
+		"abstract": "Background\nQuality assurance (QA) and quality control (QC) are two quality management processes that are integral to the success of metabolomics including their application for the acquisition of high quality data in any high-throughput analytical chemistry laboratory. QA defines all the planned and systematic activities implemented before samples are collected, to provide confidence that a subsequent analytical process will fulfil predetermined requirements for quality. QC can be defined as the operational techniques and activities used to measure and report these quality requirements after data acquisition.\n\nAim of review\nThis tutorial review will guide the reader through the use of system suitability and QC samples, why these samples should be applied and how the quality of data can be reported.\n\nKey scientific concepts of review\nSystem suitability samples are applied to assess the operation and lack of contamination of the analytical platform prior to sample analysis. Isotopically-labelled internal standards are applied to assess system stability for each sample analysed. Pooled QC samples are applied to condition the analytical platform, perform intra-study reproducibility measurements (QC) and to correct mathematically for systematic errors. Standard reference materials and long-term reference QC samples are applied for inter-study and inter-laboratory assessment of data.",
+		"citation-key": "broadhurstGuidelinesConsiderationsUse2018",
+		"container-title": "Metabolomics",
+		"DOI": "10.1007/s11306-018-1367-3",
+		"ISSN": "1573-3882",
+		"issue": "6",
+		"journalAbbreviation": "Metabolomics",
+		"page": "72",
+		"PMID": "29805336",
+		"PMCID": "PMC5960010",
+		"source": "PubMed Central",
+		"title": "Guidelines and considerations for the use of system suitability and quality control samples in mass spectrometry assays applied in untargeted clinical metabolomic studies",
+		"URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5960010/",
+		"volume": "14",
+		"author": [
+			{
+				"family": "Broadhurst",
+				"given": "David"
+			},
+			{
+				"family": "Goodacre",
+				"given": "Royston"
+			},
+			{
+				"family": "Reinke",
+				"given": "Stacey N."
+			},
+			{
+				"family": "Kuligowski",
+				"given": "Julia"
+			},
+			{
+				"family": "Wilson",
+				"given": "Ian D."
+			},
+			{
+				"family": "Lewis",
+				"given": "Matthew R."
+			},
+			{
+				"family": "Dunn",
+				"given": "Warwick B."
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					6,
+					1
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2018"
+				]
+			]
+		}
+	},
+	{
+		"id": "kleinAffineTransformationNegative2021",
+		"type": "article-journal",
+		"abstract": "Data from untargeted metabolomics studies employing nuclear magnetic resonance (NMR) spectroscopy oftentimes contain negative values. These negative values hamper data processing and analysis algorithms and prevent the use of such data in multiomics integration settings. New methods to deal with such negative values are thus an urgent need in the metabolomics community. This study presents affine transformation of negative values (ATNV), a novel algorithm for replacement of negative values in NMR data sets. ATNV was implemented in the R package mrbin, which features interactive menus for user-friendly application and is available for free for various operating systems within the free R statistical programming language. The novel algorithms were tested on a set of human urinary NMR spectra and were able to successfully identify relevant metabolites.",
+		"citation-key": "kleinAffineTransformationNegative2021",
+		"container-title": "Journal of Proteome Research",
+		"DOI": "10.1021/acs.jproteome.0c00684",
+		"ISSN": "1535-3893",
+		"issue": "2",
+		"journalAbbreviation": "J. Proteome Res.",
+		"page": "1397-1404",
+		"publisher": "American Chemical Society",
+		"source": "ACS Publications",
+		"title": "Affine Transformation of Negative Values for NMR Metabolomics Using the mrbin R Package",
+		"URL": "https://doi.org/10.1021/acs.jproteome.0c00684",
+		"volume": "20",
+		"author": [
+			{
+				"family": "Klein",
+				"given": "Matthias S."
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					6,
+					11
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2021",
+					2,
+					5
+				]
+			]
+		}
+	},
+	{
+		"id": "sunPretreatingNormalizingMetabolomics2024",
+		"type": "article-journal",
+		"abstract": "Metabolomics as a research field and a set of techniques is to study the entire small molecules in biological samples. Metabolomics is emerging as a powerful tool generally for precision medicine. Particularly, integration of microbiome and metabolome has revealed the mechanism and functionality of microbiome in human health and disease. However, metabolomics data are very complicated. Preprocessing/pretreating and normalizing procedures on metabolomics data are usually required before statistical analysis. In this review article, we comprehensively review various methods that are used to preprocess and pretreat metabolomics data, including MS-based data and NMR -based data preprocessing, dealing with zero and/or missing values and detecting outliers, data normalization, data centering and scaling, data transformation. We discuss the advantages and limitations of each method. The choice for a suitable preprocessing method is determined by the biological hypothesis, the characteristics of the data set, and the selected statistical data analysis method. We then provide the perspective of their applications in the microbiome and metabolome research.",
+		"citation-key": "sunPretreatingNormalizingMetabolomics2024",
+		"container-title": "Genes & Diseases",
+		"DOI": "10.1016/j.gendis.2023.04.018",
+		"ISSN": "2352-3042",
+		"issue": "3",
+		"journalAbbreviation": "Genes & Diseases",
+		"page": "100979",
+		"source": "ScienceDirect",
+		"title": "Pretreating and normalizing metabolomics data for statistical analysis",
+		"URL": "https://www.sciencedirect.com/science/article/pii/S2352304223002246",
+		"volume": "11",
+		"author": [
+			{
+				"family": "Sun",
+				"given": "Jun"
+			},
+			{
+				"family": "Xia",
+				"given": "Yinglin"
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					6,
+					20
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2024",
+					5,
+					1
+				]
+			]
+		}
+	},
+	{
+		"id": "tsengEvaluationNormalizationStrategies2025",
+		"type": "article-journal",
+		"abstract": "Introduction\nData normalization is crucial for multi-omics integration, reducing systematic errors and maximizing the likelihood of discovering true biological variation. Most studies assess normalization for a single omics type or use datasets from separate experiments. Few address time-course data, where normalization might bias temporal differentiation. In this study, we compared common normalization methods and a machine learning approach, Systematical Error Removal using Random Forest (SERRF), using multi-omics datasets generated from the same experiment—even from the same cell lysate.\n\nObjectives\nTo develop a straightforward process to assess normalization effects and identify the most robust methods across multi-omics datasets.\n\nMethods\nWe analyzed metabolomics, lipidomics, and proteomics datasets from primary human cardiomyocytes and motor neurons exposed to acetylcholine-active compounds over time. Normalization effectiveness was evaluated based on improvement in QC features consistency and observing the change in treatment and time-related variance.\n\nResults\nProbabilistic Quotient Normalization (PQN) and Locally Estimated Scatterplot Smoothing (LOESS) QC were identified as optimal for metabolomics and lipidomics, while PQN, Median, and LOESS normalization excelled for proteomics. These methods consistently enhanced QC feature consistency in metabolomics and lipidomics, and preserved time-related variance or treatment-related variance in proteomics, demonstrating their effectiveness and robustness. SERRF normalization, applied only to metabolomics in this study, outperformed other methods in some datasets but inadvertently masked treatment-related variance in others.\n\nConclusion\nOur evaluation identified PQN and LoessQC as the top methods for metabolomics and lipidomics, and PQN, Median, and Loess normalization for proteomics, in multi-omics integration in a temporal study.\n\nSupplementary Information\nThe online version contains supplementary material available at 10.1007/s11306-025-02297-1.",
+		"citation-key": "tsengEvaluationNormalizationStrategies2025",
+		"container-title": "Metabolomics",
+		"DOI": "10.1007/s11306-025-02297-1",
+		"ISSN": "1573-3882",
+		"issue": "4",
+		"journalAbbreviation": "Metabolomics",
+		"page": "98",
+		"PMID": "40593232",
+		"PMCID": "PMC12214035",
+		"source": "PubMed Central",
+		"title": "Evaluation of normalization strategies for mass spectrometry-based multi-omics datasets",
+		"URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12214035/",
+		"volume": "21",
+		"author": [
+			{
+				"family": "Tseng",
+				"given": "Chi Yen"
+			},
+			{
+				"family": "Salguero",
+				"given": "Jessica A."
+			},
+			{
+				"family": "Breidenbach",
+				"given": "Joshua D."
+			},
+			{
+				"family": "Solomon",
+				"given": "Emilia"
+			},
+			{
+				"family": "Sanders",
+				"given": "Claire K."
+			},
+			{
+				"family": "Harvey",
+				"given": "Tara"
+			},
+			{
+				"family": "Thornhill",
+				"given": "M. Grace"
+			},
+			{
+				"family": "Palmisano",
+				"given": "Salvator J."
+			},
+			{
+				"family": "Sasiene",
+				"given": "Zachary J."
+			},
+			{
+				"family": "Blackwell",
+				"given": "Brett R."
+			},
+			{
+				"family": "McBride",
+				"given": "Ethan M."
+			},
+			{
+				"family": "Luchini",
+				"given": "Kes A."
+			},
+			{
+				"family": "LeBrun",
+				"given": "Erick S."
+			},
+			{
+				"family": "Alvarez",
+				"given": "Marc"
+			},
+			{
+				"family": "Mach",
+				"given": "Phillip M."
+			},
+			{
+				"family": "Rivera",
+				"given": "Emilio S."
+			},
+			{
+				"family": "Glaros",
+				"given": "Trevor G."
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					6,
+					20
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2025"
+				]
+			]
+		}
+	},
+	{
+		"id": "wilksRecount3SummariesQueries2021",
+		"type": "article-journal",
+		"abstract": "We present recount3, a resource consisting of over 750,000 publicly available human and mouse RNA sequencing (RNA-seq) samples uniformly processed by our new Monorail analysis pipeline. To facilitate access to the data, we provide the recount3 and snapcount R/Bioconductor packages as well as complementary web resources. Using these tools, data can be downloaded as study-level summaries or queried for specific exon-exon junctions, genes, samples, or other features. Monorail can be used to process local and/or private data, allowing results to be directly compared to any study in recount3. Taken together, our tools help biologists maximize the utility of publicly available RNA-seq data, especially to improve their understanding of newly collected data. recount3 is available from http://rna.recount.bio.",
+		"citation-key": "wilksRecount3SummariesQueries2021",
+		"container-title": "Genome Biology",
+		"DOI": "10.1186/s13059-021-02533-6",
+		"ISSN": "1474-760X",
+		"issue": "1",
+		"journalAbbreviation": "Genome Biol",
+		"language": "en",
+		"page": "323",
+		"source": "Springer Link",
+		"title": "recount3: summaries and queries for large-scale RNA-seq expression and splicing",
+		"title-short": "recount3",
+		"URL": "https://doi.org/10.1186/s13059-021-02533-6",
+		"volume": "22",
+		"author": [
+			{
+				"family": "Wilks",
+				"given": "Christopher"
+			},
+			{
+				"family": "Zheng",
+				"given": "Shijie C."
+			},
+			{
+				"family": "Chen",
+				"given": "Feng Yong"
+			},
+			{
+				"family": "Charles",
+				"given": "Rone"
+			},
+			{
+				"family": "Solomon",
+				"given": "Brad"
+			},
+			{
+				"family": "Ling",
+				"given": "Jonathan P."
+			},
+			{
+				"family": "Imada",
+				"given": "Eddie Luidy"
+			},
+			{
+				"family": "Zhang",
+				"given": "David"
+			},
+			{
+				"family": "Joseph",
+				"given": "Lance"
+			},
+			{
+				"family": "Leek",
+				"given": "Jeffrey T."
+			},
+			{
+				"family": "Jaffe",
+				"given": "Andrew E."
+			},
+			{
+				"family": "Nellore",
+				"given": "Abhinav"
+			},
+			{
+				"family": "Collado-Torres",
+				"given": "Leonardo"
+			},
+			{
+				"family": "Hansen",
+				"given": "Kasper D."
+			},
+			{
+				"family": "Langmead",
+				"given": "Ben"
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					6,
+					22
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2021",
+					11,
+					29
+				]
+			]
+		}
+	},
+	{
+		"id": "thompsonMajorUpdateImproved2026a",
+		"type": "article-journal",
+		"abstract": "Background: The Metabolomics Workbench (MW) is a public scientific data repository consisting of experimental data and metadata from metabolomics studies collected with mass spectroscopy (MS) and nuclear magnetic resonance (NMR) analyses. Although not as rapidly as in the past, MW has steadily evolved, updating its mwTab and JSON deposition text file formats and its web-based infrastructure. However, the growth of MW has been exponential since its inception in 2013 and continues to be exponential, with the number of datasets hosted on the repository increasing by 50% since April 2024. As part of regular maintenance to keep up with changes to the mwTab file format and an earnest effort to use MW datasets in meta-analyses, the mwtab Python package has been updated. Methods: Updates include better error handling for batch processing, better parsing to read more files without error, and extensive improvements to the validation capabilities of the package. These updates also required our mwFileStatusWebsite to be updated and improved. Results: We used the enhanced validation features of the mwtab package to evaluate all available datasets in MW to facilitate improved curation, FAIRness of the repository, and reuse for meta-analyses. Conclusions: Version 2.0.0 of the mwtab Python package is now officially released and freely available on GitHub and the Python Package Index (PyPI) under a Clear Berkeley Software Distribution (BSD) license, with documentation available on GitHub. The updated mwFileStatusWebsite is also officially in its 2.0.0 version.",
+		"citation-key": "thompsonMajorUpdateImproved2026a",
+		"container-title": "Metabolites",
+		"DOI": "10.3390/metabo16010076",
+		"ISSN": "2218-1989",
+		"issue": "1",
+		"language": "en",
+		"license": "http://creativecommons.org/licenses/by/3.0/",
+		"page": "76",
+		"publisher": "Multidisciplinary Digital Publishing Institute",
+		"source": "www.mdpi.com",
+		"title": "A Major Update and Improved Validation Functionality in the mwtab Python Library and the Metabolomics Workbench File Status Website",
+		"URL": "https://www.mdpi.com/2218-1989/16/1/76",
+		"volume": "16",
+		"author": [
+			{
+				"family": "Thompson",
+				"given": "P. Travis"
+			},
+			{
+				"family": "Moseley",
+				"given": "Hunter N. B."
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					7,
+					13
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2026",
+					1
+				]
+			]
+		}
+	},
+	{
+		"id": "burleyRCSBProteinData2022",
+		"type": "article-journal",
+		"abstract": "Now in its 52nd year of continuous operations, the Protein Data Bank (PDB) is the premiere open-access global archive housing three-dimensional (3D) biomolecular structure data. It is jointly managed by the Worldwide Protein Data Bank (wwPDB) partnership. The Research Collaboratory for Structural Bioinformatics Protein Data Bank (RCSB PDB) is funded by the National Science Foundation, National Institutes of Health, and US Department of Energy and serves as the US data center for the wwPDB. RCSB PDB is also responsible for the security of PDB data in its role as wwPDB-designated Archive Keeper. Every year, RCSB PDB serves tens of thousands of depositors of 3D macromolecular structure data (coming from macromolecular crystallography, nuclear magnetic resonance spectroscopy, electron microscopy, and micro-electron diffraction). The RCSB PDB research-focused web portal (RCSB.org) makes PDB data available at no charge and without usage restrictions to many millions of PDB data consumers around the world. The RCSB PDB training, outreach, and education web portal (PDB101.RCSB.org) serves nearly 700 K educators, students, and members of the public worldwide. This invited Tools Issue contribution describes how RCSB PDB (i) is organized; (ii) works with wwPDB partners to process new depositions; (iii) serves as the wwPDB-designated Archive Keeper; (iv) enables exploration and 3D visualization of PDB data via RCSB.org; and (v) supports training, outreach, and education via PDB101.RCSB.org. New tools and features at RCSB.org are presented using examples drawn from high-resolution structural studies of proteins relevant to treatment of human cancers by targeting immune checkpoints.",
+		"citation-key": "burleyRCSBProteinData2022",
+		"container-title": "Protein Science",
+		"DOI": "10.1002/pro.4482",
+		"ISSN": "1469-896X",
+		"issue": "12",
+		"language": "en",
+		"license": "© 2022 The Authors. Protein Science published by Wiley Periodicals LLC on behalf of The Protein Society.",
+		"note": "_eprint: https://onlinelibrary.wiley.com/doi/pdf/10.1002/pro.4482",
+		"page": "e4482",
+		"source": "Wiley Online Library",
+		"title": "RCSB Protein Data bank: Tools for visualizing and understanding biological macromolecules in 3D",
+		"title-short": "RCSB Protein Data bank",
+		"URL": "https://onlinelibrary.wiley.com/doi/abs/10.1002/pro.4482",
+		"volume": "31",
+		"author": [
+			{
+				"family": "Burley",
+				"given": "Stephen K."
+			},
+			{
+				"family": "Bhikadiya",
+				"given": "Charmi"
+			},
+			{
+				"family": "Bi",
+				"given": "Chunxiao"
+			},
+			{
+				"family": "Bittrich",
+				"given": "Sebastian"
+			},
+			{
+				"family": "Chao",
+				"given": "Henry"
+			},
+			{
+				"family": "Chen",
+				"given": "Li"
+			},
+			{
+				"family": "Craig",
+				"given": "Paul A."
+			},
+			{
+				"family": "Crichlow",
+				"given": "Gregg V."
+			},
+			{
+				"family": "Dalenberg",
+				"given": "Kenneth"
+			},
+			{
+				"family": "Duarte",
+				"given": "Jose M."
+			},
+			{
+				"family": "Dutta",
+				"given": "Shuchismita"
+			},
+			{
+				"family": "Fayazi",
+				"given": "Maryam"
+			},
+			{
+				"family": "Feng",
+				"given": "Zukang"
+			},
+			{
+				"family": "Flatt",
+				"given": "Justin W."
+			},
+			{
+				"family": "Ganesan",
+				"given": "Sai J."
+			},
+			{
+				"family": "Ghosh",
+				"given": "Sutapa"
+			},
+			{
+				"family": "Goodsell",
+				"given": "David S."
+			},
+			{
+				"family": "Green",
+				"given": "Rachel Kramer"
+			},
+			{
+				"family": "Guranovic",
+				"given": "Vladimir"
+			},
+			{
+				"family": "Henry",
+				"given": "Jeremy"
+			},
+			{
+				"family": "Hudson",
+				"given": "Brian P."
+			},
+			{
+				"family": "Khokhriakov",
+				"given": "Igor"
+			},
+			{
+				"family": "Lawson",
+				"given": "Catherine L."
+			},
+			{
+				"family": "Liang",
+				"given": "Yuhe"
+			},
+			{
+				"family": "Lowe",
+				"given": "Robert"
+			},
+			{
+				"family": "Peisach",
+				"given": "Ezra"
+			},
+			{
+				"family": "Persikova",
+				"given": "Irina"
+			},
+			{
+				"family": "Piehl",
+				"given": "Dennis W."
+			},
+			{
+				"family": "Rose",
+				"given": "Yana"
+			},
+			{
+				"family": "Sali",
+				"given": "Andrej"
+			},
+			{
+				"family": "Segura",
+				"given": "Joan"
+			},
+			{
+				"family": "Sekharan",
+				"given": "Monica"
+			},
+			{
+				"family": "Shao",
+				"given": "Chenghua"
+			},
+			{
+				"family": "Vallat",
+				"given": "Brinda"
+			},
+			{
+				"family": "Voigt",
+				"given": "Maria"
+			},
+			{
+				"family": "Webb",
+				"given": "Benjamin"
+			},
+			{
+				"family": "Westbrook",
+				"given": "John D."
+			},
+			{
+				"family": "Whetstone",
+				"given": "Shamara"
+			},
+			{
+				"family": "Young",
+				"given": "Jasmine Y."
+			},
+			{
+				"family": "Zalevsky",
+				"given": "Arthur"
+			},
+			{
+				"family": "Zardecki",
+				"given": "Christine"
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					7,
+					14
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2022"
+				]
+			]
+		}
+	},
+	{
+		"id": "flightInformationContentInformedKendallTauCorrelation2026",
+		"type": "article-journal",
+		"abstract": "Background: Almost all correlation measures currently available are unable to directly handle missing values. Typically, missing values are either ignored completely by removing them or are imputed and used in the calculation of the correlation coefficient. In either case, the correlation value will be impacted based on the perspective that the missing data represents no useful information. However, missing values occur in real datasets for a variety of reasons. In metabolomics datasets a major reason for missing values is that a specific measurable phenomenon falls below the detection limits of the analytical instrumentation (left-censored values). These missing data are not missing at random, but represent potentially useful information by virtue of their “missingness” at one end of the data distribution. Methods: To include this information due to left-censored missingness, we propose the information-content-informed Kendall-tau (ICI-Kt) methodology. We develop a statistical test and then show that most missing values in metabolomics datasets are the result of left-censorship. Next, we show how left-censored missing values can be included within the definition of the Kendall-tau correlation coefficient, and how that inclusion leads to an interpretation of information being added to the correlation. We also implement calculations for additional measures of theoretical maxima and pairwise completeness that add further layers of information interpretation in the methodology. Results: Using both simulated and over 700 experimental data sets from the Metabolomics Workbench, we demonstrate that the ICI-Kt methodology allows for the inclusion of left-censored missing data values as interpretable information, enabling both improved determination of outlier samples and improved feature–feature network construction. Conclusions: We provide explicitly parallel implementations in both R and Python that allow fast calculations of all the variables used when applying the ICI-Kt methodology on large numbers of samples. The ICI-Kt methods are available as an R package and Python module on GitHub.",
+		"citation-key": "flightInformationContentInformedKendallTauCorrelation2026",
+		"container-title": "Metabolites",
+		"DOI": "10.3390/metabo16040245",
+		"ISSN": "2218-1989",
+		"issue": "4",
+		"language": "en",
+		"license": "https://creativecommons.org/licenses/by/3.0/",
+		"page": "245",
+		"publisher": "Multidisciplinary Digital Publishing Institute",
+		"source": "www.mdpi.com",
+		"title": "Information-Content-Informed Kendall-Tau Correlation Methodology: Interpreting Missing Values in Metabolomics as Potentially Useful Information",
+		"title-short": "Information-Content-Informed Kendall-Tau Correlation Methodology",
+		"URL": "https://www.mdpi.com/2218-1989/16/4/245",
+		"volume": "16",
+		"author": [
+			{
+				"family": "Flight",
+				"given": "Robert M."
+			},
+			{
+				"family": "Bhatt",
+				"given": "Praneeth S."
+			},
+			{
+				"family": "Moseley",
+				"given": "Hunter N. B."
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					9,
+					25
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2026",
+					4
+				]
+			]
+		}
+	},
+	{
+		"id": "huckvaleHighQualityPredictedMetabolitePathway2026",
+		"type": "article-journal",
+		"abstract": "Background/Objectives: Metabolism-level interpretation of metabolomics datasets requires aggregation analyses across metabolites. One highly used aggregation analysis is pathway enrichment analysis (PEA), which involves detecting pathways enriched with metabolites that are differential between experimental groups. Annotating metabolites with pathway associations is a prerequisite for PEA. While several knowledge bases define pathways and include metabolite-pathway annotations, these definitions are often partially or even grossly incomplete due to limitations in current metabolic knowledge and its curation, which greatly limits the effectiveness of PEA. Methods: In this work, we used our novel multitask classification, graph convolutional-like neural network to generate high-quality metabolite-pathway annotations for pathways defined across KEGG, MetaCyc, and Reactome. We then included these predicted metabolite-pathway annotations when performing PEA on 990 datasets deposited in Metabolomics Workbench. Results: We demonstrate an 8-fold increase in the median number of enriched pathways detected across these datasets compared to using only knowledge base-derived annotations. Conclusions: The significant increase in enriched pathways has the potential to substantially improve the biological and biomedical interpretability of metabolomics datasets.",
+		"citation-key": "huckvaleHighQualityPredictedMetabolitePathway2026",
+		"container-title": "Metabolites",
+		"DOI": "10.3390/metabo16080545",
+		"ISSN": "2218-1989",
+		"issue": "8",
+		"language": "en",
+		"license": "https://creativecommons.org/licenses/by/3.0/",
+		"page": "545",
+		"publisher": "Multidisciplinary Digital Publishing Institute",
+		"source": "www.mdpi.com",
+		"title": "High-Quality Predicted Metabolite-Pathway Annotations Expand Pathway Coverage and Increase Enriched Pathway Detection Across Metabolomics Datasets",
+		"URL": "https://www.mdpi.com/2218-1989/16/8/545",
+		"volume": "16",
+		"author": [
+			{
+				"family": "Huckvale",
+				"given": "Erik D."
+			},
+			{
+				"family": "Thompson",
+				"given": "P. Travis"
+			},
+			{
+				"family": "Flight",
+				"given": "Robert M."
+			},
+			{
+				"family": "Moseley",
+				"given": "Hunter N. B."
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					10,
+					14
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2026",
+					8
+				]
+			]
+		}
+	},
+	{
+		"id": "powellMwtabPythonLibrary2021",
+		"type": "article-journal",
+		"abstract": "The Metabolomics Workbench (MW) is a public scientific data repository consisting of experimental data and metadata from metabolomics studies collected with mass spectroscopy (MS) and nuclear magnetic resonance (NMR) analyses. MW has been constantly evolving; updating its ‘mwTab’ text file format, adding a JavaScript Object Notation (JSON) file format, implementing a REpresentational State Transfer (REST) interface, and nearly quadrupling the number of datasets hosted on the repository within the last three years. In order to keep up with the quickly evolving state of the MW repository, the ‘mwtab’ Python library and package have been continuously updated to mirror the changes in the ‘mwTab’ and JSONized formats and contain many new enhancements including methods for interacting with the MW REST interface, enhanced format validation features, and advanced features for parsing and searching for specific metabolite data and metadata. We used the enhanced format validation features to evaluate all available datasets in MW to facilitate improved curation and FAIRness of the repository. The ‘mwtab’ Python package is now officially released as version 1.0.1 and is freely available on GitHub and the Python Package Index (PyPI) under a Clear Berkeley Software Distribution (BSD) license with documentation available on ReadTheDocs.",
+		"citation-key": "powellMwtabPythonLibrary2021",
+		"container-title": "Metabolites",
+		"DOI": "10.3390/metabo11030163",
+		"ISSN": "2218-1989",
+		"issue": "3",
+		"language": "en",
+		"license": "https://creativecommons.org/licenses/by/3.0/",
+		"page": "163",
+		"publisher": "Multidisciplinary Digital Publishing Institute",
+		"source": "www.mdpi.com",
+		"title": "The mwtab Python Library for RESTful Access and Enhanced Quality Control, Deposition, and Curation of the Metabolomics Workbench Data Repository",
+		"URL": "https://www.mdpi.com/2218-1989/11/3/163",
+		"volume": "11",
+		"author": [
+			{
+				"family": "Powell",
+				"given": "Christian D."
+			},
+			{
+				"family": "Moseley",
+				"given": "Hunter N. B."
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					10,
+					14
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2021",
+					3
+				]
+			]
+		}
+	},
+	{
+		"id": "powellMetabolomicsWorkbenchFile2023",
+		"type": "article-journal",
+		"abstract": "An updated version of the mwtab Python package for programmatic access to the Metabolomics Workbench (MetabolomicsWB) data repository was released at the beginning of 2021. Along with updating the package to match the changes to MetabolomicsWB’s ‘mwTab’ file format specification and enhancing the package’s functionality, the included validation facilities were used to detect and catalog file inconsistencies and errors across all publicly available datasets in MetabolomicsWB.",
+		"citation-key": "powellMetabolomicsWorkbenchFile2023",
+		"container-title": "BMC Bioinformatics",
+		"DOI": "10.1186/s12859-023-05423-9",
+		"ISSN": "1471-2105",
+		"issue": "1",
+		"journalAbbreviation": "BMC Bioinformatics",
+		"language": "en",
+		"page": "299",
+		"source": "Springer Link",
+		"title": "The metabolomics workbench file status website: a metadata repository promoting FAIR principles of metabolomics data",
+		"title-short": "The metabolomics workbench file status website",
+		"URL": "https://doi.org/10.1186/s12859-023-05423-9",
+		"volume": "24",
+		"author": [
+			{
+				"family": "Powell",
+				"given": "Christian D."
+			},
+			{
+				"family": "Moseley",
+				"given": "Hunter N. B."
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					10,
+					14
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2023",
+					7,
+					24
+				]
+			]
+		}
+	},
+	{
+		"id": "ohtaCalculatingQualityPublic2017",
+		"type": "article-journal",
+		"abstract": "It is important for public data repositories to promote the reuse of archived data. In the growing field of omics science, however, the increasing number of submissions of high-throughput sequencing (HTSeq) data to public repositories prevents users from choosing a suitable data set from among the large number of search results. Repository users need to be able to set a threshold to reduce the number of results to obtain a suitable subset of high-quality data for reanalysis. We calculated the quality of sequencing data archived in a public data repository, the Sequence Read Archive (SRA), by using the quality control software FastQC. We obtained quality values for 1 171 313 experiments, which can be used to evaluate the suitability of data for reuse. We also visualized the data distribution in SRA by integrating the quality information and metadata of experiments and samples. We provide quality information of all of the archived sequencing data, which enable users to obtain sufficient quality sequencing data for reanalyses. The calculated quality data are available to the public in various formats. Our data also provide an example of enhancing the reuse of public data by adding metadata to published research data by a third party.",
+		"citation-key": "ohtaCalculatingQualityPublic2017",
+		"container-title": "GigaScience",
+		"DOI": "10.1093/gigascience/gix029",
+		"ISSN": "2047-217X",
+		"issue": "6",
+		"journalAbbreviation": "Gigascience",
+		"page": "gix029",
+		"source": "Silverchair",
+		"title": "Calculating the quality of public high-throughput sequencing data to obtain a suitable subset for reanalysis from the Sequence Read Archive",
+		"URL": "https://doi.org/10.1093/gigascience/gix029",
+		"volume": "6",
+		"author": [
+			{
+				"family": "Ohta",
+				"given": "Tazro"
+			},
+			{
+				"family": "Nakazato",
+				"given": "Takeru"
+			},
+			{
+				"family": "Bono",
+				"given": "Hidemasa"
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					10,
+					15
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2017",
+					6,
+					1
+				]
+			]
+		}
+	},
+	{
+		"id": "huangSystematicAssessmentCompleteness2025a",
+		"type": "article-journal",
+		"abstract": "Recent advances in high-throughput sequencing technologies have enabled the collection and sharing of a massive amount of omics data, along with its associated metadata—descriptive information that contextualizes the data, including phenotypic traits and experimental design. Enhancing metadata availability is critical to ensure data reusability and reproducibility and to facilitate novel biomedical discoveries through effective data reuse. Yet, incomplete metadata accompanying public omics data may hinder reproducibility and reusability and limit secondary analyses.",
+		"citation-key": "huangSystematicAssessmentCompleteness2025a",
+		"container-title": "Genome Biology",
+		"DOI": "10.1186/s13059-025-03725-0",
+		"ISSN": "1474-760X",
+		"issue": "1",
+		"journalAbbreviation": "Genome Biol",
+		"language": "en",
+		"page": "274",
+		"source": "Springer Link",
+		"title": "The systematic assessment of completeness of public metadata accompanying omics studies in the Gene Expression Omnibus data repository",
+		"URL": "https://doi.org/10.1186/s13059-025-03725-0",
+		"volume": "26",
+		"author": [
+			{
+				"family": "Huang",
+				"given": "Yu-Ning"
+			},
+			{
+				"family": "Jaiswal",
+				"given": "Pooja Vinod"
+			},
+			{
+				"family": "Rajes",
+				"given": "Anushka"
+			},
+			{
+				"family": "Yadav",
+				"given": "Anushka"
+			},
+			{
+				"family": "Yu",
+				"given": "Dottie"
+			},
+			{
+				"family": "Liu",
+				"given": "Fangyun"
+			},
+			{
+				"family": "Scheg",
+				"given": "Grace"
+			},
+			{
+				"family": "Shih",
+				"given": "Emma"
+			},
+			{
+				"family": "Boldirev",
+				"given": "Grigore"
+			},
+			{
+				"family": "Nakashidze",
+				"given": "Irina"
+			},
+			{
+				"family": "Sarkar",
+				"given": "Aditya"
+			},
+			{
+				"family": "Mehta",
+				"given": "Jay Himanshu"
+			},
+			{
+				"family": "Wang",
+				"given": "Ke"
+			},
+			{
+				"family": "Patel",
+				"given": "Khooshbu Kantibhai"
+			},
+			{
+				"family": "Mirza",
+				"given": "Mustafa Ali Baig"
+			},
+			{
+				"family": "Hapani",
+				"given": "Kunali Chetan"
+			},
+			{
+				"family": "Peng",
+				"given": "Qiushi"
+			},
+			{
+				"family": "Ayyala",
+				"given": "Ram"
+			},
+			{
+				"family": "Guo",
+				"given": "Ruiwei"
+			},
+			{
+				"family": "Kapur",
+				"given": "Shaunak"
+			},
+			{
+				"family": "Ramesh",
+				"given": "Tejasvene"
+			},
+			{
+				"family": "Ciorbă",
+				"given": "Dumitru"
+			},
+			{
+				"family": "Munteanu",
+				"given": "Viorel"
+			},
+			{
+				"family": "Bostan",
+				"given": "Viorel"
+			},
+			{
+				"family": "Dimian",
+				"given": "Mihai"
+			},
+			{
+				"family": "Abedalthagafi",
+				"given": "Malak S."
+			},
+			{
+				"family": "Mangul",
+				"given": "Serghei"
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					11,
+					4
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2025",
+					9,
+					9
+				]
+			]
+		}
+	},
+	{
+		"id": "muradMostPublishedHuman2026a",
+		"type": "article",
+		"abstract": "Background Reuse of archived transcriptomic data underpins a large and growing share of published genomics. Because differences in upstream processing confound cross-study comparison, uniform reprocessing compendia — recount3, ARCHS4, DEE2, refine.bio, Expression Atlas — are widely treated as the remedy, and their availability is routinely assumed at the point of study design. Whether that remedy is actually obtainable for the population of published disease RNA-seq has not been measured. Prior audits have characterised metadata completeness and deposition rates, but none has quantified, across the published population, what fraction of studies can be uniformly reprocessed or where in the path from publication to comparable counts that capability is lost.\nResults We enumerated 1,124 MeSH disease descriptors exhaustively, retrieved 16,820 human RNA-seq series from the Gene Expression Omnibus, and audited the 3,631 bulk, Illumina-platform series of at least 25 samples under three independently pre-registered, tool-enforced analysis plans. Raw reads were publicly available for 94.1% of series under a dual-route evidence standard, but only 46.7% appeared in any uniform reprocessing compendium (bounds 46.7–57.2%) and only 27.3% were usably covered at a 90% run threshold (bounds 27.3–38.8%). Of the 3,418 series whose reads are public, 991 were usably covered, leaving 71.0% of read-public series reprocessed by nothing usable. Presence overstated usability: DEE2 was present for 30.2% of series but usable for 3.4%. Design attrition was independent and severe — 24.7% met bulk primary-tissue case–control criteria, 7.4% additionally reached a minimum replication threshold counted on sample accessions, and 4.1% did so counted on distinct donors. Among the 199 series where donor identity resolves, 4.1% pass the replication criterion on donors against 15.1% on accessions, a 3.73-fold difference; across the census frame, accessions exceeded distinct donors by 2.65-fold (Manski bounds 1.09–10.77, Imbens–Manski 95% CI 1.07–11.88). Independently, 36.4% of series-to-disease attributions produced by a conventional keyword query were refuted by the curated MeSH headings of the series’ own linked publication.\nConclusions Uniform reanalysis of published human disease RNA-seq is unavailable for most studies in the population audited, and the binding constraint is usable coverage rather than deposition of raw reads. The loss occurs at several independent layers with different remedies, and the coverage layer — unlike the others — is one that resource maintainers can act on. Automated retrieval further over-counts eligible studies, both by admitting designs outside scope and by assigning studies to diseases their publications do not support.",
+		"citation-key": "muradMostPublishedHuman2026a",
+		"DOI": "10.64898/2026.08.05.742891",
+		"language": "en",
+		"license": "© 2026, Posted by openRxiv. This pre-print is available under a Creative Commons License (Attribution 4.0 International), CC BY 4.0, as described at http://creativecommons.org/licenses/by/4.0/",
+		"note": "ISSN: 2692-8205\npage: 2026.08.05.742891\nsection: New Results",
+		"publisher": "bioRxiv",
+		"source": "bioRxiv",
+		"title": "Most published human disease RNA-seq cannot be uniformly reanalyzed: a population-scale audit of reprocessability in the Gene Expression Omnibus",
+		"title-short": "Most published human disease RNA-seq cannot be uniformly reanalyzed",
+		"URL": "https://www.biorxiv.org/content/10.64898/2026.08.05.742891v1",
+		"author": [
+			{
+				"family": "Murad",
+				"given": "Abdullah Bin"
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					11,
+					4
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2026",
+					8,
+					11
+				]
+			]
+		}
+	},
+	{
+		"id": "flightEvaluationQualityDeposited2026",
+		"type": "article-journal",
+		"abstract": "Outputs and results from \"Evaluation of the quality of deposited datasets in the Metabolomics Workbench data repository\".\n\nZip file of quality-control and quality-assurance (QC/QA) HTML reports for all datasets, zip file of R serialized files (rds) as summarized experiments for all datasets, CSV of all dataset metadata, as well as the QC/QA statuses generated for all datasets.",
+		"citation-key": "flightEvaluationQualityDeposited2026",
+		"DOI": "10.5281/zenodo.23269018",
+		"publisher": "Zenodo",
+		"source": "Zenodo",
+		"title": "Evaluation of the quality of deposited datasets in the Metabolomics Workbench data repository, outputs",
+		"URL": "https://zenodo.org/records/23269018",
+		"author": [
+			{
+				"family": "Flight",
+				"given": "Robert"
+			},
+			{
+				"family": "Thompson",
+				"given": "Travis"
+			},
+			{
+				"family": "Moseley",
+				"given": "Hunter"
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					11,
+					5
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2026",
+					10,
+					9
+				]
+			]
+		}
+	},
+	{
+		"id": "smelterPythonLibraryFAIRer2018",
+		"type": "article-journal",
+		"abstract": "The Metabolomics Workbench Data Repository is a public repository of mass spectrometry and nuclear magnetic resonance data and metadata derived from a wide variety of metabolomics studies. The data and metadata for each study is deposited, stored, and accessed via files in the domain-specific ‘mwTab’ flat file format.",
+		"citation-key": "smelterPythonLibraryFAIRer2018",
+		"container-title": "Metabolomics",
+		"DOI": "10.1007/s11306-018-1356-6",
+		"ISSN": "1573-3890",
+		"issue": "5",
+		"journalAbbreviation": "Metabolomics",
+		"language": "en",
+		"page": "64",
+		"source": "Springer Link",
+		"title": "A Python library for FAIRer access and deposition to the Metabolomics Workbench Data Repository",
+		"URL": "https://doi.org/10.1007/s11306-018-1356-6",
+		"volume": "14",
+		"author": [
+			{
+				"family": "Smelter",
+				"given": "Andrey"
+			},
+			{
+				"family": "Moseley",
+				"given": "Hunter N. B."
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					11,
+					5
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2018",
+					4,
+					20
+				]
+			]
+		}
+	},
+	{
+		"id": "thompsonMESSESSoftwareTransforming2023a",
+		"type": "article-journal",
+		"abstract": "In recent years, the FAIR guiding principles and the broader concept of open science has grown in importance in academic research, especially as funding entities have aggressively promoted public sharing of research products. Key to public research sharing is deposition of datasets into online data repositories, but it can be a chore to transform messy unstructured data into the forms required by these repositories. To help generate Metabolomics Workbench depositions, we have developed the MESSES (Metadata from Experimental SpreadSheets Extraction System) software package, implemented in the Python 3 programming language and supported on Linux, Windows, and Mac operating systems. MESSES helps transform tabular data from multiple sources into a Metabolomics Workbench specific deposition format. The package provides three commands, extract, validate, and convert, that implement a natural data transformation workflow. Moreover, MESSES facilitates richer metadata capture than is typically attempted by manual efforts. The source code and extensive documentation is hosted on GitHub and is also available on the Python Package Index for easy installation.",
+		"citation-key": "thompsonMESSESSoftwareTransforming2023a",
+		"container-title": "Metabolites",
+		"DOI": "10.3390/metabo13070842",
+		"ISSN": "2218-1989",
+		"issue": "7",
+		"language": "en",
+		"license": "https://creativecommons.org/licenses/by/3.0/",
+		"page": "842",
+		"publisher": "Multidisciplinary Digital Publishing Institute",
+		"source": "www.mdpi.com",
+		"title": "MESSES: Software for Transforming Messy Research Datasets into Clean Submissions to Metabolomics Workbench for Public Sharing",
+		"title-short": "MESSES",
+		"URL": "https://www.mdpi.com/2218-1989/13/7/842",
+		"volume": "13",
+		"author": [
+			{
+				"family": "Thompson",
+				"given": "P. Travis"
+			},
+			{
+				"family": "Moseley",
+				"given": "Hunter N. B."
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					11,
+					5
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2023",
+					7
+				]
+			]
+		}
+	},
+	{
+		"id": "morganSummarizedExperimentContainerS42026",
+		"type": "software",
+		"citation-key": "morganSummarizedExperimentContainerS42026",
+		"DOI": "10.18129/B9.bioc.SummarizedExperiment",
+		"title": "SummarizedExperiment: A container (S4 class) for matrix-like assays",
+		"URL": "https://bioconductor.org/packages/SummarizedExperiment",
+		"version": "1.42.0",
+		"author": [
+			{
+				"family": "Morgan",
+				"given": "Martin"
+			},
+			{
+				"family": "Obenchain",
+				"given": "Valerie"
+			},
+			{
+				"family": "Hester",
+				"given": "Jim"
+			},
+			{
+				"family": "Pages",
+				"given": "Hervé"
+			}
+		],
+		"issued": {
+			"date-parts": [
+				[
+					"2026"
+				]
+			]
+		}
+	},
+	{
+		"id": "vanderlooStringdistPackageApproximate2014",
+		"type": "article-journal",
+		"citation-key": "vanderlooStringdistPackageApproximate2014",
+		"container-title": "The R Journal",
+		"issue": "1",
+		"title": "The stringdist package for approximate string matching",
+		"URL": "https://journal.r-project.org/articles/RJ-2014-011/",
+		"volume": "6",
+		"author": [
+			{
+				"family": "Loo",
+				"given": "M. P. J.",
+				"non-dropping-particle": "van der"
+			}
+		],
+		"issued": {
+			"date-parts": [
+				[
+					"2014"
+				]
+			]
+		}
+	},
+	{
+		"id": "CrystallographyProteinData1971",
+		"type": "article-journal",
+		"citation-key": "CrystallographyProteinData1971",
+		"container-title": "Nature New Biology",
+		"DOI": "10.1038/newbio233223b0",
+		"ISSN": "2058-1092",
+		"issue": "42",
+		"language": "en",
+		"license": "1971 Springer Nature Limited",
+		"page": "223-223",
+		"publisher": "Nature Publishing Group",
+		"source": "www.nature.com",
+		"title": "Crystallography: Protein Data Bank",
+		"title-short": "Crystallography",
+		"URL": "https://www.nature.com/articles/newbio233223b0",
+		"volume": "233",
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					11,
+					5
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"1971",
+					10,
+					1
+				]
+			]
+		}
+	},
+	{
+		"id": "karsch-mizrachiInternationalNucleotideSequence2012",
+		"type": "article-journal",
+		"abstract": "The members of the International Nucleotide Sequence Database Collaboration (INSDC; http://www.insdc.org) set out to capture, preserve and present globally comprehensive public domain nucleotide sequence information. The work of the long-standing collaboration includes the provision of data formats, annotation conventions and routine global data exchange. Among the many developments to INSDC resources in 2011 are the newly launched BioProject database and improved handling of assembly information. In this article, we outline INSDC services and update the reader on developments in 2011.",
+		"citation-key": "karsch-mizrachiInternationalNucleotideSequence2012",
+		"container-title": "Nucleic Acids Research",
+		"DOI": "10.1093/nar/gkr1006",
+		"ISSN": "0305-1048",
+		"issue": "Database issue",
+		"journalAbbreviation": "Nucleic Acids Res",
+		"page": "D33-D37",
+		"PMID": "22080546",
+		"PMCID": "PMC3244996",
+		"source": "PubMed Central",
+		"title": "The International Nucleotide Sequence Database Collaboration",
+		"URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3244996/",
+		"volume": "40",
+		"author": [
+			{
+				"family": "Karsch-Mizrachi",
+				"given": "Ilene"
+			},
+			{
+				"family": "Nakamura",
+				"given": "Yasukazu"
+			},
+			{
+				"family": "Cochrane",
+				"given": "Guy"
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					11,
+					6
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2012",
+					1
+				]
+			]
+		}
+	},
+	{
+		"id": "barrettNCBIGEOArchive2011",
+		"type": "article-journal",
+		"abstract": "A decade ago, the Gene Expression Omnibus (GEO) database was established at the National Center for Biotechnology Information (NCBI). The original objective of GEO was to serve as a public repository for high-throughput gene expression data generated mostly by microarray technology. However, the research community quickly applied microarrays to non-gene-expression studies, including examination of genome copy number variation and genome-wide profiling of DNA-binding proteins. Because the GEO database was designed with a flexible structure, it was possible to quickly adapt the repository to store these data types. More recently, as the microarray community switches to next-generation sequencing technologies, GEO has again adapted to host these data sets. Today, GEO stores over 20 000 microarray- and sequence-based functional genomics studies, and continues to handle the majority of direct high-throughput data submissions from the research community. Multiple mechanisms are provided to help users effectively search, browse, download and visualize the data at the level of individual genes or entire studies. This paper describes recent database enhancements, including new search and data representation tools, as well as a brief review of how the community uses GEO data. GEO is freely accessible at http://www.ncbi.nlm.nih.gov/geo/.",
+		"citation-key": "barrettNCBIGEOArchive2011",
+		"container-title": "Nucleic Acids Research",
+		"DOI": "10.1093/nar/gkq1184",
+		"ISSN": "0305-1048",
+		"issue": "Database issue",
+		"journalAbbreviation": "Nucleic Acids Res",
+		"page": "D1005-D1010",
+		"PMID": "21097893",
+		"PMCID": "PMC3013736",
+		"source": "PubMed Central",
+		"title": "NCBI GEO: archive for functional genomics data sets—10 years on",
+		"title-short": "NCBI GEO",
+		"URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3013736/",
+		"volume": "39",
+		"author": [
+			{
+				"family": "Barrett",
+				"given": "Tanya"
+			},
+			{
+				"family": "Troup",
+				"given": "Dennis B."
+			},
+			{
+				"family": "Wilhite",
+				"given": "Stephen E."
+			},
+			{
+				"family": "Ledoux",
+				"given": "Pierre"
+			},
+			{
+				"family": "Evangelista",
+				"given": "Carlos"
+			},
+			{
+				"family": "Kim",
+				"given": "Irene F."
+			},
+			{
+				"family": "Tomashevsky",
+				"given": "Maxim"
+			},
+			{
+				"family": "Marshall",
+				"given": "Kimberly A."
+			},
+			{
+				"family": "Phillippy",
+				"given": "Katherine H."
+			},
+			{
+				"family": "Sherman",
+				"given": "Patti M."
+			},
+			{
+				"family": "Muertter",
+				"given": "Rolf N."
+			},
+			{
+				"family": "Holko",
+				"given": "Michelle"
+			},
+			{
+				"family": "Ayanbule",
+				"given": "Oluwabukunmi"
+			},
+			{
+				"family": "Yefanov",
+				"given": "Andrey"
+			},
+			{
+				"family": "Soboleva",
+				"given": "Alexandra"
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					11,
+					6
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2011",
+					1
+				]
+			]
+		}
+	},
+	{
+		"id": "ferraroTranscriptomicSignaturesHuman2020",
+		"type": "article-journal",
+		"abstract": "Rare genetic variants are abundant across the human genome, and identifying their function and phenotypic impact is a major challenge. Measuring aberrant gene expression has aided in identifying functional, large-effect rare variants (RVs). Here, we expanded detection of genetically driven transcriptome abnormalities by analyzing gene expression, allele-specific expression, and alternative splicing from multitissue RNA-sequencing data, and demonstrate that each signal informs unique classes of RVs. We developed Watershed, a probabilistic model that integrates multiple genomic and transcriptomic signals to predict variant function, validated these predictions in additional cohorts and through experimental assays, and used them to assess RVs in the UK Biobank, the Million Veterans Program, and the Jackson Heart Study. Our results link thousands of RVs to diverse molecular effects and provide evidence to associate RVs affecting the transcriptome with human traits.",
+		"citation-key": "ferraroTranscriptomicSignaturesHuman2020",
+		"container-title": "Science",
+		"DOI": "10.1126/science.aaz5900",
+		"issue": "6509",
+		"page": "eaaz5900",
+		"publisher": "American Association for the Advancement of Science",
+		"source": "science.org (Atypon)",
+		"title": "Transcriptomic signatures across human tissues identify functional rare genetic variation",
+		"URL": "https://www.science.org/doi/10.1126/science.aaz5900",
+		"volume": "369",
+		"author": [
+			{
+				"family": "Ferraro",
+				"given": "Nicole M."
+			},
+			{
+				"family": "Strober",
+				"given": "Benjamin J."
+			},
+			{
+				"family": "Einson",
+				"given": "Jonah"
+			},
+			{
+				"family": "Abell",
+				"given": "Nathan S."
+			},
+			{
+				"family": "Aguet",
+				"given": "Francois"
+			},
+			{
+				"family": "Barbeira",
+				"given": "Alvaro N."
+			},
+			{
+				"family": "Brandt",
+				"given": "Margot"
+			},
+			{
+				"family": "Bucan",
+				"given": "Maja"
+			},
+			{
+				"family": "Castel",
+				"given": "Stephane E."
+			},
+			{
+				"family": "Davis",
+				"given": "Joe R."
+			},
+			{
+				"family": "Greenwald",
+				"given": "Emily"
+			},
+			{
+				"family": "Hess",
+				"given": "Gaelen T."
+			},
+			{
+				"family": "Hilliard",
+				"given": "Austin T."
+			},
+			{
+				"family": "Kember",
+				"given": "Rachel L."
+			},
+			{
+				"family": "Kotis",
+				"given": "Bence"
+			},
+			{
+				"family": "Park",
+				"given": "YoSon"
+			},
+			{
+				"family": "Peloso",
+				"given": "Gina"
+			},
+			{
+				"family": "Ramdas",
+				"given": "Shweta"
+			},
+			{
+				"family": "Scott",
+				"given": "Alexandra J."
+			},
+			{
+				"family": "Smail",
+				"given": "Craig"
+			},
+			{
+				"family": "Tsang",
+				"given": "Emily K."
+			},
+			{
+				"family": "Zekavat",
+				"given": "Seyedeh M."
+			},
+			{
+				"family": "Ziosi",
+				"given": "Marcello"
+			},
+			{
+				"family": "Aradhana",
+				"given": ""
+			},
+			{
+				"literal": "TOPMed Lipids Working Group"
+			},
+			{
+				"family": "Ardlie",
+				"given": "Kristin G."
+			},
+			{
+				"family": "Assimes",
+				"given": "Themistocles L."
+			},
+			{
+				"family": "Bassik",
+				"given": "Michael C."
+			},
+			{
+				"family": "Brown",
+				"given": "Christopher D."
+			},
+			{
+				"family": "Correa",
+				"given": "Adolfo"
+			},
+			{
+				"family": "Hall",
+				"given": "Ira"
+			},
+			{
+				"family": "Im",
+				"given": "Hae Kyung"
+			},
+			{
+				"family": "Li",
+				"given": "Xin"
+			},
+			{
+				"family": "Natarajan",
+				"given": "Pradeep"
+			},
+			{
+				"literal": "GTEx Consortium"
+			},
+			{
+				"family": "Lappalainen",
+				"given": "Tuuli"
+			},
+			{
+				"family": "Mohammadi",
+				"given": "Pejman"
+			},
+			{
+				"family": "Montgomery",
+				"given": "Stephen B."
+			},
+			{
+				"family": "Battle",
+				"given": "Alexis"
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					11,
+					6
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2020",
+					9,
+					11
+				]
+			]
+		}
+	},
+	{
+		"id": "stein-obrienEnterMatrixFactorization2018",
+		"type": "article-journal",
+		"abstract": "Omics data contain signals from the molecular, physical, and kinetic inter- and intracellular interactions that control biological systems. Matrix factorization (MF) techniques can reveal low-dimensional structure from high-dimensional data that reflect these interactions. These techniques can uncover new biological knowledge from diverse high-throughput omics data in applications ranging from pathway discovery to timecourse analysis. We review exemplary applications of MF for systems-level analyses. We discuss appropriate applications of these methods, their limitations, and focus on the analysis of results to facilitate optimal biological interpretation. The inference of biologically relevant features with MF enables discovery from high-throughput data beyond the limits of current biological knowledge – answering questions from high-dimensional data that we have not yet thought to ask.",
+		"citation-key": "stein-obrienEnterMatrixFactorization2018",
+		"container-title": "Trends in Genetics",
+		"DOI": "10.1016/j.tig.2018.07.003",
+		"ISSN": "0168-9525",
+		"issue": "10",
+		"journalAbbreviation": "Trends in Genetics",
+		"page": "790-805",
+		"source": "ScienceDirect",
+		"title": "Enter the Matrix: Factorization Uncovers Knowledge from Omics",
+		"title-short": "Enter the Matrix",
+		"URL": "https://www.sciencedirect.com/science/article/pii/S0168952518301240",
+		"volume": "34",
+		"author": [
+			{
+				"family": "Stein-O’Brien",
+				"given": "Genevieve L."
+			},
+			{
+				"family": "Arora",
+				"given": "Raman"
+			},
+			{
+				"family": "Culhane",
+				"given": "Aedin C."
+			},
+			{
+				"family": "Favorov",
+				"given": "Alexander V."
+			},
+			{
+				"family": "Garmire",
+				"given": "Lana X."
+			},
+			{
+				"family": "Greene",
+				"given": "Casey S."
+			},
+			{
+				"family": "Goff",
+				"given": "Loyal A."
+			},
+			{
+				"family": "Li",
+				"given": "Yifeng"
+			},
+			{
+				"family": "Ngom",
+				"given": "Aloune"
+			},
+			{
+				"family": "Ochs",
+				"given": "Michael F."
+			},
+			{
+				"family": "Xu",
+				"given": "Yanxun"
+			},
+			{
+				"family": "Fertig",
+				"given": "Elana J."
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					11,
+					6
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2018",
+					10,
+					1
+				]
+			]
+		}
+	},
+	{
+		"id": "hartiganDipTestUnimodality1985",
+		"type": "article-journal",
+		"citation-key": "hartiganDipTestUnimodality1985",
+		"container-title": "Annals of Statistics",
+		"issue": "1",
+		"page": "70-84",
+		"title": "The dip test of unimodality",
+		"URL": "https://sites.stat.washington.edu/wxs/Stat593-s03/Literature/hartigan85a.pdf",
+		"volume": "13",
+		"author": [
+			{
+				"family": "Hartigan",
+				"given": "J. A."
+			},
+			{
+				"family": "Hartigan",
+				"given": "P. M."
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					11,
+					12
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"1985"
+				]
+			]
+		}
+	},
+	{
+		"id": "cinarPoolrPackageCombining2022",
+		"type": "article-journal",
+		"citation-key": "cinarPoolrPackageCombining2022",
+		"container-title": "Journal of Statistical Software",
+		"DOI": "10.18637/jss.v101.i01",
+		"issue": "1",
+		"page": "1 - 42",
+		"title": "The {poolr} Package for Combining Independent and Dependent $p$ Values",
+		"volume": "101",
+		"author": [
+			{
+				"family": "Cinar",
+				"given": "Ozan"
+			},
+			{
+				"family": "Viechtbauer",
+				"given": "Wolfgang"
+			}
+		],
+		"issued": {
+			"date-parts": [
+				[
+					"2022"
+				]
+			]
+		}
+	},
+	{
+		"id": "andrewsFastQCQualityControl2010",
+		"type": "software",
+		"citation-key": "andrewsFastQCQualityControl2010",
+		"title": "FastQC:  A Quality Control Tool for High Throughput Sequence Data",
+		"URL": "http://www.bioinformatics.babraham.ac.uk/projects/fastqc/",
+		"author": [
+			{
+				"family": "Andrews",
+				"given": "S"
+			}
+		],
+		"issued": {
+			"date-parts": [
+				[
+					"2010"
+				]
+			]
+		}
+	},
+	{
+		"id": "dobinSTARUltrafastUniversal2013",
+		"type": "article-journal",
+		"abstract": "Motivation: Accurate alignment of high-throughput RNA-seq data is a challenging and yet unsolved problem because of the non-contiguous transcript structure, relatively short read lengths and constantly increasing throughput of the sequencing technologies. Currently available RNA-seq aligners suffer from high mapping error rates, low mapping speed, read length limitation and mapping biases.Results: To align our large (&gt;80 billon reads) ENCODE Transcriptome RNA-seq dataset, we developed the Spliced Transcripts Alignment to a Reference (STAR) software based on a previously undescribed RNA-seq alignment algorithm that uses sequential maximum mappable seed search in uncompressed suffix arrays followed by seed clustering and stitching procedure. STAR outperforms other aligners by a factor of &gt;50 in mapping speed, aligning to the human genome 550 million 2 × 76 bp paired-end reads per hour on a modest 12-core server, while at the same time improving alignment sensitivity and precision. In addition to unbiased de novo detection of canonical junctions, STAR can discover non-canonical splices and chimeric (fusion) transcripts, and is also capable of mapping full-length RNA sequences. Using Roche 454 sequencing of reverse transcription polymerase chain reaction amplicons, we experimentally validated 1960 novel intergenic splice junctions with an 80–90% success rate, corroborating the high precision of the STAR mapping strategy.Availability and implementation: STAR is implemented as a standalone C++ code. STAR is free open source software distributed under GPLv3 license and can be downloaded from http://code.google.com/p/rna-star/.Contact:  dobin@cshl.edu.",
+		"citation-key": "dobinSTARUltrafastUniversal2013",
+		"container-title": "Bioinformatics",
+		"DOI": "10.1093/bioinformatics/bts635",
+		"ISSN": "1367-4803",
+		"issue": "1",
+		"journalAbbreviation": "Bioinformatics",
+		"page": "15-21",
+		"source": "Silverchair",
+		"title": "STAR: ultrafast universal RNA-seq aligner",
+		"title-short": "STAR",
+		"URL": "https://doi.org/10.1093/bioinformatics/bts635",
+		"volume": "29",
+		"author": [
+			{
+				"family": "Dobin",
+				"given": "Alexander"
+			},
+			{
+				"family": "Davis",
+				"given": "Carrie A."
+			},
+			{
+				"family": "Schlesinger",
+				"given": "Felix"
+			},
+			{
+				"family": "Drenkow",
+				"given": "Jorg"
+			},
+			{
+				"family": "Zaleski",
+				"given": "Chris"
+			},
+			{
+				"family": "Jha",
+				"given": "Sonali"
+			},
+			{
+				"family": "Batut",
+				"given": "Philippe"
+			},
+			{
+				"family": "Chaisson",
+				"given": "Mark"
+			},
+			{
+				"family": "Gingeras",
+				"given": "Thomas R."
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					11,
+					20
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2013",
+					1,
+					1
+				]
+			]
+		}
+	},
+	{
+		"id": "tokerWhoseSampleIt2016",
+		"type": "article-journal",
+		"abstract": "Concern about the reproducibility and reliability of biomedical research has been rising. An understudied issue is the prevalence of sample mislabeling, one impact of which would be invalid comparisons. We studied this issue in a corpus of human transcriptomics studies by comparing the provided annotations of sex to the expression levels of sex-specific genes. We identified apparent mislabeled samples in 46% of the datasets studied, yielding a 99% confidence lower-bound estimate for all studies of 33%. In a separate analysis of a set of datasets concerning a single cohort of subjects, 2/4 had mislabeled samples, indicating laboratory mix-ups rather than data recording errors. While the number of mixed-up samples per study was generally small, because our method can only identify a subset of potential mix-ups, our estimate is conservative for the breadth of the problem. Our findings emphasize the need for more stringent sample tracking, and that re-users of published data must be alert to the possibility of annotation and labelling errors.",
+		"citation-key": "tokerWhoseSampleIt2016",
+		"container-title": "F1000Research",
+		"DOI": "10.12688/f1000research.9471.2",
+		"ISSN": "2046-1402",
+		"journalAbbreviation": "F1000Res",
+		"page": "2103",
+		"PMID": "27746907",
+		"PMCID": "PMC5034794",
+		"source": "PubMed Central",
+		"title": "Whose sample is it anyway? Widespread misannotation of samples in transcriptomics studies",
+		"title-short": "Whose sample is it anyway?",
+		"URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5034794/",
+		"volume": "5",
+		"author": [
+			{
+				"family": "Toker",
+				"given": "Lilah"
+			},
+			{
+				"family": "Feng",
+				"given": "Min"
+			},
+			{
+				"family": "Pavlidis",
+				"given": "Paul"
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					11,
+					20
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2016",
+					9,
+					30
+				]
+			]
+		}
+	},
+	{
+		"id": "ewingBasecallingAutomatedSequencer1998",
+		"type": "article-journal",
+		"abstract": "The availability of massive amounts of DNA sequence information has begun to revolutionize the practice of biology. As a result, current large-scale sequencing output, while impressive, is not adequate to keep pace with growing demand and, in particular, is far short of what will be required to obtain the 3-billion-base human genome sequence by the target date of 2005. To reach this goal, improved automation will be essential, and it is particularly important that human involvement in sequence data processing be significantly reduced or eliminated. Progress in this respect will require both improved accuracy of the data processing software and reliable accuracy measures to reduce the need for human involvement in error correction and make human review more efficient. Here, we describe one step toward that goal: a base-calling program for automated sequencer traces, phred, with improved accuracy. phred appears to be the first base-calling program to achieve a lower error rate than the ABI software, averaging 40%-50% fewer errors in the data sets examined independent of position in read, machine running conditions, or sequencing chemistry.",
+		"citation-key": "ewingBasecallingAutomatedSequencer1998",
+		"container-title": "Genome Research",
+		"DOI": "10.1101/gr.8.3.175",
+		"ISSN": "1088-9051",
+		"issue": "3",
+		"journalAbbreviation": "Genome Res",
+		"language": "eng",
+		"page": "175-185",
+		"PMID": "9521921",
+		"source": "PubMed",
+		"title": "Base-calling of automated sequencer traces using phred. I. Accuracy assessment",
+		"volume": "8",
+		"author": [
+			{
+				"family": "Ewing",
+				"given": "B."
+			},
+			{
+				"family": "Hillier",
+				"given": "L."
+			},
+			{
+				"family": "Wendl",
+				"given": "M. C."
+			},
+			{
+				"family": "Green",
+				"given": "P."
+			}
+		],
+		"issued": {
+			"date-parts": [
+				[
+					"1998",
+					3
+				]
+			]
+		}
+	},
+	{
+		"id": "millerAssemblyAlgorithmsNextGeneration2010",
+		"type": "article-journal",
+		"abstract": "The emergence of next-generation sequencing platforms led to resurgence of research in whole-genome shotgun assembly algorithms and software. DNA sequencing data from the Roche 454, Illumina/Solexa, and ABI SOLiD platforms typically present shorter read lengths, higher coverage, and different error profiles compared with Sanger sequencing data. Since 2005, several assembly software packages have been created or revised specifically for de novo assembly of next-generation sequencing data. This review summarizes and compares the published descriptions of packages named SSAKE, SHARCGS, VCAKE, Newbler, Celera Assembler, Euler, Velvet, ABySS, AllPaths, and SOAPdenovo. More generally, it compares the two standard methods known as the de Bruijn graph approach and the overlap/layout/consensus approach to assembly.",
+		"citation-key": "millerAssemblyAlgorithmsNextGeneration2010",
+		"container-title": "Genomics",
+		"DOI": "10.1016/j.ygeno.2010.03.001",
+		"ISSN": "0888-7543",
+		"issue": "6",
+		"journalAbbreviation": "Genomics",
+		"page": "315-327",
+		"PMID": "20211242",
+		"PMCID": "PMC2874646",
+		"source": "PubMed Central",
+		"title": "Assembly Algorithms for Next-Generation Sequencing Data",
+		"URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2874646/",
+		"volume": "95",
+		"author": [
+			{
+				"family": "Miller",
+				"given": "Jason R."
+			},
+			{
+				"family": "Koren",
+				"given": "Sergey"
+			},
+			{
+				"family": "Sutton",
+				"given": "Granger"
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					11,
+					23
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2010",
+					6
+				]
+			]
+		}
+	},
+	{
+		"id": "dunnMultipleComparisonsMeans1961",
+		"type": "article-journal",
+		"abstract": "Methods for constructing simultaneous confidence intervals for all possible linear contrasts among several means of normally distributed variables have been given by Scheffé and Tukey. In this paper the possibility is considered of picking in advance a number (say m) of linear contrasts among k means, and then estimating these m linear contrasts by confidence intervals based on a Student t statistic, in such a way that the overall confidence level for the m intervals is greater than or equal to a preassigned value. It is found that for some values of k, and for m not too large, intervals obtained in this way are shorter than those using the F distribution or the Studentized range. When this is so, the experimenter may be willing to select the linear combinations in advance which he wishes to estimate in order to have m shorter intervals instead of an infinite number of longer intervals.",
+		"citation-key": "dunnMultipleComparisonsMeans1961",
+		"container-title": "Journal of the American Statistical Association",
+		"DOI": "10.1080/01621459.1961.10482090",
+		"ISSN": "0162-1459",
+		"issue": "293",
+		"page": "52-64",
+		"publisher": "Taylor & Francis",
+		"source": "Taylor and Francis+NEJM",
+		"title": "Multiple Comparisons among Means",
+		"URL": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1961.10482090",
+		"volume": "56",
+		"author": [
+			{
+				"family": "Dunn",
+				"given": "Olive Jean"
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					11,
+					24
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"1961",
+					3,
+					1
+				]
+			]
+		}
+	},
+	{
+		"id": "bonferroniTeoriaStatisticaClassi1936",
+		"type": "article-journal",
+		"citation-key": "bonferroniTeoriaStatisticaClassi1936",
+		"note": "DOI: 10.4135/9781412961288.n455",
+		"source": "DOI.org (Crossref)",
+		"title": "Teoria statistica delle classi e calcolo delle probabilità",
+		"author": [
+			{
+				"family": "Bonferroni",
+				"given": "C. E."
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					11,
+					24
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"1936"
+				]
+			]
+		}
+	},
+	{
+		"id": "allaireQuartoInterfaceQuarto2021",
+		"type": "dataset",
+		"abstract": "Convert R Markdown documents and 'Jupyter' notebooks to a variety of output formats using 'Quarto'.",
+		"citation-key": "allaireQuartoInterfaceQuarto2021",
+		"DOI": "10.32614/CRAN.package.quarto",
+		"language": "en",
+		"note": "Institution: Comprehensive R Archive Network\npage: 1.5.1",
+		"source": "DOI.org (Crossref)",
+		"title": "quarto: R Interface to 'Quarto' Markdown Publishing System",
+		"title-short": "quarto",
+		"URL": "https://CRAN.R-project.org/package=quarto",
+		"author": [
+			{
+				"family": "Allaire",
+				"given": "Jj"
+			},
+			{
+				"family": "Dervieux",
+				"given": "Christophe"
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					11,
+					24
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2021",
+					2,
+					9
+				]
+			]
+		}
+	},
+	{
+		"id": "foltzCrossplatformNormalizationEnables2023",
+		"type": "article-journal",
+		"abstract": "Large compendia of gene expression data have proven valuable for the discovery of novel biological relationships. Historically, most available RNA assays were run on microarray, while RNA-seq is now the platform of choice for many new experiments. The data structure and distributions between the platforms differ, making it challenging to combine them directly. Here we perform supervised and unsupervised machine learning evaluations to assess which existing normalization methods are best suited for combining microarray and RNA-seq data. We find that quantile and Training Distribution Matching normalization allow for supervised and unsupervised model training on microarray and RNA-seq data simultaneously. Nonparanormal normalization and z-scores are also appropriate for some applications, including pathway analysis with Pathway-Level Information Extractor (PLIER). We demonstrate that it is possible to perform effective cross-platform normalization using existing methods to combine microarray and RNA-seq data for machine learning applications.",
+		"citation-key": "foltzCrossplatformNormalizationEnables2023",
+		"container-title": "Communications Biology",
+		"DOI": "10.1038/s42003-023-04588-6",
+		"ISSN": "2399-3642",
+		"issue": "1",
+		"journalAbbreviation": "Commun Biol",
+		"language": "en",
+		"license": "2023 The Author(s)",
+		"page": "222",
+		"publisher": "Nature Publishing Group",
+		"source": "www.nature.com",
+		"title": "Cross-platform normalization enables machine learning model training on microarray and RNA-seq data simultaneously",
+		"URL": "https://www.nature.com/articles/s42003-023-04588-6",
+		"volume": "6",
+		"author": [
+			{
+				"family": "Foltz",
+				"given": "Steven M."
+			},
+			{
+				"family": "Greene",
+				"given": "Casey S."
+			},
+			{
+				"family": "Taroni",
+				"given": "Jaclyn N."
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					11,
+					25
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2023",
+					2,
+					25
+				]
+			]
+		}
+	},
+	{
+		"id": "chenPathCORETIdentifyingVisualizing2018",
+		"type": "article-journal",
+		"abstract": "Investigators often interpret genome-wide data by analyzing the expression levels of genes within pathways. While this within-pathway analysis is routine, the products of any one pathway can affect the activity of other pathways. Past efforts to identify relationships between biological processes have evaluated overlap in knowledge bases or evaluated changes that occur after specific treatments. Individual experiments can highlight condition-specific pathway-pathway relationships; however, constructing a complete network of such relationships across many conditions requires analyzing results from many studies.",
+		"citation-key": "chenPathCORETIdentifyingVisualizing2018",
+		"container-title": "BioData Mining",
+		"DOI": "10.1186/s13040-018-0175-7",
+		"ISSN": "1756-0381",
+		"issue": "1",
+		"journalAbbreviation": "BioData Mining",
+		"language": "en",
+		"page": "14",
+		"source": "Springer Link",
+		"title": "PathCORE-T: identifying and visualizing globally co-occurring pathways in large transcriptomic compendia",
+		"title-short": "PathCORE-T",
+		"URL": "https://doi.org/10.1186/s13040-018-0175-7",
+		"volume": "11",
+		"author": [
+			{
+				"family": "Chen",
+				"given": "Kathleen M."
+			},
+			{
+				"family": "Tan",
+				"given": "Jie"
+			},
+			{
+				"family": "Way",
+				"given": "Gregory P."
+			},
+			{
+				"family": "Doing",
+				"given": "Georgia"
+			},
+			{
+				"family": "Hogan",
+				"given": "Deborah A."
+			},
+			{
+				"family": "Greene",
+				"given": "Casey S."
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					11,
+					25
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2018",
+					7,
+					3
+				]
+			]
+		}
+	},
+	{
+		"id": "sirotaDiscoveryPreclinicalValidation2011",
+		"type": "article-journal",
+		"abstract": "The application of established drug compounds to novel therapeutic indications, known as drug repositioning, offers several advantages over traditional drug development, including reduced development costs and shorter paths to approval. Recent approaches to drug repositioning employ high-throughput experimental approaches to assess a compound’s potential therapeutic qualities. Here we present a systematic computational approach to predict novel therapeutic indications based on comprehensive testing of molecular signatures in drug-disease pairs. We integrated gene expression measurements from 100 diseases and gene expression measurements on 164 drug compounds yielding predicted therapeutic potentials for these drugs. We demonstrate the ability to recover many known drug and disease relationships using computationally derived therapeutic potentials, and also predict many new indications for these drugs. We experimentally validated a prediction for the anti-ulcer drug cimetidine as a candidate therapeutic in the treatment of lung adenocarcinoma, and demonstrate both in vitro and in vivo using mouse xenograft models. This novel computational method provides a novel and systematic approach to reposition established drugs to treat a wide range of human diseases.",
+		"citation-key": "sirotaDiscoveryPreclinicalValidation2011",
+		"container-title": "Science translational medicine",
+		"DOI": "10.1126/scitranslmed.3001318",
+		"ISSN": "1946-6234",
+		"issue": "96",
+		"journalAbbreviation": "Sci Transl Med",
+		"page": "96ra77",
+		"PMID": "21849665",
+		"PMCID": "PMC3502016",
+		"source": "PubMed Central",
+		"title": "Discovery and preclinical validation of drug indications using compendia of public gene expression data",
+		"URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3502016/",
+		"volume": "3",
+		"author": [
+			{
+				"family": "Sirota",
+				"given": "Marina"
+			},
+			{
+				"family": "Dudley",
+				"given": "Joel T."
+			},
+			{
+				"family": "Kim",
+				"given": "Jeewon"
+			},
+			{
+				"family": "Chiang",
+				"given": "Annie P."
+			},
+			{
+				"family": "Morgan",
+				"given": "Alex A."
+			},
+			{
+				"family": "Sweet-Cordero",
+				"given": "Alejandro"
+			},
+			{
+				"family": "Sage",
+				"given": "Julien"
+			},
+			{
+				"family": "Butte",
+				"given": "Atul J."
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					11,
+					25
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2011",
+					8,
+					17
+				]
+			]
+		}
+	},
+	{
+		"id": "dudleyComputationalRepositioningAnticonvulsant2011",
+		"type": "article-journal",
+		"abstract": "Inflammatory Bowel Disease (IBD) is a chronic inflammatory disorder of the gastrointestinal tract for which there are few safe and effective therapeutic options for long-term treatment and disease maintenance. In this study, we applied a computational approach to discover novel drug therapies for IBD in silico using publicly available molecular data measuring gene expression in IBD samples and 164 small-molecule drug compounds. Among the top compounds predicted to be therapeutic for IBD by our approach were prednisolone, a corticosteroid known to treat IBD, and topiramate, an anticonvulsant drug not previously described to demonstrate efficacy for IBD or any related disorders of inflammation or the gastrointestinal tract. We experimentally validated our topiramate prediction in vivo using a trinitrobenzenesulfonic acid (TNBS) induced rodent model of IBD. The experimental results demonstrate that oral administration of topiramate is able to significantly reduce gross pathological signs and microscopic damage in primary affected colon tissue in a TNBS-induced rodent model of IBD. These finding suggest that topiramate might serve as a novel therapeutic option for IBD in humans, and support the use of public molecular data and computational approaches to discover novel therapeutic options for IBD.",
+		"citation-key": "dudleyComputationalRepositioningAnticonvulsant2011",
+		"container-title": "Science translational medicine",
+		"DOI": "10.1126/scitranslmed.3002648",
+		"ISSN": "1946-6234",
+		"issue": "96",
+		"journalAbbreviation": "Sci Transl Med",
+		"page": "96ra76",
+		"PMID": "21849664",
+		"PMCID": "PMC3479650",
+		"source": "PubMed Central",
+		"title": "Computational repositioning of the anticonvulsant topiramate for inflammatory bowel disease",
+		"URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3479650/",
+		"volume": "3",
+		"author": [
+			{
+				"family": "Dudley",
+				"given": "Joel T."
+			},
+			{
+				"family": "Sirota",
+				"given": "Marina"
+			},
+			{
+				"family": "Shenoy",
+				"given": "Mohan"
+			},
+			{
+				"family": "Pai",
+				"given": "Reetesh"
+			},
+			{
+				"family": "Roedder",
+				"given": "Silke"
+			},
+			{
+				"family": "Chiang",
+				"given": "Annie P."
+			},
+			{
+				"family": "Morgan",
+				"given": "Alex A."
+			},
+			{
+				"family": "Sarwal",
+				"given": "Minnie"
+			},
+			{
+				"family": "Pasricha",
+				"given": "Pankaj Jay"
+			},
+			{
+				"family": "Butte",
+				"given": "Atul J."
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					11,
+					25
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2011",
+					8,
+					17
+				]
+			]
+		}
+	}
+]
