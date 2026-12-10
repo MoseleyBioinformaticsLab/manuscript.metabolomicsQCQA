@@ -91,6 +91,148 @@
 		}
 	},
 	{
+		"id": "ponsComputingCommunitiesLarge2005",
+		"type": "article",
+		"abstract": "Dense subgraphs of sparse graphs (communities), which appear in most real-world complex networks, play an important role in many contexts. Computing them however is generally expensive. We propose here a measure of similarities between vertices based on random walks which has several important advantages: it captures well the community structure in a network, it can be computed efficiently, and it can be used in an agglomerative algorithm to compute efficiently the community structure of a network. We propose such an algorithm, called Walktrap, which runs in time O(mn^2) and space O(n^2) in the worst case, and in time O(n^2log n) and space O(n^2) in most real-world cases (n and m are respectively the number of vertices and edges in the input graph). Extensive comparison tests show that our algorithm surpasses previously proposed ones concerning the quality of the obtained community structures and that it stands among the best ones concerning the running time.",
+		"citation-key": "ponsComputingCommunitiesLarge2005",
+		"DOI": "10.48550/arXiv.physics/0512106",
+		"note": "arXiv:physics/0512106",
+		"number": "arXiv:physics/0512106",
+		"publisher": "arXiv",
+		"source": "arXiv.org",
+		"title": "Computing communities in large networks using random walks",
+		"URL": "http://arxiv.org/abs/physics/0512106",
+		"author": [
+			{
+				"family": "Pons",
+				"given": "Pascal"
+			},
+			{
+				"family": "Latapy",
+				"given": "Matthieu"
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					2,
+					5
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2005",
+					12,
+					12
+				]
+			]
+		}
+	},
+	{
+		"id": "csardiIgraphSoftwarePackage2006",
+		"type": "article-journal",
+		"citation-key": "csardiIgraphSoftwarePackage2006",
+		"container-title": "InterJournal",
+		"language": "en",
+		"page": "1695",
+		"source": "Zotero",
+		"title": "The igraph software package for complex network research",
+		"volume": "Complex Systems",
+		"author": [
+			{
+				"family": "Csardi",
+				"given": "Gabor"
+			},
+			{
+				"family": "Nepusz",
+				"given": "Tamas"
+			}
+		],
+		"issued": {
+			"date-parts": [
+				[
+					"2006"
+				]
+			]
+		}
+	},
+	{
+		"id": "antonovIgraphEnablesFast2023",
+		"type": "article",
+		"abstract": "Networks or graphs are widely used across the sciences to represent relationships of many kinds. igraph (https://igraph.org) is a general-purpose software library for graph construction, analysis, and visualisation, combining fast and robust performance with a low entry barrier. igraph pairs a fast core written in C with beginner-friendly interfaces in Python, R, and Mathematica. Over the last two decades, igraph has expanded substantially. It now scales to billions of edges, supports Mathematica and interactive plotting, integrates with Jupyter notebooks and other network libraries, includes new graph layouts and community detection algorithms, and has streamlined the documentation with examples and Spanish translations. Modern testing features such as continuous integration, address sanitizers, stricter typing, and memory-managed vectors have also increased robustness. Hundreds of bug reports have been fixed and a community forum has been opened to connect users and developers. Specific effort has been made to broaden use and community participation by women, non-binary people, and other demographic groups typically underrepresented in open source software.",
+		"citation-key": "antonovIgraphEnablesFast2023",
+		"DOI": "10.48550/arXiv.2311.10260",
+		"note": "arXiv:2311.10260 [cs]",
+		"number": "arXiv:2311.10260",
+		"publisher": "arXiv",
+		"source": "arXiv.org",
+		"title": "igraph enables fast and robust network analysis across programming languages",
+		"URL": "http://arxiv.org/abs/2311.10260",
+		"author": [
+			{
+				"family": "Antonov",
+				"given": "Michael"
+			},
+			{
+				"family": "Csárdi",
+				"given": "Gábor"
+			},
+			{
+				"family": "Horvát",
+				"given": "Szabolcs"
+			},
+			{
+				"family": "Müller",
+				"given": "Kirill"
+			},
+			{
+				"family": "Nepusz",
+				"given": "Tamás"
+			},
+			{
+				"family": "Noom",
+				"given": "Daniel"
+			},
+			{
+				"family": "Salmon",
+				"given": "Maëlle"
+			},
+			{
+				"family": "Traag",
+				"given": "Vincent"
+			},
+			{
+				"family": "Welles",
+				"given": "Brooke Foucault"
+			},
+			{
+				"family": "Zanini",
+				"given": "Fabio"
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					2,
+					6
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2023",
+					11,
+					17
+				]
+			]
+		}
+	},
+	{
 		"id": "plinioTestingMagnitudeCorrelations2022",
 		"type": "article-journal",
 		"abstract": "Correlation coefficients are often compared to investigate data across multiple research fields, as they allow investigators to determine different degrees of correlation to independent variables. Even with adequate sample size, such differences may be minor but still scientifically relevant. To date, although much effort has gone into developing methods for estimating differences across correlation coefficients, adequate tools for variable sample sizes and correlational strengths have yet to be tested. The present study evaluated four different methods for detecting the difference between two correlations and tested the adequacy of each method using simulations with multiple data structures. The methods tested were Cohen's q, Fisher's method, linear mixed-effects models (LMEM), and an ad-hoc developed procedure that integrates bootstrap effect size estimation. Correlation strengths and sample size was varied across a wide range of simulations to test the power of the methods to reject the null hypothesis (i.e., the two correlations are equal). Results showed that Fisher's method and the LMEM failed to reject the null hypothesis even in the presence of relevant differences between correlations and that Cohen's method was not sensitive to the data structure. Bootstrap followed by effect size estimation resulted in a fair, unbiased compromise for estimating quantitative differences between statistical associations and producing outputs that could be easily compared across studies. This unbiased method is easily implementable in MatLab through the bootes function, which was made available online by the author at MathWorks.",
@@ -2651,6 +2793,89 @@
 				[
 					"2011",
 					8,
+					17
+				]
+			]
+		}
+	},
+	{
+		"id": "levenshteinBinaryCodesCapable1965",
+		"type": "article-journal",
+		"citation-key": "levenshteinBinaryCodesCapable1965",
+		"container-title": "Doklady Akademii Nauk SSSR",
+		"issue": "4",
+		"page": "845-848",
+		"title": "Binary codes capable of correcting deletions, insertions, and reversals",
+		"volume": "163",
+		"author": [
+			{
+				"family": "Levenshtein",
+				"given": "V. I."
+			}
+		],
+		"issued": {
+			"date-parts": [
+				[
+					"1965"
+				]
+			]
+		}
+	},
+	{
+		"id": "csardiIgraphInterfaceIgraph2026",
+		"type": "article-journal",
+		"abstract": "Bug fixes\n\n\n\nCompatibility fix for withr update (#2705).",
+		"citation-key": "csardiIgraphInterfaceIgraph2026",
+		"DOI": "10.5281/zenodo.21404613",
+		"publisher": "Zenodo",
+		"source": "Zenodo",
+		"title": "igraph for R: R interface of the igraph library for graph theory and network analysis",
+		"title-short": "igraph for R",
+		"URL": "https://zenodo.org/records/21404613",
+		"author": [
+			{
+				"family": "Csárdi",
+				"given": "Gábor"
+			},
+			{
+				"family": "Nepusz",
+				"given": "Tamás"
+			},
+			{
+				"family": "Müller",
+				"given": "Kirill"
+			},
+			{
+				"family": "Horvát",
+				"given": "Szabolcs"
+			},
+			{
+				"family": "Traag",
+				"given": "Vincent"
+			},
+			{
+				"family": "Zanini",
+				"given": "Fabio"
+			},
+			{
+				"family": "Noom",
+				"given": "Daniel"
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					12,
+					9
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2026",
+					7,
 					17
 				]
 			]

@@ -185,6 +185,7 @@ finding_n_per_ssf_1 = function(sets_qc_color) {
 
 
 finding_replicate_metadata = function() {
+  # tar_source("R")
   pca_to_load = c(
     "se_pca_g01",
     "se_pca_g02",
@@ -208,7 +209,7 @@ finding_replicate_metadata = function() {
         id = id,
         factors = f_types |>
           dplyr::filter(
-            grepl("replicate", factor, ignore.case = TRUE),
+            grepl("technical", factor, ignore.case = TRUE),
             type %in% c("subject_sample_factor", "additional_sample_data")
           ) |>
           dplyr::pull(factor)
@@ -218,6 +219,7 @@ finding_replicate_metadata = function() {
     rep_info
   }) |>
     purrr::list_rbind()
+  possible_replicates
 }
 
 technical_replicate_info_analysis = function(not_gray_pca) {
@@ -388,11 +390,11 @@ sets_filter_has_techreplicates = function(sets_pca, useful_rsd_diffs) {
 
 
 check_what_limits_for_technical_replicates = function(se_techreps_all) {
-  # tar_load(se_techreps_all); tar_source("R")
+  # se_techreps_all = readRDS("resources/se_techreps_all_2026-12-01.rds");  tar_source("R")
 
   se_dists = purrr::map(
     se_techreps_all,
-    calculate_sample_distances,
+    detect_technical_replicate_samples_lv_graph,
     string_method = "lv",
     cor_sd_limit = 2.25,
     .progress = TRUE

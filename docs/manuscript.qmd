@@ -311,18 +311,22 @@ The pipeline calculates the median abundance of each sample, and the abundance v
 
 ### Detecting Technical Replicates
 
-Some datasets clearly indicate technical replicates in the sample metadata.
-However, many other datasets may have technical replicates but have no metadata to identify technical replicate sets, and / or the metadata is not consistently structured.
-Using a dataset with clearly indicated technical replicates as a guide (ST003770, AN006191), we derived correlation distance and string distance based distributional cutoffs, in combination with the hierarchical dendrogram reordering to determine likely technical replicates.
+Very few datasets clearly indicate technical replicates in the sample metadata, however many of the datasets contain technical replicates of some kind, including pooled or quality-control samples.
+In our experience, technical replicates typically have very high correlations (low correlation distances) and very high sample ID similarities (low string distances), with changes in only one or a few letters or numbers.
 
-The correlation distance is calculated as 1 - ICI-Kt, and the string distance is 1 - Jaccard index of q-grams of the sample IDs (stringdist package v 0.9.17 [@vanderlooStringdistPackageApproximate2014]).
+The correlation distance is calculated as 1 - ICI-Kt, and the string distance is the Levenshtein distance between sample IDs (stringdist package v 0.9.17 [@vanderlooStringdistPackageApproximate2014; @levenshteinBinaryCodesCapable1965]).
 After the removal of self distances, the mean and standard deviation of each set of distances are calculated.
-Those sample-sample correlation distances $\le \mu_{cor} - sd_{cor}\times 2.5$ and $\le \mu_{string} - sd_{string}$ are considered possible replicates.
-
-With the pairwise distances ordered according to the hierarchical clustering performed for the sample-sample correlation heatmaps, the pipeline then looks for runs of technical replicate distances, which naturally define the sets.
-However, if this process groups the same sample in multiple technical replicate sets, we assume something has gone wrong and don't report them.
+Those sample-sample correlation distances $\le \mu_{cor} - sd_{cor}\times 2.25$ and $\le \mu_{string} - sd_{string}\times 2$ are considered possible replicates.
+The replicate status between samples then serves as edges between sample nodes in an undirected graph.
+Technical replicate groups can be defined as the fully connected sets of sample nodes.
+To detect the clusters of connected sets of sample nodes, we use the walktrap graph cluster detection method [@ponsComputingCommunitiesLarge2005] (cluster_walktrap from igraph v 2.3.1 [@csardiIgraphInterfaceIgraph2026; @csardiIgraphSoftwarePackage2006; @antonovIgraphEnablesFast2023]).
 Additionally, for most datasets, we expect that technical replicates will encompass the **majority** of samples, unless they are a small number of pooled or quality-control samples.
 Therefore, if the technical replicate sets include pooled or quality-control samples, the pipeline reports them, otherwise, they must account for $\gt$ 50% of the samples to be reported.
+
+Starting with a few datasets with clearly visible technical replicates in the sample-sample correlation heatmap, we determined some conservative values for the multipliers of $sd_{cor}$ and $sd_{string}$ of correlation distance and string distance based on means and standard deviations.
+We applied these cutoffs to detect possible technical replicates in all datasets.
+We then examined a subset of the datasets to check if the cutoffs were appropriate, and adjusted the cutoffs to be more permissive.
+
 
 ### Calculating Relative Standard Deviation
 
@@ -596,10 +600,11 @@ There is also additional sample data for each of those, the cohort, which is def
 **`r fig_num$label_caption('example-ssf-data')`**. Subject-sample-factor JSON from the mwtab JSON file for dataset AN006863 (left), showing the experimenter defined subject sample factors (group and sample source), as well as the "additional sample data" (cohort).
 We also show how that data is represented in tabular form on the right, with the formation of SSF group directly in SSF, and then additional sample data.
 
-For each dataset with a likely confounding factor, any available additional sample data factors were checked to see if they alone or in combination with the SSF created sample groups that did not result in multi-modal distributions on PC1 and PC2.
-Additionally, the ANOVA p-value of additional factor group PC scores against the factor groupings are also checked.
-The difference between the SSF p-value and the SSF plus additional sample factor data p-value for both the dip test and ANOVA are reported.
-If there were additional sample factor data that resulted in dip test p-values $\gt$ 0.2, we report them as possible factors, and that there is "high" evidence for the factor data being missing from the SSF causing the confounding, as well as recording which factors were responsible.
+For each dataset with a likely confounding factor, any additional data derived factors (ADDFs) were checked to see if they alone or in combination with the SSF created sample groups that did not result in multi-modal distributions on PC1 and PC2.
+In the example data from `r fig_num$label_text('example-ssf-data')`, the check would include "cohort", and the combination of "SSF-cohort".
+Additionally, the ANOVA p-value of ADDFs PC scores against the SSF groupings are also checked.
+The difference between the SSF p-value and the SSF plus ADDFs p-value for both the dip test and ANOVA are reported.
+If there were ADDFs that resulted in dip test p-values $\gt$ 0.2, we report them as possible factors, and that there is "high" evidence for the factor data being missing from the SSF causing the confounding, as well as recording which ADDFs were responsible.
 If there are factors that result in higher p-values, but not above the 0.2 threshold, we don't record the factors, and provide "medium" evidence.
 If there are no factors with higher p-values, then there is "none" evidence.
 Similarly, the p-values from the ANOVA analysis were compared, and if there were ANOVA p-values lower than the SSF p-values, and less than 0.05, then there is "high" evidence for the factor being missing from the SSF.
@@ -893,7 +898,7 @@ Examining all of the datasets where a likely confound was detected, there were `
 
 ### Technical Replicates
 
-We used a combination of sample distances based on ICI-Kt correlation (1 - ICI-Kt), and sample name text differences using Jaccard indices of q-grams (1 - Jaccard-index(q-gram)), along with ordering by hierarchical clustering of the ICI-Kt correlations to detect likely technical replicates (see the example with three technical replicates in `r fig_num$label_text('technical-replicates-plot')`A and B).
+We used a combination of sample distances based on ICI-Kt correlation (1 - ICI-Kt), and sample name text differences using Levenshtein distances, to define possible replicate samples, and then considered the replicate status as an edge between sample nodes, and then clustering them (see the example with three technical replicates in `r fig_num$label_text('technical-replicates-plot')`A and B).
 With likely technical replicates detected, we calculated RSD of both technical replicates and SSF grouped samples (technical replicate RSD and total RSD, respectively).
 The median technical replicate and total RSD values from each dataset are shown in `r fig_num$label_text('technical-replicates-plot')`C.
 As expected, the mode of the technical replicate RSD is much lower than the total RSD (`r print_mode_ci(useful_rsd_modes$tr_mode)` *vs* `r print_mode_ci(useful_rsd_modes$total_mode)`), implying that methods for detecting them are likely correct (if somewhat conservative).
