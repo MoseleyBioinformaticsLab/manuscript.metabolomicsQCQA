@@ -323,8 +323,8 @@ Those sample-sample correlation distances $\le \mu_{cor} - sd_{cor}\times 2.25$ 
 The replicate status between samples then serves as edges between sample nodes in an undirected graph.
 Technical replicate groups can be defined as the fully connected sets of sample nodes.
 To detect the clusters of connected sets of sample nodes, we use the walktrap graph cluster detection method [@ponsComputingCommunitiesLarge2005] (cluster_walktrap from igraph v 2.3.1 [@csardiIgraphInterfaceIgraph2026; @csardiIgraphSoftwarePackage2006; @antonovIgraphEnablesFast2023]).
-Additionally, for most datasets with technical replicates, we expect that technical replicates will encompass the **majority** of samples (at least 50% if the dataset includes pairs of technical replicates), unless they are a small number of pooled or other quality-control samples.
-Therefore, if the technical replicate sets include pooled or quality-control samples, the pipeline reports them, otherwise, they must account for $\ge$ 50% of the samples to be reported.
+Additionally, for many datasets with technical replicates, we expect that technical replicates will encompass the **majority** of samples (at least 50% if the dataset includes pairs of technical replicates), unless they are a small number of pooled or other quality-control samples.
+This leads to two slightly different criteria for recording that a dataset has technical replicates and calculating technical relative standard deviations: 1- quality control samples are present, and are detected as technical replicates; 2- technical replicate samples account for $\ge$ 50% of the samples reported.
 
 Starting with a few datasets with clearly visible technical replicates in the sample-sample correlation heatmap, we determined some conservative values for the multipliers of $sd_{cor}$ and $sd_{string}$ of correlation distance and string distance based on means and standard deviations.
 We applied these cutoffs to detect possible technical replicates in all datasets.

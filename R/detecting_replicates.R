@@ -500,6 +500,23 @@ detect_technical_replicate_samples_lv_graph = function(
     }) |>
       purrr::list_rbind() |>
       dplyr::arrange(sample_id, replicate_group)
+
+    # if we have qc samples, we check how much of the samples came back
+    # as technical replicates. If they are < 50%, then more than likely
+    # **only** the qc samples should be technical replicates, not anything
+    # else detected.
+    if (has_qc) {
+      n_samples = length(unique(unlist(dist_df[, c("s1", "s2")])))
+      n_tech_rep = nrow(grouped_df)
+      tech_rep_to_samples = n_tech_rep / n_samples
+      if (tech_rep_to_samples < 0.5) {
+        grouped_df = grouped_df |>
+          dplyr::filter(sample_id %in% qc_samples)
+      }
+      if (nrow(grouped_df) == 0) {
+        grouped_df = NULL
+      }
+    }
   }
 
   list(
