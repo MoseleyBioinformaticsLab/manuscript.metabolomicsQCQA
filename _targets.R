@@ -245,6 +245,11 @@ actual_analysis_t = tar_assign({
     dplyr::filter_out(is.na(non_technical_rsd) | total_rsd_median > 1) |>
     tar_target()
   useful_rsd_modes = calculate_rsd_modes(useful_rsd_diffs) |> tar_target()
+  useful_rsd_modes_measurementtype = calculate_rsd_modes(
+    useful_rsd_diffs,
+    "yes"
+  ) |>
+    tar_target()
 
   confound_is_missing_ssf = sets_determine_confound_is_missing_ssf(
     sets_confounded

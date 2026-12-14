@@ -36,7 +36,7 @@ create_loss_waterfall_plot = function(waterfall_input) {
       total_axis_text = "Analyzed",
       total_rect_color = "lightgreen",
       total_rect_text_color = "black",
-      put_rect_text_outside_when_value_below = 300,
+      put_rect_text_outside_when_value_below = 1200,
       rect_text_size = 1.5
     ) +
     scale_y_continuous(expand = expansion(mult = c(0, 0.05))) +
@@ -1005,7 +1005,7 @@ plot_overall_proportion_status_by_time = function(not_gray_pca) {
     geom_col() +
     scale_fill_manual(values = use_colors) +
     labs(x = "Year", y = "Fraction-Status") +
-    theme(legend.position = "top") +
+    theme(legend.position = "none") +
     scale_y_continuous(expand = expansion(mult = c(0.01, 0.1)))
 
   # add the fractions as a second plot as well
