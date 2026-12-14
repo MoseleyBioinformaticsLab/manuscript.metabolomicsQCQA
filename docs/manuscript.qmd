@@ -198,12 +198,12 @@ Among the `{r} n_total` remaining datasets, `{r} format_in_sentence(n_green)` ha
 
 Data repositories have a long history in the sciences, even before the world-wide-web made data sharing almost as easy as connecting a computer to the internet [@CrystallographyProteinData1971].
 Technically, -omics level data sharing probably started with the formation of the International Nucleotide Sequence Database Collaboration (INSDC) in 1982, to capture and present nucleic acid sequencing information [@karsch-mizrachiInternationalNucleotideSequence2012].
-The appearance of DNA microarrays for transcriptomics, heavily dependent on the sequence information being deposited in INSDC member repositories such as GenBank; and the desire for a centrally managed location for the transcriptomics data, seems to have brought about the next -omics level repository, the Gene Expression Omnibus (GEO) and related INSDC repositories in 2000 [@barrettNCBIGEOArchive2011].
+The appearance of DNA microarrays for transcriptomics, heavily dependent on the sequence information being deposited in INSDC member repositories such as GenBank as well as the desire for a centrally managed location for the transcriptomics data, seems to have brought about the next -omics level repository, the Gene Expression Omnibus (GEO) and related INSDC repositories in 2000 [@barrettNCBIGEOArchive2011].
 Since then, there has been an explosion of -omics repositories for public deposition of datasets.
-Outside of transcriptomics and related sequencing, examples of proteomics repositories include MassIVE [**ref**] and PRIDE [**ref**], and in metabolomics there is Metabolomics Workbench (MW) [**ref**] and Metabolights [**ref**].
+Outside of transcriptomics and omics-related sequencing, examples of proteomics repositories include MassIVE [**ref**] and PRIDE [**ref**], and in metabolomics there is Metabolomics Workbench (MW) [**ref**] and Metabolights [**ref**].
 
 Various groups have found ways to reuse and reanalyze genomics and transcriptomics data, for example, by combining and aggregating datasets for single diseases, among others [**REFS**].
-However, as with all data repositories, and most especially -omics level data repositories, there are issues both with the ability to reuse deposited datasets, especially in terms of the quality of their experimental data and experimental design metadata.
+However, as with all data repositories, and most especially -omics level data repositories, there are issues when trying to reuse or reanalyze deposited datasets, especially in terms of the quality of their experimental data and experimental design metadata.
 While various data and metadata quality assessments have been carried out on RNA-Seq repositories [@dobinSTARUltrafastUniversal2013; @wilksRecount3SummariesQueries2021; @andrewsFastQCQualityControl2010; @ohtaCalculatingQualityPublic2017], to our knowledge no such assessment has been attempted for a metabolomics repository.
 
 Our lab has previously developed the mwtab Python package for parsing and validating mwTab-formatted files and downloading MW deposited datasets [@thompsonMajorUpdateImproved2026a; @powellMwtabPythonLibrary2021; @smelterPythonLibraryFAIRer2018], the MESSES package for generating mwTab formatted datasets ready for MW deposition [@thompsonMESSESSoftwareTransforming2023a], and the Metabolomics Workbench File Status website [@thompsonMajorUpdateImproved2026a; @powellMetabolomicsWorkbenchFile2023]. 
@@ -212,26 +212,26 @@ Now, we have performed a comprehensive quality-control and quality-assurance (QC
 Designing the QC/QA steps is not trivial.
 In contrast to RNA-Seq, there are no universally accepted measurement metrics for metabolomics data.
 For example, we can't just run STAR aligner and collate the metrics (as is done for recount3 [@dobinSTARUltrafastUniversal2013; @wilksRecount3SummariesQueries2021]), or run FastQC on all samples [@andrewsFastQCQualityControl2010; @ohtaCalculatingQualityPublic2017].
-Therefore, we designed our QC/QA analysis around metrics and scenarios we have frequently used in our own analyses of transcriptomics, proteomics, and metabolomics data, with specific considerations given that we were trying to analyze **all** available datasets in the MW.
+Therefore, we designed our QC/QA analysis around metrics and scenarios we have frequently used in our own analyses of transcriptomics, proteomics, and metabolomics data, with specific inclusiveness considerations given that we were trying to analyze **all** available datasets in the MW.
 In evaluating so many datasets, we calculated several new metrics, and defined color grades that attempt to replicate our usual intuition of "everything looks good" (green), "something is off, but still analyzable" (yellow), or "there is a serious problem and analysis / interpretation must be careful" (red). 
 
 We used the following measures to assess the data and experimental design metadata quality of each dataset:
 
-  * the number of subject sample factor (SSF) groups;
+  * the number of subject-sample-factor (SSF) groups;
   * the number of features with non-missing values in at least one sample, and the number of biological samples with $\ge$ 10 non-missing features;
   * the number of biological samples within each SSF grouping;
   * the presence of quality-control samples; [hmmm, I don't know about introducing another level]
   * the percent missing values across samples, and the results of a test for missingness being due to left-censorship;
   * the observed relative standard deviations of samples;
   * their median sample-sample correlation;
-  * the results of principal components analysis of each dataset; 
-  * comparing within SSF group correlations of samples to between SSF group correlations.
+  * results from principal components analysis of each dataset; 
+  * comparison of within-SSF group correlations of samples to between-SSF group correlations.
   
 We also provide HTML quality-control reports and the processed, analysis ready summarized experiment in serialized *.rds files for all of the datasets.
 
 ## Methods
 
-We developed a QC/QA pipeline in R (v 4.6.0) [**ref**], with `r sum(n_line_info$lines)` lines of R code organized across `r sum(n_line_info$functions)` functions.
+We developed a QC/QA pipeline in R (v 4.6.0) [**ref**], with `r if(sum(n_line_info$lines) > 6800) {print(6800)} else if (sum(n_line_info$lines) > 6900) {print(6900)}` lines of R code organized across `r sum(n_line_info$functions)` functions.
 The pipeline uses the targets (v 1.12.0) package for workflow management of the execution of pipeline steps [@landauTargetsPackageDynamic2021a]. 
 Use of the targets package greatly sped up the many development and testing cycles needed to generate a robust pipeline by minimizing unnecessary recalculation of steps where code had not changed. 
 `r fig_num$label_text('overall-pipeline-plot')` provides an overview of the QC/QA analysis pipeline. 
@@ -249,16 +249,17 @@ Second, the pipeline attempts to read in the JSONized data and transform it into
 
 #### Matching Samples and Features Between Data Blocks
 
-The mwTab format contains a subject sample factors (SSF) block, detailing the samples, their metadata, as well as data blocks containing the abundances and metabolite metadata.
-Alternatively, abundance data may be available via a separate ancillary file with an open spreadsheet-like format (tabular / CSV).
+The mwTab format contains a subject-sample-factors (SSF) block, detailing the samples, their metadata, as well as data blocks containing the abundances and metabolite metadata.
+Alternatively, abundance data may be available via a separate ancillary file with an open spreadsheet-like format (tabular or comma separated values).
 
 After cleaning sample IDs and metabolite feature IDs, only the samples matching between the SSF and metabolite data blocks are kept.
 In addition, if a metabolite metadata block was present, only the metabolite features that matched between the abundances and the metadata are kept.
 
-Sample IDs are cleaned in a two step process.
+Sample IDs are cleaned in a two-step process.
 1 - The IDs are checked for "+" and "-" signs.
 Although "-" is often used merely as a delimiter, it is sometimes used to indicate the removal of something, and if both "+" and "-" are present, there is information about the sample status that is encoded in the ID.
 Therefore, the location of both are determined, and if necessary, they are replaced with the string "pos" and "neg", respectively.
+2 - The IDs are changed to lower-case, and any special characters and spaces are replaced with an underscore ("_"), and any IDs that start with a number have the letter "x" added as a prefix.
 
 When reading in the metabolite abundances, the string ".E" had to be replaced with "E" for exponents, and "<" and ">" replaced with "-" to account for two issues that impeded the creation of numeric values in R.
 
@@ -270,7 +271,7 @@ Like other -omics data repositories, MW allows submitters to add a variety of me
 More specifically, MW also encourages (technically requires) that submitters indicate metadata that are subject-sample-factors, or the factors that are being varied in the experiment.
 Sample groups are constructed from the various subject-sample-factors (SSFs) into a single character string representing the overall SSF-defined group for each sample.
 However, some datasets include the replicate (biological, technical, etc.) number in one of the SSFs, causing each sample to have it's own distinct SSF group, i.e. each SSF group has only a single sample.
-This is sometimes the design of the experiment, but in our investigation, more often than not it was not the intention of the depositors, but rather a misunderstanding of how the SSF vs additional sample data should be defined in the sample metadata of the mwTab formatted analysis file.
+This is sometimes the design of the experiment, but in our investigation, more often than not, it did not seem to be the intention of the depositors, but rather a misunderstanding of how the SSF vs additional sample data should be defined in the sample metadata of the mwTab formatted analysis file.
 
 The pipeline attempts to mitigate these SSF metadata issues by checking the sample to SSF mapping as soon as the data moves from long to wide format (multiple rows per sample, i.e. how it is read in from the mwTab JSON to single rows per sample), by checking for individual SSF columns that result in single sample SSF groups, removing trailing numbers if possible, and then attempting to remove one of the SSF factors, and subsequently checking the change in the number of samples per SSF group.
 
@@ -303,7 +304,7 @@ The missingness being the result of left-censorship is tested using the left_cen
 This test calculates the abundance based ranks (higher abundance has a lower rank value) of every non-missing feature in each sample, and records the non-missing rank of features that have missingness in any sample, and records the rank as above or below the median rank in the non-missing instances.
 The test function aggregates above and below counts across the features and evaluates them using a binomial test.
 We expect if left-censorship is not causing missing values, then being above or below the median rank would have a probability of 0.5.
-Deviation from that probability indicates that values are likely missing due to left-censorship.
+Below-median deviation from that probability indicates that values are likely missing due to left-censorship.
 
 Next, the pipeline evaluates the percentage of missing values across each dataset, and uses the distribution of non-zero percentages to calculate a standard deviation and set cutoffs at two and four times the standard deviation for yellow and red statuses, respectively.
 
@@ -316,14 +317,14 @@ The pipeline calculates the median abundance of each sample, and the abundance v
 Very few datasets clearly indicate technical replicates in the sample metadata, however many of the datasets contain technical replicates of some kind, including pooled or quality-control samples.
 In our experience, technical replicates typically have very high correlations (low correlation distances) and very high sample ID similarities (low string distances), with changes in only one or a few letters or numbers.
 
-The correlation distance is calculated as 1 - ICI-Kt, and the string distance is the Levenshtein distance between sample IDs (stringdist package v 0.9.17 [@vanderlooStringdistPackageApproximate2014; @levenshteinBinaryCodesCapable1965]).
+The correlation distance is calculated as 1 - information-content-informed Kendall-$\tau$ (ICI-Kt)[@flightInformationContentInformedKendallTauCorrelation2026], and the string distance is the Levenshtein distance between sample IDs (stringdist package v 0.9.17 [@vanderlooStringdistPackageApproximate2014; @levenshteinBinaryCodesCapable1965]).
 After the removal of self distances, the mean and standard deviation of each set of distances are calculated.
 Those sample-sample correlation distances $\le \mu_{cor} - sd_{cor}\times 2.25$ and $\le \mu_{string} - sd_{string}\times 2$ are considered possible replicates.
 The replicate status between samples then serves as edges between sample nodes in an undirected graph.
 Technical replicate groups can be defined as the fully connected sets of sample nodes.
 To detect the clusters of connected sets of sample nodes, we use the walktrap graph cluster detection method [@ponsComputingCommunitiesLarge2005] (cluster_walktrap from igraph v 2.3.1 [@csardiIgraphInterfaceIgraph2026; @csardiIgraphSoftwarePackage2006; @antonovIgraphEnablesFast2023]).
-Additionally, for most datasets, we expect that technical replicates will encompass the **majority** of samples, unless they are a small number of pooled or quality-control samples.
-Therefore, if the technical replicate sets include pooled or quality-control samples, the pipeline reports them, otherwise, they must account for $\gt$ 50% of the samples to be reported.
+Additionally, for most datasets with technical replicates, we expect that technical replicates will encompass the **majority** of samples (at least 50% if the dataset includes pairs of technical replicates), unless they are a small number of pooled or other quality-control samples.
+Therefore, if the technical replicate sets include pooled or quality-control samples, the pipeline reports them, otherwise, they must account for $\ge$ 50% of the samples to be reported.
 
 Starting with a few datasets with clearly visible technical replicates in the sample-sample correlation heatmap, we determined some conservative values for the multipliers of $sd_{cor}$ and $sd_{string}$ of correlation distance and string distance based on means and standard deviations.
 We applied these cutoffs to detect possible technical replicates in all datasets.
@@ -356,19 +357,19 @@ Using all samples, after removing outlier samples, after removing QC/QA samples,
 In every case, the prcomp function was used with mean centering and no unit variance scaling.
 
 The pipeline extracts the scores for each sample from the output of PCA and adds the corresponding sample metadata,  calculates the absolute and relative variance contributions of each principal component (PC), and then associates sample PC scores with sample group metadata based on ANOVA (from the visualizationQualityControl::visqc_test_pca_scores function).
-The specific metadata tested by ANOVA included the individual subject-sample factors, the overall SSF group definition, as well as any additional sample data and the combination of SSF and additional sample data.
+The specific metadata tested by ANOVA included the individual subject-sample-factors, the overall SSF group definition, as well as any additional sample data and the combination of SSF and additional sample data.
 All p-values were adjusted to control the family wise error rate using the Dunn-Bonferroni procedure across PCs tested within each metadata variable tested [@bonferroniTeoriaStatisticaClassi1936; @dunnMultipleComparisonsMeans1961]. 
 
-### Deriving Data-Based Cutoffs
+### Data-Derived Cutoffs
 
-We used the distribution of values across datasets to derive quality-control cutoffs for four measures: 1) percent missingness; 2) relative standard deviation (RSD); 3) median sample-sample correlations; and 4) principal component (PC) at which 90% of the cumulative variance is accounted for.
+We used the distribution of values across datasets to derive quality-control cutoffs for four measures: 1- percent missingness; 2- relative standard deviation (RSD); 3- median sample-sample correlations; and 4- principal component (PC) count at which 90% of the cumulative variance is accounted for.
 For the percent missingness, we removed any missing or zero values, and calculated the standard deviation (SD) of the distribution, treating zero as the mean of a one sided distribution.
 This works even after removing zero, as so many datasets have either a zero or low percentage of missing values.
 Cutoffs use two and four times the SD.
 In the case of RSD, we use all of the recorded median RSDs across datasets, and calculate the median, and SD, and then use the median plus two and four times the SD as cutoffs.
 For median sample-sample correlations, we use the maximum observed median correlation in the dataset to create the distribution across all datasets, and calculate the median and SD.
 In this case, lower values are worse, so we use the median subtracting two and four times the SD to set cutoffs.
-For the PC at which 90% of the cumulative variance is accounted for, this is a direct number from the data.
+For the PC count at which 90% of the cumulative variance is accounted for, this is a direct number from the data.
 Based on the overall distribution, we decided to treat it as a one sided distribution with a median of 10.
 After removing datasets with values $\lt$ 10, we log-transform the values and calculate the SD, setting cutoffs at two and four times the SD.
 
@@ -416,7 +417,7 @@ $$
 $$
 
 
-#### Number of Samples in Subject Sample Factors 
+#### Number of Samples in Subject-Sample-Factors 
 
 The number of samples per SSF group indicates if the experimental design is statistically powerful or not.
 
@@ -463,7 +464,7 @@ $$
 
 #### Maximum Observed Median RSD
 
-High maximum observed median RSD indicates high variability in the measurements.
+High maximum of the observed median RSD indicates high variability in the measurements.
 
 $$\text{status}_{rsd} = \begin{cases} 
   \text{green} & \text{if}\  \ x \le \tilde{x} + 2  SD \\
@@ -474,7 +475,7 @@ $$
 
 #### Median Correlations
 
-Low maximum median ICI-Kt correlation indicates high biological variance between samples.
+Low maximum of the median ICI-Kt correlation indicates high biological variance between samples.
 
 $$\text{status}_{cor} = \begin{cases} 
   \text{green} & \text{if}\  \ x \ge \tilde{x} - 2  SD \\
@@ -485,10 +486,10 @@ $$\text{status}_{cor} = \begin{cases}
 
 #### PCA Scores
 
-For the number of PCs that account for 90% of variance (PC-90), we took all the values from the analyses present, log10-transformed the values, and considered only those with a $log_{10}(PC-90) \ge$ 1.
-This results in a one sided distribution that is roughly log-normal, that we can calculate the standard deviation of.
-We assume a median of 1, and then calculate the standard deviation.
-To get actual cutoffs, we convert the values to raw (non-log) space and floor them to the nearest integer.
+For the number of PCs (PC count) that account for 90% of variance (PC-90), we took all the values from the analyses present, log10-transformed the values, and considered only those with a $log_{10}(PC-90) \ge$ 1.
+This creates a one-sided distribution that is roughly log-normal.
+Next, we assumed a median of 1, and then calculated the standard deviation.
+To get actual cutoffs, we converted the values to raw (non-log) space and floored them to the nearest integer.
 A high PC-90 indicates weak signal variance within the dataset in comparison to other sources of variance present.
 
 $$\text{status}_{90} = \begin{cases} 
@@ -499,23 +500,26 @@ $$\text{status}_{90} = \begin{cases}
   $$
 
 Lack of separation of SSF groups across meaningful PCs indicates weak signal variance within the dataset.
+If any PC demonstrated an ANOVA adjusted p-value $\le$ 0.05 between SSF groups and had > 5% explained variance, the dataset is given a "green" status.
+If any PC demonstrated an ANOVA adjusted p-value $\le$ 0.05 between SSF groups and had > 1% explained variance, or demonstrated an ANOVA adjusted p-value between SSF groups defined by additional data derived factors and had > 5% explained variance, the dataset is given a "yellow" status.
+Otherwise, the dataset is given a "red" status.
 
-ANOVA p-adjusted: 
 
 $$\text{status}_{anova} = \begin{cases} 
-  \text{green} & \text{if}\  \ \text{SSF} \ \text{p}_{adj} \le 0.05 \ \& \ \text{PC}\text{perc} \gt 5 \% \\
-  \text{yellow} & \text{if}\  \ \text{SSF} \ \text{p}_{adj} \le 0.05 \ \& \ \text{PC}\text{perc} \gt 1 \% \ \text{or}\\
-  \text{yellow} & \text{if}\  \ \text{Add} \ \text{p}_{adj} \le 0.05 \ \& \ \text{PC}\text{perc} \gt 5 \% \\
-  \text{red} & \text{if}\  \ \text{SSF} \ \text{p}_{adj} \le 0.05 \ \& \ \text{PC}\text{perc} \lt 1 \% \\
-  \text{red} & \text{if}\  \ \text{SSF} \ \text{p}_{adj} \gt 0.05
+  \text{green} & \text{if}\  \ \text{PC}_{\text{any}} \ ( \text{SSF} \ \text{p}_{adj} \le 0.05 \ \& \ \text{PC}\text{perc} \gt 5 \%) \\
+  \text{yellow} & \text{if}\  \ \text{PC}_{\text{any}} \  (\text{SSF} \ \text{p}_{adj} \le 0.05 \ \& \ \text{PC}\text{perc} \gt 1 \%) \ \text{or}\\
+  \text{yellow} & \text{if}\  \ \text{PC}_{\text{any}} \ (\text{Add} \ \text{p}_{adj} \le 0.05 \ \& \ \text{PC}\text{perc} \gt 5 \%) \\
+  \text{red} & \text{if}\  \ \text{PC}_{\text{any}} \  (\text{SSF} \ \text{p}_{adj} \le 0.05 \ \& \ \text{PC}\text{perc} \lt 1 \%) \ \text{or} \\
+  \text{red} & \text{if}\  \ \text{PC}_{\text{all}} \ (\text{SSF} \ \text{p}_{adj} \gt 0.05)
    \end{cases}
   $$
 
 #### Median Within SSF Group vs Inter SSF Group ICI-Kt
 
 The expectation is that within SFF group median ICI-Kt correlations should generally be better (i.e., higher positive correlation) than inter-group correlations.
+However, this evaluation needs to take into account the number of samples (sample size) per SSF group.
 
-For SSF group size $\le$ 5:
+For SSF group sample size $\le$ 5:
 
 $$\text{status}_{bw} = \begin{cases}
 \text{green} & \text{if}\ \ \text{inter better} = 0\\
@@ -527,7 +531,7 @@ $$
 
 
 
-For SSF group size $\le$ 10:
+For SSF group sample size $\le$ 10:
 
 $$\text{status}_{bw} = \begin{cases}
 \text{green} & \text{if}\ \ \text{inter better} \le 1 \\
@@ -536,7 +540,7 @@ $$\text{status}_{bw} = \begin{cases}
 \end{cases}
 $$
 
-For SSF group size $\gt$ 10:
+For SSF group sample size $\gt$ 10:
 
 $$\text{status}_{bw} = \begin{cases}
 \text{green} & \text{if}\ \ \text{inter better}_{frac} \le 0.1 \\
@@ -546,11 +550,14 @@ $$\text{status}_{bw} = \begin{cases}
 $$
 
 
+As the status is set for each SSF group individually, a dataset status is decided by calculating the fraction SSF group scores that are green, yellow and red, and setting the status based on the one with the highest fraction.
+
 #### Number of Sample Group Sizes by Hierarchical Clustering Compared to Actual
 
 The expectation is that data clustering should mirror the experimental design.
+Again, this evaluation needs to take into account the SSF group sample size.
 
-For SSF group size $\le$ 5:
+For SSF group sample size $\le$ 5:
 
 $$
 \text{status}_\text{diff} = \begin{cases}
@@ -561,7 +568,7 @@ $$
 $$
 
  
-For SSF group size $\le$ 10:
+For SSF group sample size $\le$ 10:
 
 $$
 \text{status}_\text{diff} = \begin{cases}
@@ -572,7 +579,7 @@ $$
 $$
 
 
-For SSF group size $\gt$ 10:
+For SSF group sample size $\gt$ 10:
 
 $$
 \text{status}_\text{diff} = \begin{cases}
@@ -583,23 +590,24 @@ $$
 $$
 
 
+Again, as the status is set for each SSF group individually, an overall dataset status is decided by calculating the fraction SSF group scores that are green, yellow and red, and setting the status based on the one with the highest fraction.
 
 ### Detection of Possible Confounding Factors
 
 The pipeline takes the last set of PCA results (all samples, no outliers, no QC/QA samples, or no QC/QA and outliers), and for PC1 and PC2 tests if the scores on that PC for one or more SSF groups appear to be multi-modal using Hartigans dip test (from the diptest package v 0.77.2, [@hartiganDipTestUnimodality1985]).
 The presence of multi-modality is a possible indicator of the presence of a confounding factor in the data that presents visually in the PCA plot. 
-For each SSF group, their test p-values are adjusted for the multiple comparisons across all PCs using the Dunn-Bonferroni correction. 
+For each SSF group, their test p-values are adjusted for multiple comparisons across all PCs using the Dunn-Bonferroni correction. 
 Combined p-values are calculated using Fishers method (using the poolr package v 1.2.0 [@cinarPoolrPackageCombining2022]).
 A combined p-value $\le$ 0.05 on PC1 or PC2 indicates a likely confounding factor.
 
 `r fig_num$label_text('example-ssf-data')` shows the SSF data as a JSON string from the mwtab JSON file (left) and how the same data is converted to tabular form within R (right).
 In this example, there are two samples, E0EL, and E0LH, with the group defined as "GDM", and the sample source as "Serum".
-The experimenters defined those as the actual subject sample factors (SSFs).
+The experimenters defined those as the actual subject-sample-factors (SSFs).
 There is also additional sample data for each of those, the cohort, which is defined as "First Trimester" for both samples.
 
 ![](../resources/json_tabular_combined.png)
 
-**`r fig_num$label_caption('example-ssf-data')`**. Subject-sample-factor JSON from the mwtab JSON file for dataset AN006863 (left), showing the experimenter defined subject sample factors (group and sample source), as well as the "additional sample data" (cohort).
+**`r fig_num$label_caption('example-ssf-data')`**. Subject-sample-factor JSON from the mwtab JSON file for dataset AN006863 (left), showing the experimenter defined subject-sample-factors (group and sample source), as well as the "additional sample data" (cohort).
 We also show how that data is represented in tabular form on the right, with the formation of SSF group directly in SSF, and then additional sample data.
 
 For each dataset with a likely confounding factor, any additional data derived factors (ADDFs) were checked to see if they alone or in combination with the SSF created sample groups that did not result in multi-modal distributions on PC1 and PC2.
@@ -607,11 +615,11 @@ In the example data from `r fig_num$label_text('example-ssf-data')`, the check w
 Additionally, the ANOVA p-value of ADDFs PC scores against the SSF groupings are also checked.
 The difference between the SSF p-value and the SSF plus ADDFs p-value for both the dip test and ANOVA are reported.
 If there were ADDFs that resulted in dip test p-values $\gt$ 0.2, we report them as possible factors, and that there is "high" evidence for the factor data being missing from the SSF causing the confounding, as well as recording which ADDFs were responsible.
-If there are factors that result in higher p-values, but not above the 0.2 threshold, we don't record the factors, and provide "medium" evidence.
-If there are no factors with higher p-values, then there is "none" evidence.
+If there are factors that result in higher dip test p-values, but not above the 0.2 threshold, we don't record the factors, and provide "medium" evidence.
+If there are no factors with higher dip test p-values, then there is "none" evidence.
 Similarly, the p-values from the ANOVA analysis were compared, and if there were ANOVA p-values lower than the SSF p-values, and less than 0.05, then there is "high" evidence for the factor being missing from the SSF.
-Having factors with lower p-values, but not less than 0.05 provided "medium" evidence.
-If there are no factors with lower p-values, then the evidence is labeled "none".
+Having factors with lower ANOVA p-values, but not less than 0.05 provided "medium" evidence.
+If there are no factors with lower ANOVA p-values, then the evidence is labeled "none".
 
 ### Creation of QC/QA Reports
 
@@ -623,6 +631,12 @@ From the set of completed analysis steps for the dataset, and which varieties of
 ### Comparison of Dataset Statuses Within Studies
 
 For each study with multiple datasets, the datasets were ordered by their internal ID (Analysis ID), and then the overall statuses compared among them, starting with dataset one through however many datasets were present, increasing the count for each intersection of green with yellow, green with red, yellow with red, and so on.
+
+### Computing Resources
+
+The analysis ran on a single computer with 64 GB of RAM, **more info**.
+The pipeline took a total of approximately `r floor(sum(run_meta_data$seconds) / 3600 / 24)` days of compute time.
+We do note that a full half of that compute time (48 hours) is for the sample-sample ICI-Kt correlation, PCA ANOVA testing, and calculation of dip-test statistics.
 
 ## Results
 
@@ -640,7 +654,7 @@ as in no abundance data block in the mwTab file, and no ancillary abundance data
 It may be that for many of those, there was data contained in an Excel file or a zipped directory, but we limited our search to ancillary text files available on the MW ftp server, as they could be easily identified, parsed and loaded.
 Another common reason for no data was not having matching sample identifiers in the SSF block and the abundance data block or ancillary file (30).
 Surprisingly, there are 16 datasets where trying to convert all of the abundances from a character to numeric value results in no numeric values.
-The other reasons for no data include there being no subject sample factor block (3); no matching features between the metabolites abundance data and metadata blocks (2); and duplicated subject sample factor attributes that couldn't be programmatically corrected (1).
+The other reasons for no data include there being no subject-sample-factor block (3); no matching features between the metabolites abundance data and metadata blocks (2); and duplicated subject-sample-factor attributes that couldn't be programmatically corrected (1).
 
 
 ```{r}
@@ -683,7 +697,7 @@ datasets_sizes_plot
 **`r fig_num$label_caption('dataset-sizes-plot')`**.
 **Left**: Histogram of the number of datasets by the Log10 of the number of features (metabolites, M/Z ranges, NMR peaks) reported by Metabolomics Workbench, made it to through the first SummarizedExperiment object, and then were kept after removal of samples for too few features. **Right**: Similar, but for the Log10 of the number of samples.
 
-Almost 3/4 of the datasets are measured using mass spectrometry (MS) with the rest measured by nuclear magnetic resonance (NMR), and it is more likely that the abundance data is actually embedded in the mwTab file itself, rather than deposited as a separate ancillary file (see `r table_num$label_text('datasets-type-source-table')`).
+Almost 3/4 of the datasets are measured using mass spectrometry (MS) with the rest measured by nuclear magnetic resonance (NMR), and it is more likely (~ 3:1 ratio) that the abundance data is actually embedded in the mwTab file itself, rather than deposited as a separate ancillary file (see `r table_num$label_text('datasets-type-source-table')`).
 
 **`r table_num$label_caption('datasets-type-source-table')`**.
 Number of datasets by measurement type (MS or NMR) and abundance data source (mwTab or ancillary).
@@ -708,7 +722,7 @@ parsed_percentage_red = parsed_percentage_overall |>
   dplyr::mutate(n = N, perc_display = paste0(trimws(format(perc_overall*100, digits = 2)), "%"))
 ```
 
-Using the following quality statuses:
+We defined a dataset's overall status using the following quality statuses:
   
   * number of samples within each subject-sample-factor (SSF),
   * percent missingness,
@@ -754,7 +768,7 @@ Colored rectangles indicate the status assigned for that evaluation, and the bar
 
 We would hope that the fraction of "good" experiments has also improved over time as practitioners and depositors start to design and run better experiments.
 `r fig_num$label_text('status-over-time-plot')` shows the number of and fraction of datasets by status over the years since MW started accepting datasets.
-We can see that the number of datasets has been increasing steadily (2026 is an outlier due to downloading the data in July), but in general, the fraction of "good" datasets seems to be increasing over time.
+We can see that the number of datasets has been increasing steadily (2026 is an outlier due to downloading the data in July), but in general, the fraction of "good" datasets seems to be increasing slowly over time, even with an exponential increase in deposition rate.
 
 ```{r}
 #| label: status-over-time-plot
@@ -807,7 +821,7 @@ patchwork::wrap_plots(data_based_cutoffs_plot, ncol = 2, nrow = 2) + plot_annota
 ```
 
 **`r fig_num$label_caption('data-based-cutoffs-plot')`**.
-Distributions and cutoff limits for **A**: Percent missingness; **B**: Relative standard deviation; **C**: Maximum median sample-sample correlation; **D**: PC accounting for 90% of the cumulative variance. Cutoff limits are shown for both $Log_{10}$ and non-log values (brackets).
+Distributions and cutoff limits for **A**: Percent missingness; **B**: Relative standard deviation; **C**: Maximum of the median sample-sample correlation; **D**: PC count accounting for 90% of the cumulative variance. Cutoff limits are shown for both $Log_{10}$ and non-log values (brackets).
 
 ### Negative Values, Missingness and Left-Censorship
 
@@ -889,7 +903,7 @@ PCA plots for dataset AN000454.
 **B**: Histogram of sample scores for the two SSF groups on PC2.
 **C**: Sample scores on PC1 and PC2, colored by SSF group.
 
-In contrast to dataset AN000454, for AN006863, we were able to verify that including the additional data derived sample factor (ADDSF), **cohort**, to the SSFs, would remove the multi-modal distribution of sample scores on PC1 (`r fig_num$label_text('confounding-example-plot-6863')`).
+In contrast to dataset AN000454, for AN006863, we were able to verify that including the additional data derived sample factor (ADDF), **cohort**, to the SSFs, would remove the multi-modal distribution of sample scores on PC1 (`r fig_num$label_text('confounding-example-plot-6863')`).
 AN006863 is an analysis of metabolites from serum of patients with gestational diabetes mellitus (GDM) in the first and second trimester.
 The original SSFs are a combination of GDM status (GDM and nonGDM), and type of sample (serum).
 However, the values of **cohort** include: First Trimester; First Trimester(External Test); Second Trimester; Second Trimester(External Cohort); Second Trimester(External Test).
@@ -909,7 +923,7 @@ PCA plots for dataset AN006863.
 **C**: Sample scores on PC1 and PC2, colored by SSF group.
 **D**: Sina and boxplots of sample scores on PC1 by an additional sample subject data, cohort.
 
-Examining all of the datasets where a likely confound was detected, there were `r n_confound_missing_high |> format_in_sentence()` datasets where we are also confident that the confound is due to a piece of present metadata that should be added to the SSFs.
+Examining all of the datasets where a likely confound was detected, there were `r n_confound_missing_high |> format_in_sentence()` datasets where we are also confident that the confound is due to a piece of recorded sample metadata that should be added to the SSFs.
 
 ### Technical Replicates
 
@@ -966,14 +980,9 @@ Examples we have seen (and in some cases were able to write code to handle them)
   * using ".E" instead of "E" to denote exponents (example is AN005958, handled);
   * metabolite ratios included in the data block, not just metabolite abundances (example is AN000645, not handled);
   * biological replicate information or number included in the subject-sample-factors or the subject-sample-factor name for each sample, creating groups with one sample each, instead of the three or more samples in each group that are actually present (examples include AN002454, some were handled);
-  * not submitting raw-ish data in the mwTab data file, but rather machine learning feature selected data (examples include AN008161);
-  * analysis mwtab files that are missing the analysis, study and project IDs (56 datasets).
+  * not submitting raw-ish data in the mwTab data file, but rather machine learning feature selected data (examples include AN008161, not handled, discovered accidentally);
+  * analysis mwtab files that are missing the analysis, study and project IDs (56 datasets, not handled).
 
-### Computing Resources
-
-For the QC/QA analyses, we wrote `r sum(n_line_info$lines)` lines of R code organized across `r sum(n_line_info$functions)` functions.
-The analysis ran on a single computer with 64 GB of RAM, taking a total of approximately `r floor(sum(run_meta_data$seconds) / 3600 / 24)` days of compute time.
-We do note that a full half of that compute time (48 hours) is for the sample-sample ICI-Kt correlation, PCA ANOVA testing, and calculation of dip-test statistics.
 
 ## Discussion & Conclusions
 
