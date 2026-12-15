@@ -407,7 +407,7 @@ detect_technical_replicate_samples_lv_graph = function(
   cor_sd_limit = 2.25,
   string_sd_limit = 2
 ) {
-  # se_data = se_techreps_all[[1]]; string_method = "lv"; cor_sd_limit = 2.5; string_sd_limit = 2
+  # se_data = se_techreps_all[[1]]; string_method = "lv"; cor_sd_limit = 2.25; string_sd_limit = 2
   # se_data = se_techreps_all[[6]]; string_method = "lv"; cor_sd_limit = 2.25; string_sd_limit = 2
   has_qc = FALSE
   se_vardata = get_vardata(se_data)

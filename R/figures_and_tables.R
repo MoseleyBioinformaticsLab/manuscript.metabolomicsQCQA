@@ -121,6 +121,7 @@ create_technical_replicate_plot = function(se_data) {
     geom_vline(xintercept = dist_summary$limit_cor) +
     geom_hline(yintercept = dist_summary$limit_string) +
     geom_point(data = rep_df, color = "red", alpha = 0.2) +
+    scale_y_continuous(breaks = scales::breaks_pretty()) +
     labs(x = "Correlation Distance", y = "String Distance")
 
   tmp_df = data.frame(sample_id = ici_order)

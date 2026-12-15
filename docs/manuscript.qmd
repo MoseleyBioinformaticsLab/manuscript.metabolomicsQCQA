@@ -604,22 +604,24 @@ A combined p-value $\le$ 0.05 on PC1 or PC2 indicates a likely confounding facto
 In this example, there are two samples, E0EL, and E0LH, with the group defined as "GDM", and the sample source as "Serum".
 The experimenters defined those as the actual subject-sample-factors (SSFs).
 There is also additional sample data for each of those, the cohort, which is defined as "First Trimester" for both samples.
+In this case, the "cohort" metadata should actually be in the SSF and not additional data sections, and causes a confounding factor.
+For clarity, when a potential confounding factor is present, we label these additional sample data as additional data derived factors (ADDFs) to differentiate them from the factors provided in the SSFs.
 
 ![](../resources/json_tabular_combined.png)
 
-**`r fig_num$label_caption('example-ssf-data')`**. Subject-sample-factor JSON from the mwtab JSON file for dataset AN006863 (left), showing the experimenter defined subject-sample-factors (group and sample source), as well as the "additional sample data" (cohort).
+**`r fig_num$label_caption('example-ssf-data')`**. Subject-sample-factor JSON snippet from the mwtab JSON file for dataset AN006863 (left), showing the experimenter defined subject-sample-factors (group and sample source), as well as the "additional sample data" (cohort).
 We also show how that data is represented in tabular form on the right, with the formation of SSF group directly in SSF, and then additional sample data.
 
-For each dataset with a likely confounding factor, any additional data derived factors (ADDFs) were checked to see if they alone or in combination with the SSF created sample groups that did not result in multi-modal distributions on PC1 and PC2.
+For each dataset with a likely confounding factor based on the results of the dip test, ADDFs were checked to see if they alone or in combination with the SSF created new sample groups that did not result in multi-modal distributions on PC1 and PC2 (dip test p-value > 0.2).
 In the example data from `r fig_num$label_text('example-ssf-data')`, the check would include "cohort", and the combination of "SSF-cohort".
 Additionally, the ANOVA p-value of ADDFs PC scores against the SSF groupings are also checked.
 The difference between the SSF p-value and the SSF plus ADDFs p-value for both the dip test and ANOVA are reported.
 If there were ADDFs that resulted in dip test p-values $\gt$ 0.2, we report them as possible factors, and that there is "high" evidence for the factor data being missing from the SSF causing the confounding, as well as recording which ADDFs were responsible.
-If there are factors that result in higher dip test p-values, but not above the 0.2 threshold, we don't record the factors, and provide "medium" evidence.
-If there are no factors with higher dip test p-values, then there is "none" evidence.
-Similarly, the p-values from the ANOVA analysis were compared, and if there were ANOVA p-values lower than the SSF p-values, and less than 0.05, then there is "high" evidence for the factor being missing from the SSF.
-Having factors with lower ANOVA p-values, but not less than 0.05 provided "medium" evidence.
-If there are no factors with lower ANOVA p-values, then the evidence is labeled "none".
+If there are ADDFs that result in higher dip test p-values, but not above the 0.2 threshold, we don't record them as possible factors, and provide "medium" evidence.
+If there are no ADDFs, or none with higher dip test p-values, then there is "none" evidence.
+Similarly, the p-values from the ANOVA analysis were compared, and if there were ANOVA p-values lower than the SSF p-values, and less than 0.05, then there is "high" evidence for the ADDF being missing from the SSF.
+Having ADDFs with lower ANOVA p-values, but not less than 0.05 provided "medium" evidence.
+If there are no ADDFs with lower ANOVA p-values, then the evidence is labeled "none".
 
 ### Creation of QC/QA Reports
 
@@ -645,7 +647,7 @@ We do note that a full half of that compute time (48 hours) is for the sample-sa
 As the data were parsed and transformed into R and Bioconductor data structures, some datasets were removed for various reasons (see `r fig_num$label_text('loss-nose-plot')`A).
 The most common reason for removing a dataset was for the dataset having $\lt$ 3 samples (622), which precluded many of the analyses in the pipeline, including calculating relative standard deviations (RSD), sample-sample correlations, and principal component analysis.
 For the same reason, we only kept samples that had at least 10 non-missing feature abundances.
-The next most common was a dataset being classified as "gray PCA" (247), where the ANOVA test of sample scores *vs* SSF returns a missing value, either due to every sample being in it's own SSF group, or there being a single SSF group.
+The next most common was a dataset being classified as "gray PCA" (247), where the ANOVA test of sample scores *vs* SSF returns a missing value, either due to every sample being in its own SSF group, or there being a single SSF group.
 Finally, there were the datasets with no feature metabolite abundance data (167).
 
 The counts and reasons for missing feature abundance data are shown in `r fig_num$label_text('loss-nose-plot')`B.
@@ -807,12 +809,12 @@ There were a total of `r format_in_sentence(n_exponentiated[2, ])` datasets wher
 All plots used datasets with an MMR $\ge$ 0.2 and MMR $\le$ 200.
 **A**: Histogram of Log10(MMR).
 **B**: Log10(MMR) vs fraction of negative data values, after excluding all datasets with zero negative values.
-**C**: Histogram of Log10(MMF) for datasets with a maximum observed intensity $\le$ 1000.
+**C**: Histogram of Log10(MMR) for datasets with a maximum observed intensity $\le$ 1000.
 Vertical lines indicate the MMR cutoffs used of 0.8 (-0.097 on log10 scale) and 1.2 (0.079 on log10 scale) to decide that a dataset should undergo exponentiation.
 
 ### Deriving Data Based Cutoffs
 
-For four of the measures, percent missingness, maximum median RSD, maximum median sample-sample ICI-Kt correlation, and principal component that accounts for 90% of the cumulative variance, we used the distribution of values itself to determine cutoffs for green, yellow, and red. 
+For four of the measures, percent missingness, maximum median RSD, maximum median sample-sample ICI-Kt correlation, and principal components that account for 90% of the cumulative variance, we used the distribution of values itself to determine cutoffs for green, yellow, and red. 
 `r fig_num$label_text('data-based-cutoffs-plot')` shows the histograms of the distributions, with the bars colored by whether they fell within the range defined for green, yellow, and red, respectively.
 
 ```{r}
@@ -821,7 +823,7 @@ patchwork::wrap_plots(data_based_cutoffs_plot, ncol = 2, nrow = 2) + plot_annota
 ```
 
 **`r fig_num$label_caption('data-based-cutoffs-plot')`**.
-Distributions and cutoff limits for **A**: Percent missingness; **B**: Relative standard deviation; **C**: Maximum of the median sample-sample correlation; **D**: PC count accounting for 90% of the cumulative variance. Cutoff limits are shown for both $Log_{10}$ and non-log values (brackets).
+Distributions and cutoff limits for **A**: Percent missingness; **B**: Relative standard deviation; **C**: Maximum of the median sample-sample correlation; **D**: PCs count accounting for 90% of the cumulative variance. Cutoff limits are shown for both $Log_{10}$ and non-log values (brackets).
 
 ### Negative Values, Missingness and Left-Censorship
 
@@ -1036,7 +1038,7 @@ This research was funded by the National Science Foundation, grant number 202002
 The content is solely the responsibility of the authors and does not necessarily represent the official views of the National Science Foundation nor the National Institutes of Health.
 
 
-## Acknowledgements
+## Acknowledgments
 
 We are grateful to the Metabolomics Workbench for hosting and making it relatively easy to download the datasets, and to all of the data depositors who have added data to Metabolomics Workbench.
 
