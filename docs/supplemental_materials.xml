@@ -1,118 +1,74 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE article PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Archiving
 and Interchange DTD v1.2 20190208//EN" "JATS-archivearticle1.dtd">
-
 <article xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:xlink="http://www.w3.org/1999/xlink" dtd-version="1.2" article-type="other">
-
-<front>
-
-
-<article-meta>
-
-
-<title-group>
-<article-title>Supplemental Materials for Evaluation of the quality of
+  <front>
+    <article-meta>
+      <title-group>
+        <article-title>Supplemental Materials for Evaluation of the quality of
 deposited datasets in the Metabolomics Workbench data
 repository.</article-title>
-</title-group>
-
-<contrib-group>
-<contrib contrib-type="author">
-<contrib-id contrib-id-type="orcid">0000-0001-8141-7788</contrib-id>
-<name>
-<surname>Flight</surname>
-<given-names>Robert M</given-names>
-</name>
-<string-name>Robert M Flight</string-name>
-
-<email>robert.flight@uky.edu</email>
-<xref ref-type="aff" rid="aff-1">a</xref>
-<xref ref-type="aff" rid="aff-2">b</xref>
-</contrib>
-<contrib contrib-type="author">
-<contrib-id contrib-id-type="orcid">0000-0002-8198-1327</contrib-id>
-<name>
-<surname>Thompson</surname>
-<given-names>P Travis</given-names>
-</name>
-<string-name>P Travis Thompson</string-name>
-
-<email>ptth222@uky.edu</email>
-<xref ref-type="aff" rid="aff-1">a</xref>
-<xref ref-type="aff" rid="aff-2">b</xref>
-</contrib>
-<contrib contrib-type="author" corresp="yes">
-<contrib-id contrib-id-type="orcid">0000-0003-3995-5368</contrib-id>
-<name>
-<surname>Moseley</surname>
-<given-names>Hunter N B</given-names>
-</name>
-<string-name>Hunter N B Moseley</string-name>
-
-<email>hunter.moseley@uky.edu</email>
-<xref ref-type="aff" rid="aff-1">a</xref>
-<xref ref-type="aff" rid="aff-2">b</xref>
-<xref ref-type="corresp" rid="cor-3">&#x002A;</xref>
-</contrib>
-</contrib-group>
-<aff id="aff-1">
-<institution-wrap>
-<institution>College of Medicine, University of Kentucky</institution>
-</institution-wrap>
-
-
-
-
-
-
-
-</aff>
-<aff id="aff-2">
-<institution-wrap>
-<institution>Markey Cancer Center, University of Kentucky</institution>
-</institution-wrap>
-
-
-
-
-
-
-
-</aff>
-<author-notes>
-<corresp id="cor-3">hunter.moseley@uky.edu</corresp>
-</author-notes>
-
-
-
-
-
-
-
-
-
-<history></history>
-
-
-
-
-
-
-</article-meta>
-
-</front>
-
-<body>
-<graphic mimetype="image" mime-subtype="png" xlink:href="supplemental_materials_files/figure-jats/all-status-heatmap-plot-1.png" />
-<p><bold>Figure S1</bold>. Heatmap of statuses used to define the
+      </title-group>
+      <contrib-group>
+        <contrib contrib-type="author">
+          <contrib-id contrib-id-type="orcid">0000-0001-8141-7788</contrib-id>
+          <name>
+            <surname>Flight</surname>
+            <given-names>Robert M</given-names>
+          </name>
+          <string-name>Robert M Flight</string-name>
+          <email>robert.flight@uky.edu</email>
+          <xref ref-type="aff" rid="aff-1">a</xref>
+          <xref ref-type="aff" rid="aff-2">b</xref>
+        </contrib>
+        <contrib contrib-type="author">
+          <contrib-id contrib-id-type="orcid">0000-0002-8198-1327</contrib-id>
+          <name>
+            <surname>Thompson</surname>
+            <given-names>P Travis</given-names>
+          </name>
+          <string-name>P Travis Thompson</string-name>
+          <email>ptth222@uky.edu</email>
+          <xref ref-type="aff" rid="aff-1">a</xref>
+          <xref ref-type="aff" rid="aff-2">b</xref>
+        </contrib>
+        <contrib contrib-type="author" corresp="yes">
+          <contrib-id contrib-id-type="orcid">0000-0003-3995-5368</contrib-id>
+          <name>
+            <surname>Moseley</surname>
+            <given-names>Hunter N B</given-names>
+          </name>
+          <string-name>Hunter N B Moseley</string-name>
+          <email>hunter.moseley@uky.edu</email>
+          <xref ref-type="aff" rid="aff-1">a</xref>
+          <xref ref-type="aff" rid="aff-2">b</xref>
+          <xref ref-type="corresp" rid="cor-3">*</xref>
+        </contrib>
+      </contrib-group>
+      <aff id="aff-1">
+        <institution-wrap>
+          <institution>College of Medicine, University of Kentucky</institution>
+        </institution-wrap>
+      </aff>
+      <aff id="aff-2">
+        <institution-wrap>
+          <institution>Markey Cancer Center, University of Kentucky</institution>
+        </institution-wrap>
+      </aff>
+      <author-notes>
+        <corresp id="cor-3">hunter.moseley@uky.edu</corresp>
+      </author-notes>
+      <history/>
+    </article-meta>
+  </front>
+  <body>
+    <graphic mimetype="image" mime-subtype="png" xlink:href="supplemental_materials_files/figure-jats/all-status-heatmap-plot-1.png"/>
+    <p><bold>Figure S1</bold>. Heatmap of statuses used to define the
 overall status for all of the datasets analyzed. Colored rectangles
 indicate the status assigned for that evaluation, and the bars on the
 right are the Log10 of the number of datasets with that combination of
 statuses.</p>
-</body>
-
-<back>
+  </body>
+  <back>
 </back>
-
-
 </article>
