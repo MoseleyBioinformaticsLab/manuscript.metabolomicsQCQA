@@ -2880,5 +2880,689 @@
 				]
 			]
 		}
+	},
+	{
+		"id": "WelcomeMassIVE",
+		"type": "webpage",
+		"citation-key": "WelcomeMassIVE",
+		"title": "Welcome to MassIVE",
+		"URL": "https://massive.ucsd.edu/ProteoSAFe/static/massive.jsp",
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					12,
+					11
+				]
+			]
+		}
+	},
+	{
+		"id": "perez-riverolPRIDEDatabase202025",
+		"type": "article-journal",
+		"abstract": "The PRoteomics IDEntifications (PRIDE) database (https://www.ebi.ac.uk/pride/) is the world’s leading mass spectrometry (MS)-based proteomics data repository and one of the founding members of the ProteomeXchange consortium. This manuscript summarizes the developments in PRIDE resources and related tools for the last three years. The number of submitted datasets to PRIDE Archive (the archival component of PRIDE) has reached on average around 534 datasets per month. This has been possible thanks to continuous improvements in infrastructure such as a new file transfer protocol for very large datasets (Globus), a new data resubmission pipeline and an automatic dataset validation process. Additionally, we will highlight novel activities such as the availability of the PRIDE chatbot (based on the use of open-source Large Language Models), and our work to improve support for MS crosslinking datasets. Furthermore, we will describe how we have increased our efforts to reuse, reanalyze and disseminate high-quality proteomics data into added-value resources such as UniProt, Ensembl and Expression Atlas.",
+		"citation-key": "perez-riverolPRIDEDatabase202025",
+		"container-title": "Nucleic Acids Research",
+		"DOI": "10.1093/nar/gkae1011",
+		"ISSN": "1362-4962",
+		"issue": "D1",
+		"journalAbbreviation": "Nucleic Acids Res",
+		"page": "D543-D553",
+		"source": "Silverchair",
+		"title": "The PRIDE database at 20 years: 2025 update",
+		"title-short": "The PRIDE database at 20 years",
+		"URL": "https://doi.org/10.1093/nar/gkae1011",
+		"volume": "53",
+		"author": [
+			{
+				"family": "Perez-Riverol",
+				"given": "Yasset"
+			},
+			{
+				"family": "Bandla",
+				"given": "Chakradhar"
+			},
+			{
+				"family": "Kundu",
+				"given": "Deepti J"
+			},
+			{
+				"family": "Kamatchinathan",
+				"given": "Selvakumar"
+			},
+			{
+				"family": "Bai",
+				"given": "Jingwen"
+			},
+			{
+				"family": "Hewapathirana",
+				"given": "Suresh"
+			},
+			{
+				"family": "John",
+				"given": "Nithu Sara"
+			},
+			{
+				"family": "Prakash",
+				"given": "Ananth"
+			},
+			{
+				"family": "Walzer",
+				"given": "Mathias"
+			},
+			{
+				"family": "Wang",
+				"given": "Shengbo"
+			},
+			{
+				"family": "Vizcaíno",
+				"given": "Juan Antonio"
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					12,
+					11
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2025",
+					1,
+					6
+				]
+			]
+		}
+	},
+	{
+		"id": "payneMetaboLights2027Public",
+		"type": "article-journal",
+		"abstract": "Abstract. Open data policies and data sharing in the metabolomics field continue to increase. MetaboLights (https://www.ebi.ac.uk/metabolights) is a global",
+		"citation-key": "payneMetaboLights2027Public",
+		"container-title": "Nucleic Acids Research",
+		"DOI": "10.1093/nar/gkag1199",
+		"journalAbbreviation": "Nucleic Acids Res",
+		"language": "en",
+		"PMID": "43053318",
+		"source": "academic.oup.com",
+		"title": "MetaboLights in 2027: public metabolomics data at scale",
+		"title-short": "MetaboLights in 2027",
+		"URL": "https://dx.doi.org/10.1093/nar/gkag1199",
+		"author": [
+			{
+				"family": "Payne",
+				"given": "Thomas"
+			},
+			{
+				"family": "Amaladoss",
+				"given": "Felix X."
+			},
+			{
+				"family": "Hunter",
+				"given": "Jonathan E."
+			},
+			{
+				"family": "Karaman",
+				"given": "Ibrahim"
+			},
+			{
+				"family": "Martin",
+				"given": "Callum"
+			},
+			{
+				"family": "Polliapram",
+				"given": "Naveen R. K."
+			},
+			{
+				"family": "Tejera",
+				"given": "Noemi"
+			},
+			{
+				"family": "Williams",
+				"given": "Mark"
+			},
+			{
+				"family": "Yurekten",
+				"given": "Ozgur"
+			},
+			{
+				"family": "Vizcaíno",
+				"given": "Juan Antonio"
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					12,
+					18
+				]
+			]
+		}
+	},
+	{
+		"id": "khandokhinMetabolomicsWorkbenchDatadriven2026",
+		"type": "article-journal",
+		"abstract": "Public repositories now accumulate an unprecedented amount of metabolomics data. Despite the opportunities for large-scale meta-analyses opened by these repositories, the deposited data rarely becomes systematically re-analyzed. We conducted a systematic metadata-based re-analysis of all human blood metabolomics studies in the Metabolomics Workbench performed using Orbitrap or QTOF mass spectrometry, encompassing 44 165 samples. After harmonizing metabolites with PubChem identifiers and embedding them using SMILES representations, we generated a map of 6752 blood metabolites forming 25 structural clusters, and subsequently performed correlation analysis between these clusters, biomarkers, and drugs. Analysis of 337 120 metabolite pairs detected in at least 10 studies showed that structurally related clusters display correlated abundances (ρ up to 0.6). Correlation patterns among established clinical biomarkers revealed candidate metabolic correlates, several with ρ &gt; 0.7. We also developed open-source software enabling similar analyses for any metabolite across the Workbench data explored. Additionally, curating drug-containing datasets enabled meta-analyses for compounds such as acetaminophen, metoprolol, and atenolol, identifying both known and novel metabolic signatures. Besides the biological insights, we have found that Orbitrap and QTOF tend to detect different metabolites, but they give quantitatively coherent results on overlapping compounds. Overall, the present study provides the methodology and software to perform large-scale mining of public metabolomics data enabling its re-analysis to obtain novel biomedical insights.",
+		"citation-key": "khandokhinMetabolomicsWorkbenchDatadriven2026",
+		"container-title": "Briefings in Bioinformatics",
+		"DOI": "10.1093/bib/bbag576",
+		"ISSN": "1477-4054",
+		"issue": "5",
+		"journalAbbreviation": "Brief Bioinform",
+		"page": "bbag576",
+		"source": "Silverchair",
+		"title": "Metabolomics workbench: data-driven classification and correlation analysis between metabolite classes, biomarkers, and drugs",
+		"title-short": "Metabolomics workbench",
+		"URL": "https://doi.org/10.1093/bib/bbag576",
+		"volume": "27",
+		"author": [
+			{
+				"family": "Khandokhin",
+				"given": "Mikhail M"
+			},
+			{
+				"family": "Sokolov",
+				"given": "Aleksandr"
+			},
+			{
+				"family": "Oskolkov",
+				"given": "Nikolay"
+			},
+			{
+				"family": "Fredriksson",
+				"given": "Robert"
+			},
+			{
+				"family": "Titova",
+				"given": "Olga E"
+			},
+			{
+				"family": "Schiöth",
+				"given": "Helgi B"
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					12,
+					18
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2026",
+					9,
+					1
+				]
+			]
+		}
+	},
+	{
+		"id": "gaworMassSpectrometryBasedOmics2026",
+		"type": "article-journal",
+		"abstract": "Results obtained with mass spectrometry-based omics depend on every stage of the work, from sample collection to data processing. Quality guidance exists for individual omics fields and for individual stages, but it rarely states when a dataset is ready for statistical analysis or how far its interpretation may go. We present a step-by-step protocol for proteomics, metabolomics, lipidomics, glycomics/glycoproteomics, and metallomics that brings existing recommendations and international standards together in six steps: (1) defining the intended use and the target claim, (2) checking that each specimen is fit for analysis, (3) preparing samples and acquiring data under control, (4) checking the dataset before release, (5) analysing and interpreting the data, including the use of tools based on artificial intelligence, and (6) verifying the findings and reporting. For each step, the protocol lists the required input, the actions to be taken, a checkpoint with acceptance criteria set in advance, the corrective action to be taken when the criteria are not met, and the record to be kept. Five claim levels show which conclusions the collected evidence supports. Separate criteria are given for qualitative, semi-quantitative, and quantitative studies, and numerical values from the literature are offered as starting points that each laboratory should replace with its own limits. The protocol can be used as a practical guide for planning, carrying out, and reporting omics studies and for deciding when a finding needs further verification.",
+		"citation-key": "gaworMassSpectrometryBasedOmics2026",
+		"container-title": "Molecules",
+		"DOI": "10.3390/molecules31203604",
+		"ISSN": "1420-3049",
+		"issue": "20",
+		"journalAbbreviation": "Molecules",
+		"language": "eng",
+		"page": "3604",
+		"PMID": "42943676",
+		"PMCID": "PMC13707520",
+		"publisher-place": "Basel, Switzerland",
+		"source": "PubMed",
+		"title": "Mass Spectrometry-Based Omics: An Integrated Framework for Analytical Quality, Data Integrity, and Biological Interpretation",
+		"title-short": "Mass Spectrometry-Based Omics",
+		"volume": "31",
+		"author": [
+			{
+				"family": "Gawor",
+				"given": "Andrzej"
+			},
+			{
+				"family": "Bulska",
+				"given": "Ewa"
+			}
+		],
+		"issued": {
+			"date-parts": [
+				[
+					"2026",
+					10,
+					10
+				]
+			]
+		}
+	},
+	{
+		"id": "sudMetabolomicsWorkbenchInternational2016b",
+		"type": "article-journal",
+		"abstract": "The Metabolomics Workbench, available at www.metabolomicsworkbench.org, is a public repository for metabolomics metadata and experimental data spanning various species and experimental platforms, metabolite standards, metabolite structures, protocols, tutorials, and training material and other educational resources. It provides a computational platform to integrate, analyze, track, deposit and disseminate large volumes of heterogeneous data from a wide variety of metabolomics studies including mass spectrometry (MS) and nuclear magnetic resonance spectrometry (NMR) data spanning over 20 different species covering all the major taxonomic categories including humans and other mammals, plants, insects, invertebrates and microorganisms. Additionally, a number of protocols are provided for a range of metabolite classes, sample types, and both MS and NMR-based studies, along with a metabolite structure database. The metabolites characterized in the studies available on the Metabolomics Workbench are linked to chemical structures in the metabolite structure database to facilitate comparative analysis across studies. The Metabolomics Workbench, part of the data coordinating effort of the National Institute of Health (NIH) Common Fund's Metabolomics Program, provides data from the Common Fund's Metabolomics Resource Cores, metabolite standards, and analysis tools to the wider metabolomics community and seeks data depositions from metabolomics researchers across the world.",
+		"citation-key": "sudMetabolomicsWorkbenchInternational2016b",
+		"container-title": "Nucleic Acids Research",
+		"DOI": "10.1093/nar/gkv1042",
+		"ISSN": "0305-1048",
+		"issue": "D1",
+		"journalAbbreviation": "Nucleic Acids Res",
+		"page": "D463-D470",
+		"source": "Silverchair",
+		"title": "Metabolomics Workbench: An international repository for metabolomics data and metadata, metabolite standards, protocols, tutorials and training, and analysis tools",
+		"title-short": "Metabolomics Workbench",
+		"URL": "https://doi.org/10.1093/nar/gkv1042",
+		"volume": "44",
+		"author": [
+			{
+				"family": "Sud",
+				"given": "Manish"
+			},
+			{
+				"family": "Fahy",
+				"given": "Eoin"
+			},
+			{
+				"family": "Cotter",
+				"given": "Dawn"
+			},
+			{
+				"family": "Azam",
+				"given": "Kenan"
+			},
+			{
+				"family": "Vadivelu",
+				"given": "Ilango"
+			},
+			{
+				"family": "Burant",
+				"given": "Charles"
+			},
+			{
+				"family": "Edison",
+				"given": "Arthur"
+			},
+			{
+				"family": "Fiehn",
+				"given": "Oliver"
+			},
+			{
+				"family": "Higashi",
+				"given": "Richard"
+			},
+			{
+				"family": "Nair",
+				"given": "K. Sreekumaran"
+			},
+			{
+				"family": "Sumner",
+				"given": "Susan"
+			},
+			{
+				"family": "Subramaniam",
+				"given": "Shankar"
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					12,
+					18
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2016",
+					1,
+					4
+				]
+			]
+		}
+	},
+	{
+		"id": "liuMetabolomicsCancerDrugResponse2026",
+		"type": "article-journal",
+		"abstract": "Drug response in cancer often remains heterogeneous even among tumors sharing the same genomic driver, indicating that genotype alone does not fully capture the metabolic state underlying therapeutic sensitivity. Metabolomics provides a window into this state by measuring the biochemical consequences of oncogenic signaling, nutrient availability, microenvironmental stress, and drug perturbation, although metabolite abundance does not directly quantify pathway flux. In this narrative review, we examine how cancer pharmacometabolomics is evolving from descriptive biomarker profiling toward drug-response prediction and metabolic target discovery. We organize the evidence across three translational settings: high-throughput cancer models for identifying response-associated metabolic states, patient-derived and in vivo systems for testing metabolic dependencies and resistance mechanisms, and clinical cohorts for treatment stratification and longitudinal monitoring. We further examine isotope tracing, spatial and single-cell metabolomics, multi-omics modeling, and causal inference as complementary approaches for interpreting metabolic changes. We propose five non-cumulative evidence checkpoints (E1–E5) spanning treatment-linked association or prediction, internal evaluation, independent corroboration, source/pathway or target-specific perturbation evidence, and prospective clinical utility. Convergent evidence from predictive modeling, tracer-informed pathway analysis, cross-model corroboration, and genetic or pharmacological perturbation can strengthen target hypotheses. The proposed checkpoints provide a qualitative appraisal framework rather than a formally validated score, and clinical signatures still require independent evaluation before routine use.",
+		"citation-key": "liuMetabolomicsCancerDrugResponse2026",
+		"container-title": "Metabolites",
+		"DOI": "10.3390/metabo16110880",
+		"ISSN": "2218-1989",
+		"issue": "11",
+		"language": "en",
+		"license": "https://creativecommons.org/licenses/by/3.0/",
+		"page": "880",
+		"publisher": "Multidisciplinary Digital Publishing Institute",
+		"source": "www.mdpi.com",
+		"title": "Metabolomics in Cancer Drug-Response Prediction and Target Discovery: From Experimental Models to Clinical Translation",
+		"title-short": "Metabolomics in Cancer Drug-Response Prediction and Target Discovery",
+		"URL": "https://www.mdpi.com/2218-1989/16/11/880",
+		"volume": "16",
+		"author": [
+			{
+				"family": "Liu",
+				"given": "Zhaomin"
+			},
+			{
+				"family": "Chen",
+				"given": "Yijie"
+			},
+			{
+				"family": "Wang",
+				"given": "Lantao"
+			},
+			{
+				"family": "Yang",
+				"given": "Wenyan"
+			},
+			{
+				"family": "Liu",
+				"given": "Yang"
+			},
+			{
+				"family": "Wang",
+				"given": "Zhe"
+			},
+			{
+				"family": "Wang",
+				"given": "Cheng"
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					12,
+					18
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2026",
+					11
+				]
+			]
+		}
+	},
+	{
+		"id": "naakeMsQualityInteroperableOpensource2023",
+		"type": "article-journal",
+		"abstract": "Multiple factors can impact accuracy and reproducibility of mass spectrometry data. There is a need to integrate quality assessment and control into data analytic workflows.The MsQuality package calculates 43 low-level quality metrics based on the controlled mzQC vocabulary defined by the HUPO-PSI on a single mass spectrometry-based measurement of a sample. It helps to identify low-quality measurements and track data quality. Its use of community-standard quality metrics facilitates comparability of quality assessment and control (QA/QC) criteria across datasets.The R package MsQuality is available through Bioconductor at https://bioconductor.org/packages/MsQuality.",
+		"citation-key": "naakeMsQualityInteroperableOpensource2023",
+		"container-title": "Bioinformatics",
+		"DOI": "10.1093/bioinformatics/btad618",
+		"ISSN": "1367-4811",
+		"issue": "10",
+		"journalAbbreviation": "Bioinformatics",
+		"page": "btad618",
+		"source": "Silverchair",
+		"title": "MsQuality: an interoperable open-source package for the calculation of standardized quality metrics of mass spectrometry data",
+		"title-short": "MsQuality",
+		"URL": "https://doi.org/10.1093/bioinformatics/btad618",
+		"volume": "39",
+		"author": [
+			{
+				"family": "Naake",
+				"given": "Thomas"
+			},
+			{
+				"family": "Rainer",
+				"given": "Johannes"
+			},
+			{
+				"family": "Huber",
+				"given": "Wolfgang"
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					12,
+					19
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2023",
+					10,
+					1
+				]
+			]
+		}
+	},
+	{
+		"id": "broadhurstGuidelinesConsiderationsUse2018a",
+		"type": "article-journal",
+		"abstract": "Quality assurance (QA) and quality control (QC) are two quality management processes that are integral to the success of metabolomics including their application for the acquisition of high quality data in any high-throughput analytical chemistry laboratory. QA defines all the planned and systematic activities implemented before samples are collected, to provide confidence that a subsequent analytical process will fulfil predetermined requirements for quality. QC can be defined as the operational techniques and activities used to measure and report these quality requirements after data acquisition.",
+		"citation-key": "broadhurstGuidelinesConsiderationsUse2018a",
+		"container-title": "Metabolomics",
+		"DOI": "10.1007/s11306-018-1367-3",
+		"ISSN": "1573-3890",
+		"issue": "6",
+		"journalAbbreviation": "Metabolomics",
+		"language": "en",
+		"page": "72",
+		"source": "Springer Link",
+		"title": "Guidelines and considerations for the use of system suitability and quality control samples in mass spectrometry assays applied in untargeted clinical metabolomic studies",
+		"URL": "https://doi.org/10.1007/s11306-018-1367-3",
+		"volume": "14",
+		"author": [
+			{
+				"family": "Broadhurst",
+				"given": "David"
+			},
+			{
+				"family": "Goodacre",
+				"given": "Royston"
+			},
+			{
+				"family": "Reinke",
+				"given": "Stacey N."
+			},
+			{
+				"family": "Kuligowski",
+				"given": "Julia"
+			},
+			{
+				"family": "Wilson",
+				"given": "Ian D."
+			},
+			{
+				"family": "Lewis",
+				"given": "Matthew R."
+			},
+			{
+				"family": "Dunn",
+				"given": "Warwick B."
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					12,
+					19
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2018",
+					5,
+					18
+				]
+			]
+		}
+	},
+	{
+		"id": "mzqcgroupSpecificationDocument",
+		"type": "webpage",
+		"abstract": "mzQC: Reporting and exchange format for mass spectrometry quality control data from HUPO-PSI",
+		"citation-key": "mzqcgroupSpecificationDocument",
+		"container-title": "mzQC Format Specification Group",
+		"language": "en",
+		"title": "Specification Document",
+		"URL": "https://hupo-psi.github.io/mzQC/spec-doc/",
+		"author": [
+			{
+				"family": "Group",
+				"given": "mzQC Format Specification"
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					12,
+					19
+				]
+			]
+		}
+	},
+	{
+		"id": "bielowMzQCVersatileWay2026",
+		"type": "article",
+		"abstract": "Reliable quality control (QC) is essential for reproducible biological mass spectrometry, yet QC information is still typically stored in tool-specific, poorly interoperable formats that hinder comparison, reuse, and transparent reporting. We present mzQC, a community-developed standard from the HUPO Proteomics Standards Initiative for the compact, machine-readable representation of QC metrics and their associated metadata across mass spectrometry workflows. mzQC is implemented in JSON, organized to support both individual mass spectrometry acquisitions and collections thereof, with formal QC metrics definitions supported by controlled vocabularies to ensure unambiguous metric interpretation and semantic consistency. The format is supported by validation tools and reference libraries in Python, R, and Java, facilitating integration into existing software ecosystems. We demonstrate the utility of mzQC across diverse analytical modalities and QC settings, spanning longitudinal instrument monitoring, acquisition-method evaluation, study-level quality assessment, repository-scale data characterization, and spatially resolved mass spectrometry imaging. Together, these use cases show that mzQC provides not merely a file format, but a shared foundation for interoperable QC reporting, large-scale data assessment, and more rigorous, reproducible, and reusable mass spectrometry-based research.",
+		"citation-key": "bielowMzQCVersatileWay2026",
+		"DOI": "10.64898/2026.10.02.756144",
+		"language": "en",
+		"license": "© 2026, Posted by openRxiv. This pre-print is available under a Creative Commons License (Attribution 4.0 International), CC BY 4.0, as described at http://creativecommons.org/licenses/by/4.0/",
+		"note": "ISSN: 2692-8205\npage: 2026.10.02.756144\nsection: New Results",
+		"publisher": "bioRxiv",
+		"source": "bioRxiv",
+		"title": "mzQC: a versatile way to communicate quality information for biological mass spectrometry",
+		"title-short": "mzQC",
+		"URL": "https://www.biorxiv.org/content/10.64898/2026.10.02.756144v1",
+		"author": [
+			{
+				"family": "Bielow",
+				"given": "Chris"
+			},
+			{
+				"family": "Walzer",
+				"given": "Mathias"
+			},
+			{
+				"family": "Hoffmann",
+				"given": "Nils"
+			},
+			{
+				"family": "Uszkoreit",
+				"given": "Julian"
+			},
+			{
+				"family": "Sarcheshmeh",
+				"given": "Fatemeh Mirzadeh"
+			},
+			{
+				"family": "Nicolaus",
+				"given": "Franziska"
+			},
+			{
+				"family": "Andernach",
+				"given": "Lars"
+			},
+			{
+				"family": "Boschmann",
+				"given": "Patrick"
+			},
+			{
+				"family": "Burla",
+				"given": "Bo"
+			},
+			{
+				"family": "Dogu",
+				"given": "Eralp"
+			},
+			{
+				"family": "Eisenacher",
+				"given": "Martin"
+			},
+			{
+				"family": "Abiead",
+				"given": "Yasin El"
+			},
+			{
+				"family": "Jimenez-Morales",
+				"given": "David"
+			},
+			{
+				"family": "Neumann",
+				"given": "Steffen"
+			},
+			{
+				"family": "Perez-Riverol",
+				"given": "Yasset"
+			},
+			{
+				"family": "Sachsenberg",
+				"given": "Timo"
+			},
+			{
+				"family": "Salek",
+				"given": "Reza M."
+			},
+			{
+				"family": "Strobel",
+				"given": "Michael"
+			},
+			{
+				"family": "Tenzer",
+				"given": "Stefan"
+			},
+			{
+				"family": "Bossche",
+				"given": "Tim Van Den"
+			},
+			{
+				"family": "Vitek",
+				"given": "Olga"
+			},
+			{
+				"family": "Wang",
+				"given": "Mingxun"
+			},
+			{
+				"family": "Tabb",
+				"given": "David L."
+			},
+			{
+				"family": "Bittremieux",
+				"given": "Wout"
+			}
+		],
+		"accessed": {
+			"date-parts": [
+				[
+					"2026",
+					12,
+					22
+				]
+			]
+		},
+		"issued": {
+			"date-parts": [
+				[
+					"2026",
+					10,
+					8
+				]
+			]
+		}
 	}
 ]
