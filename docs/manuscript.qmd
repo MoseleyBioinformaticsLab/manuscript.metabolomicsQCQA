@@ -829,7 +829,7 @@ patchwork::wrap_plots(data_based_cutoffs_plot, ncol = 2, nrow = 2) + plot_annota
 ```
 
 **`r fig_num$label_caption('data-based-cutoffs-plot')`**.
-Distributions and cutoff limits for **A**: Percent missingness; **B**: Relative standard deviation; **C**: Maximum of the median sample-sample correlation; **D**: PCs count accounting for 90% of the cumulative variance. Cutoff limits are shown for both $Log_{10}$ and non-log values (brackets).
+Distributions and cutoff limits for **A**: Percent missingness; **B**: Relative standard deviation; **C**: Maximum of the median sample-sample correlation; **D**: PCs accounting for 90% of the cumulative variance. Cutoff limits are shown for both $Log_{10}$ and non-log values (brackets).
 
 ### Negative Values, Missingness and Left-Censorship
 
@@ -1005,11 +1005,11 @@ In particular, the 95% confidence interval of technical replicates should be use
 
 All of the genomic read-based -omics methods (DNA and RNA-seq, and their derivations), have various base-read quality metrics, such as the phred-score [@ewingBasecallingAutomatedSequencer1998].
 Metabolomics, in contrast, has no single accepted quality score of the measurements themselves.
-Potential scores could be derived from the signal-to-noise ratio, frequently used in mass-spectrometry, however; it is generally reported as a cutoff to determine which peaks are real or useful, and is only reported a single time in the manuscript where the results have been presented.
+Potential scores could be derived from the signal-to-noise ratio, frequently used in mass-spectrometry and nuclear magnetic resonance, however; it is generally reported as a cutoff to determine which peaks are real or useful, and is only reported a single time in the manuscript where the results have been presented.
 Another potential metric could be the relative standard deviation (RSD) or coefficient of variation (CV), calculated for each peak across scans when available (see [@flightScanCentricFrequencyBasedMethod2022]) or even across samples of the same condition when not.
 To our knowledge, neither signal-to-noise nor RSD are routinely reported for each measurement in metabolomics data, and there is no standard metadata field appropriate to hold these values in the current mwtab file format.
 In this work, we calculated feature wise RSD's across samples within the same subject-sample-factors (SSFs) before and after normalization to provide information about whether the median abundance normalization performed was appropriate, and to provide a measure of total variance, technical variance, and non-technical variance where possible.
-This was the only feature-level quality assessment possible due to the lack of other feature-level quality measurements.
+This was the only feature-level quality assessment possible due to the lack of other feature-level quality measurements in the data available within the mwtab file.
 
 In addition, genomic, transcriptomic, and proteomic samples have measures of the quality and quantity of material extracted that can be assessed before samples are measured.
 Metabolomics, in contrast, has no way to assess either quality or quantity prior to running the sample on the instrument.
@@ -1026,7 +1026,7 @@ This appears most prominently in the confounding factor analysis, where several 
 This is a better situation than using the metadata in other -omics data archives, such as the sequence read archive (SRA), where there are frequently several sample attributes recorded, but there is nothing to indicate which attributes directly indicate the experimental design.
 
 To our knowledge, previous analyses of data quality in other -omics data repositories have concentrated on the completeness or lack thereof of sample metadata, or generating read quality metrics across all samples available.
-In addition to being the first repository wide QC/QA analysis of a metabolomics data repository, this is also the first QC/QA analysis that assigns quality status across such a wide variety of quality metrics, as well as deriving statuses based on things that are typically evaluated by analyst eyeballing during exploratory data analysis.
+In addition to being the first repository wide QC/QA analysis of a metabolomics data repository, this is also the first QC/QA analysis that assigns quality status across such a wide variety of quality metrics, as well as deriving statuses based on things that are typically evaluated by the analyst eyeballing plots during exploratory data analysis.
 These included expected clustering of samples by SSF group in sample-sample correlation heatmaps; separation of samples by SSF group in principal component analysis; and the possible presence of confounding factors.
 Many of these criteria and methods were implemented specifically in the analysis of this particular data repository.
 Future work should include implementing them as general, standalone methods in an existing R package (with command line implementations) or as part of a specific R package, making it easier for others to apply them to their own data.
